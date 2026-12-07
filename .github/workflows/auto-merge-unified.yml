@@ -66,7 +66,7 @@ jobs:
         id: check
         if: steps.pr.outputs.number != ''
         run: |
-          PR_DATA=$(gh pr view ${{ steps.pr.outputs.number }} --repo ${{ github.repository }} --json mergeable,mergeStateStatus,reviewDecision,statusCheckRollup,author,isCrossRepository)
+          PR_DATA=$(gh pr view ${{ steps.pr.outputs.number }} --repo ${{ github.repository }} --json mergeable,mergeStateStatus,reviewDecision,statusCheckRollup,author,isCrossRepository,baseRefName,headRefName)
 
           # Repo público: solo se automergean PRs abiertos desde ramas de este
           # repo por autores de confianza (owner, Jules, Dependabot). Un PR de
@@ -82,6 +82,19 @@ jobs:
             echo "Autor '$AUTHOR' (cross-repo=$CROSS) fuera de la lista de confianza: sin auto-merge."
             echo "should_merge=false" >> $GITHUB_OUTPUT
             echo "mergeable=untrusted" >> $GITHUB_OUTPUT
+            exit 0
+          fi
+
+          # El PR de release develop->main es una decisión humana: si el bot lo
+          # fusionara solo, además borraría la rama develop (--delete-branch) y
+          # con ella la base de las próximas waves. Tampoco se automergea nada
+          # HACIA develop. Auditoría 2026-12-07, T1.4.
+          BASE=$(echo "$PR_DATA" | jq -r '.baseRefName')
+          HEAD=$(echo "$PR_DATA" | jq -r '.headRefName')
+          if [ "$BASE" == "develop" ] || [ "$HEAD" == "develop" ]; then
+            echo "PR $HEAD -> $BASE: rama de integración, requiere merge manual."
+            echo "should_merge=false" >> $GITHUB_OUTPUT
+            echo "mergeable=release-pr" >> $GITHUB_OUTPUT
             exit 0
           fi
 
