@@ -16,6 +16,9 @@ __pycache__/
 *.pyc
 *.egg-info/
 .pytest_cache/
+# Entorno virtual local de Python. Nunca debe versionarse; la historia vieja
+# todavia lo contiene (ver docs/audit/PLAN-EJECUCION-2026-12-07.md, T1.10).
+.venv/
 # Prune hygiene (2026-08-24)
 # Note: release evidence bundles MUST be committed. We use pathspec
 # rules so .gitcore/releases/*.log and *.md are excluded from the
