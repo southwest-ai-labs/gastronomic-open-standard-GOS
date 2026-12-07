@@ -1,10 +1,15 @@
 import { defineConfig } from '@playwright/test'
 
-const PROD_BASE = process.env.PRODUCTION_BASE || 'https://gos-site.pages.dev'
+const PROD_BASE = process.env.PRODUCTION_BASE || 'https://gos.swal.network'
 const isProductionRun = process.env.RUN_AGAINST_PRODUCTION === '1'
 
-// Canonical deploy: Cloudflare Pages at root path (GitHub Pages retired 2026-09-05).
+// Public host is https://gos.swal.network. gos-site.pages.dev is the Pages hostname.
 const LOCAL_BASE = 'http://localhost:4321'
+
+// La ruta de NixOS solo existe en el escritorio SWAL. En CI hay que dejar que
+// Playwright resuelva el Chromium que instala `playwright install`: clavar la
+// ruta de NixOS hacia que todos los proyectos fallaran en GitHub Actions.
+const CHROMIUM_PATH = process.env.CHROMIUM_PATH
 
 export default defineConfig({
   testDir: './tests/e2e',
@@ -16,8 +21,7 @@ export default defineConfig({
   use: {
     baseURL: isProductionRun ? PROD_BASE : LOCAL_BASE,
     launchOptions: {
-      executablePath:
-        process.env.CHROMIUM_PATH || '/run/current-system/sw/bin/chromium',
+      ...(CHROMIUM_PATH ? { executablePath: CHROMIUM_PATH } : {}),
       args: ['--no-sandbox', '--allow-loopback-in-peer-connection'],
     },
   },
@@ -40,5 +44,8 @@ export default defineConfig({
     { name: 'production-coverage', testMatch: /production-coverage\.spec\.ts/ },
     { name: 'graph-paper', testMatch: /graph-paper-style\.spec\.ts/ },
     { name: 'agent-grounding', testMatch: /agent-grounding\.spec\.ts/ },
+    // Specs que existian sin project: no corrian en ninguna suite.
+    { name: 'aui-render', testMatch: /aui-render\.spec\.ts/ },
+    { name: 'catalog-top20', testMatch: /catalog-top20\.spec\.ts/ },
   ],
 })

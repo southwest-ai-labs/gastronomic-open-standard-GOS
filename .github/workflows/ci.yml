@@ -4,7 +4,7 @@ on:
   pull_request:
     branches: [ main, develop ]
   push:
-    branches: [ main ]
+    branches: [ main, develop ]
 
 jobs:
   markdown-lint:
@@ -99,6 +99,58 @@ jobs:
         working-directory: ./worker
         run: npm test
 
+  # Gate real de dependencias de producción. `gos-audit` audita el contenido;
+  # este job audita lo que se publica. Falla con cualquier `critical`, o con
+  # una `high` que no esté en la allowlist de scripts/audit-gate.mjs (hoy solo
+  # protobufjs build-only vía onnx-proto).
+  audit-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 11.24.0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: 'pnpm'
+      - run: pnpm install --frozen-lockfile
+        env:
+          npm_config_ignore_scripts: "true"
+      - name: Dependency audit gate (prod)
+        run: node scripts/audit-gate.mjs
+
+  # Playwright contra el sitio construido. Antes no existia: los specs de
+  # navegador solo corrian a mano y la ruta de Chromium estaba clavada a NixOS.
+  # production-coverage NO entra aqui: apunta a produccion y no debe correr en
+  # cada PR.
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 11.24.0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: 'pnpm'
+      - run: pnpm install --frozen-lockfile
+        env:
+          npm_config_ignore_scripts: "true"
+      - name: Build site
+        run: pnpm --dir site run build
+      - name: Install Playwright Chromium
+        run: pnpm --dir site exec playwright install --with-deps chromium
+      - name: E2E (preview local)
+        run: >-
+          pnpm --dir site exec playwright test
+          --project=graph-paper
+          --project=agent-grounding
+          --project=aui-render
+          --project=catalog-top20
+
   # Gate de evidencia: cada DOI debe CORRESPONDER al articulo que el archivo
   # declara, no solo resolver. Se hallaron 22 DOI que resolvian a otro articulo
   # del mismo numero por coincidencia de revista+anio. Falla mientras queden.
@@ -187,7 +239,6 @@ jobs:
 
   gos-audit:
     runs-on: ubuntu-latest
-    continue-on-error: true
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7

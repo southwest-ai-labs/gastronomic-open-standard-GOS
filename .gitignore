@@ -16,6 +16,9 @@ __pycache__/
 *.pyc
 *.egg-info/
 .pytest_cache/
+# Entorno virtual local de Python. Nunca debe versionarse; la historia vieja
+# todavia lo contiene (ver docs/audit/PLAN-EJECUCION-2026-12-07.md, T1.10).
+.venv/
 # Prune hygiene (2026-08-24)
 # Note: release evidence bundles MUST be committed. We use pathspec
 # rules so .gitcore/releases/*.log and *.md are excluded from the
@@ -49,6 +52,26 @@ site/graph-data.json
 docs/explorar-grafo.html
 docs/explorar-grafo-standalone.html
 site/public/graph-data.json
+site/public/llms*.txt
+site/public/sitemap.xml
+# --- Secrets and private backend config (never commit) ---
+.env
+.env.*
+!.env.example
+!.env.template
+!.env.sample
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+.wrangler/
+*.pem
+*.p12
+*.pfx
+secrets.json
+*.secret.*
+service-account*.json
+*-adminsdk-*.json
+docs/private/
 
 # >>> GITCORE PUBLIC REPO HARDENING >>>
 # ─────────────────────────────────────────────────────────────────────────────
@@ -63,11 +86,9 @@ site/public/graph-data.json
 # y, si ya se publicó, purgar el historial.
 # ─────────────────────────────────────────────────────────────────────────────
 
-# Planificación y estado de sesión (interno).
-# REQ-001 nombra estos dos archivos; el resto de la carpeta sigue fuera del repo.
-.gitcore/planning/*
-!.gitcore/planning/PLANNING.md
-!.gitcore/planning/TASK.md
+# Planificación y estado de sesión (interno)
+.gitcore/planning/
+.gitcore/tasks.jsonl
 .gitcore/chronicles/
 .gitcore/waves/
 .gitcore/sdd/
@@ -92,46 +113,37 @@ site/public/graph-data.json
 .gestalt/
 .jules/
 .xavier/
+**/.xavier/
 .xavier-backups/
 .skill-registry.cache.json
 
-# Planificación suelta en la raíz o en docs/.
-# Los dos archivos de .gitcore/planning/ que nombra REQ-001 sí se versionan.
+# Planificación suelta en la raíz o en docs/
+docs/plans/
 PLANNING.md
 TASK.md
 tasks.json
-!.gitcore/planning/PLANNING.md
-!.gitcore/planning/TASK.md
+HANDOFF.md
+HANDOFF*.md
+SESSION_HANDOFF.md
+SESSION_HANDOFF*.md
 
 # Configuración local con rutas absolutas
 .mcp.json
 
 # Runtime y artefactos
+# Runtime databases (never publish)
+*.db
+*.sqlite
+*.sqlite3
 *.db-wal
 *.db-shm
 *.sqlite-wal
 *.sqlite-shm
 *.profraw
+
+# Nested harness state
+**/.jules/
+**/.hermes/
+**/.atl/
+**/.gestalt/
 # <<< GITCORE PUBLIC REPO HARDENING <<<
-
-site/public/llms*.txt
-site/public/sitemap.xml
-
-# --- Secrets and private backend config (never commit) ---
-.env
-.env.*
-!.env.example
-!.env.template
-!.env.sample
-.dev.vars
-.dev.vars.*
-!.dev.vars.example
-.wrangler/
-*.pem
-*.p12
-*.pfx
-secrets.json
-*.secret.*
-service-account*.json
-*-adminsdk-*.json
-docs/private/

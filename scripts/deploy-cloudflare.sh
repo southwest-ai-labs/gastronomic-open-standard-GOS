@@ -1,11 +1,14 @@
 #!/usr/bin/env bash
 # Deploy GOS site to Cloudflare Pages (canonical single-target deploy).
-# GitHub Pages retired 2026-09-05 — Cloudflare Pages (gos-site.pages.dev) only.
+# GitHub Pages retired 2026-09-05. Pages project gos-site.
+# Public host and smoke target: https://gos.swal.network.
 #
 # Token resolution order (never commit a token, never echo it):
 #   1. $CLOUDFLARE_API_TOKEN (env, CI secret or your shell)
 #   2. $HOME/.hermes/.env  (central SWAL vault, mode 0600)
-# Account ID: $CLOUDFLARE_ACCOUNT_ID or repo var (963f01052b7f84cb785e72ba2b4d6e12).
+# Account ID: $CLOUDFLARE_ACCOUNT_ID (CI: repo variable CLOUDFLARE_ACCOUNT_ID).
+#   El valor no se escribe aqui: un account ID hardcodeado se queda obsoleto y
+#   un fallback silencioso despliega en la cuenta equivocada sin avisar.
 #
 # Usage:
 #   ./scripts/deploy-cloudflare.sh            # build + deploy + smoke
@@ -30,8 +33,12 @@ if [[ "${1:-}" != "--build-only" ]]; then
     exit 1
   fi
   if [[ -z "$ACCOUNT_ID" ]]; then
-    ACCOUNT_ID="963f01052b7f84cb785e72ba2b4d6e12"
+    echo "ERROR: CLOUDFLARE_ACCOUNT_ID not set." >&2
+    echo "  export CLOUDFLARE_ACCOUNT_ID (or set the repo variable:" >&2
+    echo "  gh variable set CLOUDFLARE_ACCOUNT_ID --repo southwest-ai-labs/gastronomic-open-standard-GOS)." >&2
+    exit 1
   fi
+  export CLOUDFLARE_ACCOUNT_ID="$ACCOUNT_ID"
 fi
 
 echo "==> [1/4] install (frozen lockfile)"
@@ -56,12 +63,12 @@ echo "==> [4/4] pages deploy"
 
 echo "==> smoke"
 for i in 1 2 3 4 5; do
-  CODE=$(curl -s -o /dev/null -w "%{http_code}" -m 20 "https://gos-site.pages.dev/") || CODE="000"
+  CODE=$(curl -s -o /dev/null -w "%{http_code}" -m 20 "https://gos.swal.network/") || CODE="000"
   [[ "$CODE" == "200" ]] && break
   echo "  attempt $i: HTTP $CODE, retry in 15s…"
   sleep 15
 done
-echo "  https://gos-site.pages.dev/ -> HTTP $CODE"
+echo "  https://gos.swal.network/ -> HTTP $CODE"
 [[ "$CODE" == "200" ]] || { echo "SMOKE FAILED"; exit 1; }
-curl -s -o /dev/null -w "  api/health -> HTTP %{http_code}\n" -m 20 "https://gos-site.pages.dev/api/health"
+curl -s -o /dev/null -w "  api/health -> HTTP %{http_code}\n" -m 20 "https://gos.swal.network/api/health"
 echo "DEPLOY OK"

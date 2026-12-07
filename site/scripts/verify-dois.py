@@ -30,6 +30,7 @@ import tempfile
 import unicodedata
 import sys
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from collections import Counter
@@ -90,16 +91,33 @@ def studies(text):
     return out
 
 
+# Fallos que NO dicen nada del DOI: Crossref no esta disponible en ese momento.
+# El 2026-12-07 el job de develop (run 47933996636) marco 10 de 30 DOI como
+# NORESUELVE por esto; los mismos 30 pasaron en local. Reintentar mantiene el
+# gate honesto: un 404 sigue sin titulo y sigue fallando.
+TRANSIENT_HTTP = {429, 500, 502, 503, 504}
+
+
 def crossref(doi):
     url = ("https://api.crossref.org/works/"
            + urllib.parse.quote(doi, safe="")
            + "?mailto=" + urllib.parse.quote(EMAIL))
     req = urllib.request.Request(url, headers={"User-Agent": f"gos-audit/1.0 ({EMAIL})"})
-    try:
-        with urllib.request.urlopen(req, timeout=30) as r:
-            return json.load(r)["message"]
-    except Exception:
-        return None
+    for intento in range(4):
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                return json.load(r)["message"]
+        except urllib.error.HTTPError as e:
+            # 404/400: el DOI no existe o esta mal formado; reintentar no cambia
+            # el veredicto. 429/5xx: es Crossref, no el DOI.
+            if e.code not in TRANSIENT_HTTP:
+                return None
+        except Exception:
+            # timeout, DNS o reset: transitorio.
+            pass
+        if intento < 3:
+            time.sleep(2 ** intento)  # 1, 2, 4 s
+    return None
 
 
 def norm(s):

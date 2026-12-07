@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test'
 
 // Verifica el contrato visual del grafo "paper & ink":
-//  - sin bordes ni radios (lienzo desnudo)
+//  - un solo marco (hairline SWAL) y una sola tinta
 //  - 2 tonos: el color de nodo es tinta con alfa (sin colores por tipo)
 //  - encuadrado al viewport (cobertura > 0.85)
 //  - filtros y ficha funcionan, consola limpia
@@ -41,11 +41,18 @@ test('grafo paper-ink: sin bordes, encuadrado, filtros y ficha', async ({
     }
   })
   expect(style).not.toBeNull()
-  expect(style?.border).toBe('0px')
-  expect(Number.parseFloat(style?.radius ?? '1')).toBe(0)
+  // El contrato "lienzo desnudo" (border 0, radius 0) era de la fase paper-ink
+  // previa a integrar el tema SWAL. GraphExplorer.astro hoy enmarca el lienzo
+  // con 1px de --swal-border y el radio de la escala. Se verifica el marco
+  // deliberado, no la ausencia de marco.
+  expect(style?.border).toBe('1px')
+  expect(Number.parseFloat(style?.radius ?? '0')).toBeGreaterThan(0)
   expect(style?.bg).not.toBe('rgba(0, 0, 0, 0)')
 
-  // 2. monocromo: el color de nodo es tinta con alfa (r=g=b), nunca un color de tipo
+  // 2. monocromo: todos los nodos comparten una misma tinta (sin color por tipo).
+  //    La tinta del tema es un negro cálido (28,25,23 en claro, 245,245,244 en
+  //    oscuro), así que los canales no son idénticos: se exige una tinta neutra
+  //    (spread <= 8) y, sobre todo, UNA sola tinta para todos los tipos.
   const colors = await page.evaluate(() => {
     const w = window as GeWindow & {
       __ge?: {
@@ -61,11 +68,21 @@ test('grafo paper-ink: sin bordes, encuadrado, filtros y ficha', async ({
     return out
   })
   expect(colors.length).toBeGreaterThan(0)
-  for (const c of colors) {
+  const tints = colors.map((c) => {
     const m = c.match(/rgba?\((\d+)\s*,\s*(\d+)\s*,\s*(\d+)/)
     expect(m, `color no-rgba: ${c}`).not.toBeNull()
-    expect(Math.abs(Number(m?.[1]) - Number(m?.[3]))).toBeLessThanOrEqual(2)
-  }
+    const r = Number(m?.[1])
+    const g = Number(m?.[2])
+    const b = Number(m?.[3])
+    expect(
+      Math.max(r, g, b) - Math.min(r, g, b),
+      `tinta no neutra: ${c}`,
+    ).toBeLessThanOrEqual(8)
+    return `${r},${g},${b}`
+  })
+  expect(new Set(tints).size, `tintas distintas: ${[...new Set(tints)]}`).toBe(
+    1,
+  )
 
   // 3. encuadre: el grafo llena el lienzo
   const dbg = await page.evaluate(() => (window as GeWindow).__geDebug?.())
