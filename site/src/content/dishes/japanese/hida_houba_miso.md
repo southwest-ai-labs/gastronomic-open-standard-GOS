@@ -7,10 +7,11 @@ region: Gifu (Takayama)
 language: es
 license: AGPL-3.0-or-later
 source:
-  name: Gastronomic Open Standard (GOS) Database
-  url: https://ja.wikipedia.org/wiki/%E6%9C%B4%E8%90%89%E2%80%93%E3%81%BF%E3%81%9D
-  date_retrieved: '2026-09-03'
-  notes: Verified Japanese culinary research sources
+  name: "Wikipedia (Japanese)"
+  url: "https://ja.wikipedia.org/wiki/%E6%9C%B4%E8%90%89%E2%80%93%E3%81%BF%E3%81%9D"
+  date_retrieved: "2026-09-03"
+  notes: "Verified Japanese culinary research sources"
+source_status: url_only
 categories:
   - Especialidad Local
   - Plato Principal

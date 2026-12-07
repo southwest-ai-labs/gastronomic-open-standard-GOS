@@ -9,10 +9,11 @@ region: Hokkaido
 language: es
 license: AGPL-3.0-or-later
 source:
-  name: Gastronomic Open Standard (GOS) Database
-  url: https://ja.wikipedia.org/wiki/%E7%9F%B3%E2%80%93%E7%8B%A9%E9%80%85
-  date_retrieved: '2026-09-03'
-  notes: Verified Japanese culinary research sources
+  name: "Wikipedia (Japanese)"
+  url: "https://ja.wikipedia.org/wiki/%E7%9F%B3%E2%80%93%E7%8B%A9%E9%80%85"
+  date_retrieved: "2026-09-03"
+  notes: "Verified Japanese culinary research sources"
+source_status: url_only
 categories:
   - Sopa / Hotpot
   - Kyodo Ryori

@@ -7,10 +7,10 @@ region: Bengala Occidental / Kolkata
 language: es
 license: AGPL-3.0-or-later
 source:
-  name: Gastronomic Open Standard (GOS) Database
-  url: https://thehindu.com/food/features/the-story-of-kolkatas-kathi-roll/article32567890.ece
-  date_retrieved: '2026-09-03'
-  notes: Derived from GOS Database research
+  name: "The Hindu"
+  url: "https://thehindu.com/food/features/the-story-of-kolkatas-kathi-roll/article32567890.ece"
+  date_retrieved: "2026-09-03"
+source_status: url_only
 categories:
   - Callejero
   - Plato fuerte

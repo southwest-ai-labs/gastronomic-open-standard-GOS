@@ -8,10 +8,10 @@ region: Old Dhaka
 language: es
 license: AGPL-3.0-or-later
 source:
-  name: Gastronomic Open Standard (GOS) Database
-  url: https://www.dhakatribune.com/food/289123/dhaka-morog-polao-a-royal-heritage
-  date_retrieved: '2026-03-30'
-  notes: Derived from GOS Database and Authentic Bangladeshi Recipes
+  name: "Dhaka Tribune"
+  url: "https://www.dhakatribune.com/food/289123/dhaka-morog-polao-a-royal-heritage"
+  date_retrieved: "2026-03-30"
+source_status: url_only
 categories:
   - Plato fuerte
   - Festivo

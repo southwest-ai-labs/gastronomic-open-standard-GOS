@@ -7,10 +7,10 @@ region: Bengala Occidental / Odisha
 language: es
 license: AGPL-3.0-or-later
 source:
-  name: Gastronomic Open Standard (GOS) Database
-  url: https://hi.wikipedia.org/wiki/%E0%A4%B0%E0%A4%B8%E0%A4%97%E0%A5%81%E0%A4%B2%E0%A5%8D%E0%A4%B2%E0%A4%BE
-  date_retrieved: '2026-09-03'
-  notes: Derived from GOS Database research
+  name: "Wikipedia (Hindi)"
+  url: "https://hi.wikipedia.org/wiki/%E0%A4%B0%E0%A4%B8%E0%A4%97%E0%A5%81%E0%A4%B2%E0%A5%8D%E0%A4%B2%E0%A4%BE"
+  date_retrieved: "2026-09-03"
+source_status: url_only
 categories:
   - Postre
   - Tradicional

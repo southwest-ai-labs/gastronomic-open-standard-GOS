@@ -5,11 +5,7 @@ title: Yam Nua (Ensalada de Res Picante)
 region: Central Thailand
 language: es
 license: AGPL-3.0-or-later
-source:
-  name: Gastronomic Open Standard (GOS) Database
-  url: pending
-  date_retrieved: '2026-09-03'
-  notes: Derived from GOS Database
+source_status: missing
 categories:
   - Plato fuerte
   - Tradicional

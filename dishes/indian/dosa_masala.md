@@ -6,10 +6,10 @@ region: Sur de India
 language: es
 license: AGPL-3.0-or-later
 source:
-  name: Gastronomic Open Standard (GOS) Database
-  url: https://hi.wikipedia.org/wiki/%E0%A4%A1%E0%A5%8B%E0%A4%B8%E0%A4%BE
-  date_retrieved: '2026-09-03'
-  notes: Derived from GOS Database
+  name: "Wikipedia (Hindi)"
+  url: "https://hi.wikipedia.org/wiki/%E0%A4%A1%E0%A5%8B%E0%A4%B8%E0%A4%BE"
+  date_retrieved: "2026-09-03"
+source_status: url_only
 categories:
   - Plato fuerte
   - Tradicional

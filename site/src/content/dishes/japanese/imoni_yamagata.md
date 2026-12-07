@@ -8,10 +8,11 @@ region: Yamagata
 language: es
 license: AGPL-3.0-or-later
 source:
-  name: Gastronomic Open Standard (GOS) Database
-  url: https://ja.wikipedia.org/wiki/%E3%81%84%E3%82%82%E3%81%AB
-  date_retrieved: '2026-09-03'
-  notes: Verified Japanese culinary research sources
+  name: "Wikipedia (Japanese)"
+  url: "https://ja.wikipedia.org/wiki/%E3%81%84%E3%82%82%E3%81%AB"
+  date_retrieved: "2026-09-03"
+  notes: "Verified Japanese culinary research sources"
+source_status: url_only
 categories:
   - Estofado / Nimono
   - Kyodo Ryori

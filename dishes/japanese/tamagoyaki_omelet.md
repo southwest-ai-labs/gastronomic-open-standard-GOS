@@ -9,10 +9,10 @@ region: Tokyo
 language: es
 license: AGPL-3.0-or-later
 source:
-  name: Gastronomic Open Standard (GOS) Database
-  url: https://park.ajinomoto.co.jp/recipe/card/701230/
-  date_retrieved: '2026-09-03'
-  notes: Derived from GOS Database
+  name: "Ajinomoto Park"
+  url: "https://park.ajinomoto.co.jp/recipe/card/701230/"
+  date_retrieved: "2026-09-03"
+source_status: url_only
 categories:
   - Acompañamiento
   - Bento

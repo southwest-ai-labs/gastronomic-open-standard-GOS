@@ -10,7 +10,6 @@ source:
   name: Cocina Vital
   url: 'https://www.cocinavital.mx/recetas/antojitos-mexicanos/sopes-tradicionales-con-frijoles/2018/09/'
   date_retrieved: '2026-09-03'
-  notes: Derived from GOS Database
 categories:
   - Antojito
   - Cena

@@ -11,7 +11,6 @@ source:
   name: Cocina Vital
   url: 'https://www.cocinavital.mx/recetas/sopas-cremas-y-caldos/sopa-de-tortilla-tradicional-azteca/2018/01/'
   date_retrieved: '2026-09-03'
-  notes: Derived from GOS Database
 categories:
   - Sopa
   - Entrante

@@ -8,10 +8,10 @@ region: Telangana / Hyderabad
 language: es
 license: AGPL-3.0-or-later
 source:
-  name: Gastronomic Open Standard (GOS) Database
-  url: https://food.ndtv.com/recipe-hyderabadi-haleem-218340
-  date_retrieved: '2026-09-03'
-  notes: Derived from GOS Database research
+  name: "NDTV Food"
+  url: "https://food.ndtv.com/recipe-hyderabadi-haleem-218340"
+  date_retrieved: "2026-09-03"
+source_status: url_only
 categories:
   - Plato fuerte
   - Tradicional

@@ -9,7 +9,6 @@ source:
   name: El Universal Menú
   url: 'https://www.eluniversal.com.mx/menu/receta-de-pozole-rojo-tradicional-mexicano/'
   date_retrieved: '2026-09-03'
-  notes: Derived from GOS Database
 categories:
   - Sopa / Caldo
   - Festivo

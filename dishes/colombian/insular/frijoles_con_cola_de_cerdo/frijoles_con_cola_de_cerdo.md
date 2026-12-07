@@ -5,10 +5,7 @@ title: Frijoles con Cola de Cerdo (Pig Tail Beans)
 region: Colombia
 language: es
 license: AGPL-3.0-or-later
-source:
-  name: Gastronomic Open Standard (GOS) Database
-  url: pending
-  date_retrieved: '2026-09-03'
+source_status: missing
 difficulty: ★★☆☆☆
 nutrition:
   calories: 1753

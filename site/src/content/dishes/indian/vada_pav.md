@@ -6,10 +6,10 @@ region: Bombay / Mumbai
 language: es
 license: AGPL-3.0-or-later
 source:
-  name: Gastronomic Open Standard (GOS) Database
-  url: https://hi.wikipedia.org/wiki/%E0%A4%B5%E0%A4%A1%E0%A4%BC%E0%A4%BE_%E0%A4%AA%E0%A4%BE%E0%A4%B5
-  date_retrieved: '2026-09-03'
-  notes: Derived from GOS Database
+  name: "Wikipedia (Hindi)"
+  url: "https://hi.wikipedia.org/wiki/%E0%A4%B5%E0%A4%A1%E0%A4%BC%E0%A4%BE_%E0%A4%AA%E0%A4%BE%E0%A4%B5"
+  date_retrieved: "2026-09-03"
+source_status: url_only
 categories:
   - Plato fuerte
   - Tradicional
