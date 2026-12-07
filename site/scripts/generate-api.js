@@ -10,6 +10,7 @@ const ORIGIN = process.env.SITE_ORIGIN || 'https://gos.swal.network'
 
 const repoRoot = path.resolve(__dirname, '../../')
 const dishesDir = path.join(repoRoot, 'dishes')
+const contentDir = path.join(__dirname, '../src/content')
 const apiDir = path.join(__dirname, '../public/api')
 
 // Language detection patterns
@@ -187,6 +188,75 @@ function groupRecipes(recipes) {
 }
 
 /**
+ * Read a JSON content collection from site/src/content/<name>.
+ * Ids are the file path relative to the collection root, without extension,
+ * so they match the slugs used by /api/v1 and the vector snapshot.
+ */
+function readJsonCollection(name) {
+  const base = path.join(contentDir, name)
+  const records = []
+  if (!fs.existsSync(base)) return records
+
+  function walk(dir, rel) {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name)
+      const next = rel ? `${rel}/${entry.name}` : entry.name
+      if (entry.isDirectory()) {
+        walk(full, next)
+      } else if (entry.name.endsWith('.json')) {
+        try {
+          const data = JSON.parse(fs.readFileSync(full, 'utf-8'))
+          const id = next.replace(/\.json$/, '')
+          records.push({ id, ...data })
+        } catch (error) {
+          console.error(`Error parsing ${full}:`, error.message)
+        }
+      }
+    }
+  }
+
+  walk(base, '')
+  records.sort((a, b) => String(a.id).localeCompare(String(b.id)))
+  return records
+}
+
+/**
+ * Counts computed once from the same inputs that feed the public API. Every
+ * derived artifact (index, health, countries, llms, robots, /api-docs) reads
+ * this instead of hardcoding a number.
+ */
+function computeStats(recipes) {
+  const ingredients = readJsonCollection('ingredients')
+  const substances = readJsonCollection('substances')
+  const vitamins = readJsonCollection('vitamins')
+  const conditions = readJsonCollection('conditions')
+  const diets = readJsonCollection('diets')
+  const withVariants = ingredients.filter(
+    (i) => Array.isArray(i.variants) && i.variants.length > 0,
+  ).length
+
+  return {
+    generatedAt: new Date().toISOString(),
+    source:
+      'site/src/content (ingredients, substances, vitamins, conditions, diets) + root dishes/ scan',
+    dishes: recipes.length,
+    ingredients: ingredients.length,
+    substances: substances.length,
+    vitamins: vitamins.length,
+    conditions: conditions.length,
+    diets: diets.length,
+    variants: {
+      ingredients: ingredients.length,
+      withVariants,
+      note:
+        withVariants === 0
+          ? 'no variants yet: no ingredient record declares a non-empty variants list'
+          : 'variants are copied from each ingredient record',
+    },
+  }
+}
+
+/**
  * Generate API files
  */
 function generateAPI() {
@@ -200,6 +270,11 @@ function generateAPI() {
   console.log(`   - With metadata: ${grouped.withMetadata.length}`)
   console.log(`   - Without metadata: ${grouped.withoutMetadata.length}`)
 
+  const stats = computeStats(recipes)
+  console.log(
+    `   - Ingredients: ${stats.ingredients}, substances: ${stats.substances}`,
+  )
+
   // Clean only what this script owns. Other generators (catalog, vectors,
   // ingredients) write into the same directory and must survive a re-run.
   fs.mkdirSync(apiDir, { recursive: true })
@@ -208,9 +283,13 @@ function generateAPI() {
     'all.json',
     'with-metadata.json',
     'without-metadata.json',
+    'stats.json',
   ]) {
     fs.rmSync(path.join(apiDir, f), { force: true })
   }
+  const entitiesDir = path.join(apiDir, 'entities')
+  fs.rmSync(entitiesDir, { recursive: true, force: true })
+  fs.mkdirSync(entitiesDir, { recursive: true })
   for (const lang of Object.keys(LANGUAGE_PATTERNS)) {
     fs.rmSync(path.join(apiDir, lang), { recursive: true, force: true })
   }
@@ -224,9 +303,21 @@ function generateAPI() {
 
   console.log('\n📝 Generating API endpoints...')
 
-  // 1. Create index with all available endpoints
+  // 1. Create index with all available endpoints. `totalRecipes` stays the
+  // canonical dish count; `counts` exposes the other totals so consumers do
+  // not have to guess. Every number comes from the scan above (stats.json).
   const index = {
+    contract: 'v1',
+    generatedAt: stats.generatedAt,
     totalRecipes: recipes.length,
+    counts: {
+      dishes: stats.dishes,
+      ingredients: stats.ingredients,
+      substances: stats.substances,
+      vitamins: stats.vitamins,
+      conditions: stats.conditions,
+      diets: stats.diets,
+    },
     languages: Object.keys(grouped.byLanguage).map((lang) => ({
       language: lang,
       count: grouped.byLanguage[lang].length,
@@ -241,6 +332,13 @@ function generateAPI() {
       all: '/api/all.json',
       withMetadata: '/api/with-metadata.json',
       withoutMetadata: '/api/without-metadata.json',
+      countries: '/api/countries',
+      health: '/api/health',
+      entities: '/api/entities/{entity}',
+      translate: '/api/v1/translate',
+      manifest: '/api/v1/manifest.json',
+      stats: '/api/stats.json',
+      docs: '/api-docs',
     },
   }
 
@@ -249,6 +347,32 @@ function generateAPI() {
     JSON.stringify(index, null, 2),
   )
   console.log('   ✓ /api/index.json')
+
+  // 1b. Single source of truth for every count in the public artifacts.
+  fs.writeFileSync(
+    path.join(apiDir, 'stats.json'),
+    JSON.stringify(stats, null, 2),
+  )
+  console.log('   ✓ /api/stats.json')
+
+  // 1c. Entity collections, pre-rendered from the content that the site
+  // serves. /api/entities/* reads these files instead of an empty in-memory
+  // adapter, so a static deployment never answers count:0.
+  const entitySources = {
+    dish: recipes,
+    ingredient: readJsonCollection('ingredients'),
+    substance: readJsonCollection('substances'),
+    vitamin: readJsonCollection('vitamins'),
+    condition: readJsonCollection('conditions'),
+    diet: readJsonCollection('diets'),
+  }
+  for (const [entity, records] of Object.entries(entitySources)) {
+    fs.writeFileSync(
+      path.join(entitiesDir, `${entity}.json`),
+      JSON.stringify({ entity, count: records.length, records }, null, 2),
+    )
+    console.log(`   ✓ /api/entities/${entity} (${records.length})`)
+  }
 
   // 2. All recipes
   fs.writeFileSync(

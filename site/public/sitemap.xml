@@ -9,6 +9,10 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://gos.swal.network/api-docs/</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://gos.swal.network/api/</loc>
     <priority>0.8</priority>
   </url>
@@ -34,6 +38,10 @@
   </url>
   <url>
     <loc>https://gos.swal.network/countries/chilean/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/countries/china/</loc>
     <priority>0.6</priority>
   </url>
   <url>
@@ -101,7 +109,39 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://gos.swal.network/ingredients/beverages/cerveza/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/ingredients/beverages/gaseosa/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/ingredients/condiments/achiote/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/ingredients/condiments/aji_amarillo/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://gos.swal.network/ingredients/condiments/ajo/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/ingredients/condiments/azucar/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/ingredients/condiments/bicarbonato/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/ingredients/condiments/canela/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/ingredients/condiments/chocolate_mesa/</loc>
     <priority>0.6</priority>
   </url>
   <url>
@@ -109,7 +149,31 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://gos.swal.network/ingredients/condiments/cinco_especias/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/ingredients/condiments/clavo_olor/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://gos.swal.network/ingredients/condiments/comino/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/ingredients/condiments/culantro/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/ingredients/condiments/curry/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/ingredients/condiments/glutamato/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/ingredients/condiments/guascas/</loc>
     <priority>0.6</priority>
   </url>
   <url>
@@ -117,7 +181,59 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://gos.swal.network/ingredients/condiments/laurel/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/ingredients/condiments/levadura/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/ingredients/condiments/miel_cana/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/ingredients/condiments/miel/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/ingredients/condiments/mostaza/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/ingredients/condiments/nuez_moscada/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/ingredients/condiments/oregano/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://gos.swal.network/ingredients/condiments/panela/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/ingredients/condiments/paprika/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/ingredients/condiments/pasta_ajonjoli/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/ingredients/condiments/pimienta_blanca/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/ingredients/condiments/pimienta_negra/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/ingredients/condiments/pimienta_sichuan/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/ingredients/condiments/polvo_hornear/</loc>
     <priority>0.6</priority>
   </url>
   <url>
@@ -125,7 +241,27 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://gos.swal.network/ingredients/condiments/tomillo/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/ingredients/condiments/vainilla/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/ingredients/condiments/vinagre/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/ingredients/condiments/vino_cocina/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://gos.swal.network/ingredients/dairy/crema_leche/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/ingredients/dairy/leche_condensada/</loc>
     <priority>0.6</priority>
   </url>
   <url>
@@ -141,7 +277,31 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://gos.swal.network/ingredients/dairy/suero_costeno/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://gos.swal.network/ingredients/fruits/aguacate/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/ingredients/fruits/banano/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/ingredients/fruits/coco/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/ingredients/fruits/goji/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/ingredients/fruits/jujuba/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/ingredients/fruits/leche_coco/</loc>
     <priority>0.6</priority>
   </url>
   <url>
@@ -149,7 +309,43 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://gos.swal.network/ingredients/fruits/mango/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/ingredients/fruits/naranja/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/ingredients/fruits/papaya/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/ingredients/fruits/pina/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/ingredients/fruits/sandia/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://gos.swal.network/ingredients/grains/almidon_yuca/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/ingredients/grains/almidon/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/ingredients/grains/amaranto/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/ingredients/grains/arepa/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/ingredients/grains/arroz_glutinoso/</loc>
     <priority>0.6</priority>
   </url>
   <url>
@@ -157,11 +353,51 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://gos.swal.network/ingredients/grains/avena/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/ingredients/grains/fideos/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/ingredients/grains/harina_maiz/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://gos.swal.network/ingredients/grains/harina_trigo/</loc>
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://gos.swal.network/ingredients/grains/harina_yuca/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://gos.swal.network/ingredients/grains/maiz/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/ingredients/grains/masa_hojaldre/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/ingredients/grains/mijo/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/ingredients/grains/nian_gao/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/ingredients/grains/pan_vapor/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/ingredients/legumes/arveja/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/ingredients/legumes/frijol_adzuki/</loc>
     <priority>0.6</priority>
   </url>
   <url>
@@ -173,7 +409,19 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://gos.swal.network/ingredients/legumes/mani/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/ingredients/oils/aceite_achiote/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://gos.swal.network/ingredients/oils/aceite_ajonjoli/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/ingredients/oils/aceite_picante/</loc>
     <priority>0.6</priority>
   </url>
   <url>
@@ -181,7 +429,35 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://gos.swal.network/ingredients/oils/manteca_cerdo/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/ingredients/proteins/anguila/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/ingredients/proteins/calamar/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/ingredients/proteins/camaron/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/ingredients/proteins/cangrejo/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/ingredients/proteins/caracol/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://gos.swal.network/ingredients/proteins/carne_res/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/ingredients/proteins/cecina/</loc>
     <priority>0.6</priority>
   </url>
   <url>
@@ -189,7 +465,43 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://gos.swal.network/ingredients/proteins/chicharron/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/ingredients/proteins/chigüiro/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/ingredients/proteins/chorizo/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/ingredients/proteins/huevo_pidan/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://gos.swal.network/ingredients/proteins/huevo/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/ingredients/proteins/jamon/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/ingredients/proteins/mejillon/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/ingredients/proteins/mojojoy/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/ingredients/proteins/morcilla/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/ingredients/proteins/ostion/</loc>
     <priority>0.6</priority>
   </url>
   <url>
@@ -197,7 +509,31 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://gos.swal.network/ingredients/proteins/piangua/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://gos.swal.network/ingredients/proteins/pollo/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/ingredients/proteins/pulpo/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/ingredients/proteins/salchicha/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/ingredients/proteins/tocino/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/ingredients/sauces/caldo/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/ingredients/sauces/doubanjiang/</loc>
     <priority>0.6</priority>
   </url>
   <url>
@@ -205,7 +541,59 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://gos.swal.network/ingredients/sauces/hoisin/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/ingredients/sauces/mayonesa/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/ingredients/sauces/pasta_soya/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/ingredients/sauces/salsa_chile_crujiente/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/ingredients/sauces/salsa_ostion/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://gos.swal.network/ingredients/sauces/salsa_soya/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/ingredients/sauces/salsa_tomate/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/ingredients/sauces/salsa_trigo_dulce/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/ingredients/vegetables/ahuyama/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/ingredients/vegetables/aji_picante/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/ingredients/vegetables/apio/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/ingredients/vegetables/arracacha/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/ingredients/vegetables/brocoli/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/ingredients/vegetables/brote_bambu/</loc>
     <priority>0.6</priority>
   </url>
   <url>
@@ -217,6 +605,38 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://gos.swal.network/ingredients/vegetables/champinon/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/ingredients/vegetables/cubio/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/ingredients/vegetables/enoki/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/ingredients/vegetables/habichuela/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/ingredients/vegetables/lechuga/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/ingredients/vegetables/nabo/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/ingredients/vegetables/nori/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/ingredients/vegetables/ñame/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://gos.swal.network/ingredients/vegetables/papa_criolla/</loc>
     <priority>0.6</priority>
   </url>
@@ -225,7 +645,15 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://gos.swal.network/ingredients/vegetables/pepino/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://gos.swal.network/ingredients/vegetables/pimenton_rojo/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/ingredients/vegetables/pimenton_verde/</loc>
     <priority>0.6</priority>
   </url>
   <url>
@@ -234,6 +662,14 @@
   </url>
   <url>
     <loc>https://gos.swal.network/ingredients/vegetables/platano_verde/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/ingredients/vegetables/puerro_chino/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/ingredients/vegetables/shiitake/</loc>
     <priority>0.6</priority>
   </url>
   <url>
@@ -257,7 +693,15 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://gos.swal.network/recipes/american/bananas_foster/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://gos.swal.network/recipes/american/bbq_pork_ribs/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/recipes/american/beignet/</loc>
     <priority>0.6</priority>
   </url>
   <url>
@@ -277,6 +721,14 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://gos.swal.network/recipes/american/chess_pie/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/recipes/american/chicago_hot_dog/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://gos.swal.network/recipes/american/chicken_and_waffles/</loc>
     <priority>0.6</priority>
   </url>
@@ -289,6 +741,14 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://gos.swal.network/recipes/american/cincinnati_chili/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/recipes/american/cioppino/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://gos.swal.network/recipes/american/clam_chowder_boston/</loc>
     <priority>0.6</priority>
   </url>
@@ -298,6 +758,10 @@
   </url>
   <url>
     <loc>https://gos.swal.network/recipes/american/classic_cheeseburger/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/recipes/american/cobb_salad/</loc>
     <priority>0.6</priority>
   </url>
   <url>
@@ -321,11 +785,43 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://gos.swal.network/recipes/american/etouffee/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://gos.swal.network/recipes/american/fried_chicken_southern/</loc>
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://gos.swal.network/recipes/american/frito_pie/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/recipes/american/frybread/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/recipes/american/garbage_plate/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://gos.swal.network/recipes/american/gumbo_louisiana/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/recipes/american/hoppin_john/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/recipes/american/hot_brown/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/recipes/american/hushpuppy/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/recipes/american/italian_beef/</loc>
     <priority>0.6</priority>
   </url>
   <url>
@@ -346,6 +842,22 @@
   </url>
   <url>
     <loc>https://gos.swal.network/recipes/american/meatloaf_with_glaze/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/recipes/american/mission_burrito/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/recipes/american/muffuletta/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/recipes/american/nashville_hot_chicken/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/recipes/american/oysters_rockefeller/</loc>
     <priority>0.6</priority>
   </url>
   <url>
@@ -373,6 +885,10 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://gos.swal.network/recipes/american/red_beans_and_rice/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://gos.swal.network/recipes/american/reuben_sandwich/</loc>
     <priority>0.6</priority>
   </url>
@@ -385,11 +901,19 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://gos.swal.network/recipes/american/succotash/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://gos.swal.network/recipes/american/tennessee_pulled_chicken/</loc>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://gos.swal.network/recipes/american/texas_chili_con_carne/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/recipes/american/waldorf_salad/</loc>
     <priority>0.6</priority>
   </url>
   <url>
@@ -493,6 +1017,10 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://gos.swal.network/recipes/brazilian/abara/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://gos.swal.network/recipes/brazilian/acai_na_tigela/</loc>
     <priority>0.6</priority>
   </url>
@@ -501,7 +1029,27 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://gos.swal.network/recipes/brazilian/arroz_carreteiro/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/recipes/brazilian/arrumadinho/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://gos.swal.network/recipes/brazilian/baiao_de_dois/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/recipes/brazilian/barreado/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/recipes/brazilian/bauru/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/recipes/brazilian/beijinho/</loc>
     <priority>0.6</priority>
   </url>
   <url>
@@ -517,11 +1065,23 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://gos.swal.network/recipes/brazilian/buchada_de_bode/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://gos.swal.network/recipes/brazilian/caipirinha/</loc>
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://gos.swal.network/recipes/brazilian/camarao_na_moranga/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://gos.swal.network/recipes/brazilian/caruru/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/recipes/brazilian/casquinha_de_siri/</loc>
     <priority>0.6</priority>
   </url>
   <url>
@@ -537,11 +1097,23 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://gos.swal.network/recipes/brazilian/curau/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/recipes/brazilian/cuscuz_paulista/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://gos.swal.network/recipes/brazilian/escondidinho_de_carne_de_sol/</loc>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://gos.swal.network/recipes/brazilian/farofa_de_mandioca/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/recipes/brazilian/feijao_tropeiro/</loc>
     <priority>0.6</priority>
   </url>
   <url>
@@ -557,11 +1129,27 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://gos.swal.network/recipes/brazilian/manicoba/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/recipes/brazilian/mocoto/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://gos.swal.network/recipes/brazilian/moqueca_capixaba/</loc>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://gos.swal.network/recipes/brazilian/moqueca_de_peixe/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/recipes/brazilian/pacoca/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/recipes/brazilian/pamonha/</loc>
     <priority>0.6</priority>
   </url>
   <url>
@@ -577,7 +1165,23 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://gos.swal.network/recipes/brazilian/pe_de_moleque/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/recipes/brazilian/pirao/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://gos.swal.network/recipes/brazilian/pudim_de_leite/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/recipes/brazilian/quindim/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/recipes/brazilian/sarapatel/</loc>
     <priority>0.6</priority>
   </url>
   <url>
@@ -589,7 +1193,15 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://gos.swal.network/recipes/brazilian/vaca_atolada/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://gos.swal.network/recipes/brazilian/vatapa/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/recipes/brazilian/virado/</loc>
     <priority>0.6</priority>
   </url>
   <url>
@@ -630,6 +1242,18 @@
   </url>
   <url>
     <loc>https://gos.swal.network/recipes/chilean/sopaipillas/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/recipes/china/principales/gongbao-jiding/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/recipes/china/principales/huiguo-rou/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/recipes/china/principales/mapo-doufu/</loc>
     <priority>0.6</priority>
   </url>
   <url>
@@ -1733,6 +2357,10 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://gos.swal.network/recipes/mexican/atapakua/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://gos.swal.network/recipes/mexican/barbacoa_de_borrego/</loc>
     <priority>0.6</priority>
   </url>
@@ -1741,7 +2369,15 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://gos.swal.network/recipes/mexican/cafe_de_olla/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://gos.swal.network/recipes/mexican/carnitas_de_michoacan/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/recipes/mexican/champurrado/</loc>
     <priority>0.6</priority>
   </url>
   <url>
@@ -1765,6 +2401,18 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://gos.swal.network/recipes/mexican/corunda/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/recipes/mexican/encacahuatado/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/recipes/mexican/enchilada_potosina/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://gos.swal.network/recipes/mexican/enchiladas_verdes/</loc>
     <priority>0.6</priority>
   </url>
@@ -1781,11 +2429,39 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://gos.swal.network/recipes/mexican/guajolota/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://gos.swal.network/recipes/mexican/huarache_de_cecina/</loc>
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://gos.swal.network/recipes/mexican/manchamanteles/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/recipes/mexican/memela/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/recipes/mexican/mixiote/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://gos.swal.network/recipes/mexican/mole_amarillo/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/recipes/mexican/mole_blanco/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/recipes/mexican/mole_de_caderas/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/recipes/mexican/mole_de_olla/</loc>
     <priority>0.6</priority>
   </url>
   <url>
@@ -1797,6 +2473,10 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://gos.swal.network/recipes/mexican/mole_prieto/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://gos.swal.network/recipes/mexican/mole_verde_oaxaqueno/</loc>
     <priority>0.6</priority>
   </url>
@@ -1805,7 +2485,15 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://gos.swal.network/recipes/mexican/pan_de_cazon/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://gos.swal.network/recipes/mexican/panuchos_yucatecos/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/recipes/mexican/papadzul/</loc>
     <priority>0.6</priority>
   </url>
   <url>
@@ -1821,11 +2509,23 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://gos.swal.network/recipes/mexican/pozol/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://gos.swal.network/recipes/mexican/pozole_rojo/</loc>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://gos.swal.network/recipes/mexican/quesadillas_de_flor_de_calabaza/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/recipes/mexican/relleno_negro/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/recipes/mexican/salbut/</loc>
     <priority>0.6</priority>
   </url>
   <url>
@@ -1850,6 +2550,18 @@
   </url>
   <url>
     <loc>https://gos.swal.network/recipes/mexican/tamales_oaxaquenos/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/recipes/mexican/tascalate/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/recipes/mexican/tejate/</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gos.swal.network/recipes/mexican/tepache/</loc>
     <priority>0.6</priority>
   </url>
   <url>

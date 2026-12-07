@@ -118,3 +118,30 @@ export function translateEntity(
     supported_locales: SUPPORTED_LOCALES,
   }
 }
+
+/** Locales that actually carry at least one alias for this item. */
+export function aliasLocales(item: CatalogItem): string[] {
+  return Object.entries(item.aliases)
+    .filter(([, list]) => Array.isArray(list) && list.length > 0)
+    .map(([locale]) => locale)
+}
+
+/**
+ * Entries of one type that have translation data. The static catalog only
+ * publishes entries with at least one alias: a record with `aliases: {}`
+ * cannot answer any lookup, and including it would inflate the count without
+ * adding a translation.
+ */
+export function aliasCatalog(
+  catalog: CatalogItem[],
+  type: 'dish' | 'ingredient' | 'substance',
+): CatalogItem[] {
+  return catalog
+    .filter((item) => item.type === type && aliasLocales(item).length > 0)
+    .sort((a, b) => a.id.localeCompare(b.id))
+}
+
+/** Union of the locales that have data across the given items. */
+export function localesOf(items: CatalogItem[]): string[] {
+  return [...new Set(items.flatMap(aliasLocales))].sort()
+}

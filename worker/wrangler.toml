@@ -10,13 +10,25 @@ compatibility_flags = ["nodejs_compat"]
 ORIGIN_URL = "https://gos.swal.network"
 
 # Sin KV ni D1: el gateway no tiene base de datos (decision del owner,
-# 2026-10-21). El unico limite anonimo es la rafaga por IP (30/60 s) sobre el
-# Rate Limiting binding. namespace_id: entero propio de esta cuenta, unico por
-# limiter.
+# 2026-10-21). El unico limite anonimo es la rafaga por IP sobre el Rate
+# Limiting binding. OJO: ese binding es APROXIMADO y por ubicacion (contadores
+# locales sincronizados en segundo plano). 30/60 s es el umbral configurado,
+# no una cuota garantizada: en la practica una rafaga puede superarlo antes de
+# que los contadores converjan. La documentacion no promete una cifra fija.
 [[ratelimits]]
 name = "RL_FREE_BURST"
 namespace_id = "7101"
 simple = { limit = 30, period = 60 }
+
+# Routing: NO se declara [[routes]] aqui. El worker se publica como Custom
+# Domain `api.gos.swal.network` (Workers > Triggers > Custom Domains), y el
+# sitio `gos.swal.network` es Cloudflare Pages (sin gateway ni limiter).
+# Si algun dia se quiere el limiter delante de gos.swal.network hay que mover
+# el dominio a un Worker con [[routes]] y borrar el Custom Domain actual; eso
+# cambia DNS/routing y requiere aprobacion del owner. Comando para verificar
+# el estado actual sin tocar nada:
+#   npx wrangler deployments list --name gos-api-gateway
+#   curl -s https://api.gos.swal.network/api/routes
 
 # Eliminado el 2026-10-15 junto con el resto del cobro:
 #   [ai] binding = "AI"           -> sin inferencia; /api/ai/infer responde 404

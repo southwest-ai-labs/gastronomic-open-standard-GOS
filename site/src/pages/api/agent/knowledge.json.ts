@@ -4,9 +4,12 @@ export const GET: APIRoute = async () => {
   const payload = {
     graph: '/graph-data.json',
     catalog: '/api/by-country/catalog.json',
-    ingredients: '/api/ingredients/variants.json',
+    ingredients: '/api/entities/ingredient',
     substances: '/api/substances.json',
     evidence: '/api/evidence.json',
+    countries: '/api/countries',
+    health: '/api/health',
+    translate: '/api/v1/translate',
     seo: {
       jsonld:
         'site/src/lib/seo.ts — recipeJsonLd / ingredientJsonLd / substanceJsonLd',

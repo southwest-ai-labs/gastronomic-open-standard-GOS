@@ -25,8 +25,10 @@
  * Hardening (review round 2, 2026-10-15) — the abuse limit is FAIL-CLOSED:
  *
  *   - The burst limiter (`RL_FREE_BURST`) runs on EVERY route, antes de servir
- *     de cache, incluidas las OPEN_ROUTES. Sin esa rafaga, los datos abiertos
- *     solo tenian el limite de 30/min del binding y ningun tope diario.
+ *     de cache, incluidas las OPEN_ROUTES. Es un limite APROXIMADO del binding
+ *     de Cloudflare (por ubicacion, no estricto): frena rafagas abusivas, pero
+ *     no garantiza un cupo fijo por minuto. La documentacion no debe prometer
+ *     una cifra que el binding no puede cumplir.
  *   - Si el limiter falta o lanza, la respuesta es 503 (no fail-open): el
  *     gateway no puede prometer el limite, asi que no sirve.
  *   - La identidad es SOLO `CF-Connecting-IP` (cabecera del edge, no
@@ -37,8 +39,10 @@
 
 export interface Env {
   /**
-   * Workers Rate Limiting binding: rafaga anonima por IP (30/60s).
-   * Obligatorio: si falta, el gateway responde 503 (fail-closed).
+   * Workers Rate Limiting binding: rafaga anonima por IP. Aproximado y por
+   * ubicacion (limite local con sincronizacion en segundo plano): NO es una
+   * cuota estricta de 30/min. Obligatorio: si falta, el gateway responde 503
+   * (fail-closed).
    */
   RL_FREE_BURST?: RateLimit
   ORIGIN_URL?: string
@@ -134,6 +138,10 @@ const OPEN_ROUTES = {
   countryRecipes: '/api/by-country/:country.json',
   allRecipes: '/api/all.json',
   withMetadata: '/api/with-metadata.json',
+  countries: '/api/countries',
+  entities: '/api/entities/{entity}',
+  translate: '/api/v1/translate',
+  health: '/api/health',
   graphData: '/graph-data.json',
   llmsSummary: '/llms.txt',
   llmsFull: '/llms-full.txt',
@@ -172,7 +180,10 @@ export default {
       return jsonResponse(
         {
           error: 'Rate limit exceeded: too many requests, slow down.',
-          message: 'Burst limit: 30 requests/minute per IP.',
+          // El binding de Cloudflare es aproximado y por ubicacion: no existe
+          // un cupo fijo por minuto que se pueda prometer. Solo la rafaga.
+          message:
+            'Best-effort burst limiter tripped. Retry after the Retry-After window; no fixed quota is guaranteed.',
         },
         429,
         { 'Retry-After': '60' },
@@ -189,7 +200,8 @@ export default {
         authentication:
           'none: this API is open and no credential is required or read',
         rateLimits: {
-          burst: '30 requests/minute per IP',
+          mode: 'best-effort',
+          note: 'Approximate burst limiting per Cloudflare location. No request-per-minute quota is guaranteed; back off on HTTP 429.',
         },
         routes: OPEN_ROUTES,
         documentation: `${originUrl}/llms-full.txt`,
