@@ -4,7 +4,7 @@
 
 Grafo de conocimiento abierto de la gastronomía mundial: **recetas ↔ ingredientes ↔
 vitaminas ↔ sustancias bioactivas ↔ sabores ↔ técnicas ↔ afecciones ↔ dietas ↔ regiones**.
-Los archivos del repo son la base de datos, con cifras medidas: **534 platos** en Markdown
+Los archivos del repo son la base de datos, con cifras medidas: **536 platos** en Markdown
 (562 archivos menos 22 README y 6 índices regionales) y
 los ingredientes en JSON — **144 ingredientes publicados**, **510 pendientes de revisión**
 fuera de la colección publicada, y **36 con nutrición no nula** (registros publicados cuyo

@@ -5,7 +5,7 @@
 
 An open knowledge graph of world gastronomy: **recipes ↔ ingredients ↔ vitamins ↔
 bioactive substances ↔ flavors ↔ techniques ↔ health conditions ↔ diets ↔ regions**.
-The repo files are the database, with measured counts: **534 dishes** in Markdown
+The repo files are the database, with measured counts: **536 dishes** in Markdown
 (562 files minus 22 README and 6 regional indexes), and
 ingredients as JSON — **144 published ingredients**, **510 pending review** stubs kept
 out of the published collection, and **36 with non-zero nutrition** (published records
