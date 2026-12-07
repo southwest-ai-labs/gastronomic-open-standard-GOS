@@ -5,6 +5,7 @@ title: Idli Sambar
 region: Tamil Nadu / Sur de la India
 language: es
 license: AGPL-3.0-or-later
+source_license: CC-BY-SA-4.0
 source:
   name: "Wikipedia (Hindi)"
   url: "https://hi.wikipedia.org/wiki/%E0%A4%87%E0%A4%A1%E0%A4%B2%E0%A5%80"

@@ -3,6 +3,7 @@ title: Café de olla
 region: Centro y sur de México
 language: es
 license: AGPL-3.0-or-later
+source_license: CC-BY-SA-4.0
 source:
   name: Wikipedia en español
   url: 'https://es.wikipedia.org/wiki/Caf%C3%A9_de_olla'

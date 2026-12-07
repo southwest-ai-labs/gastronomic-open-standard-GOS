@@ -7,6 +7,7 @@ title: Buri Daikon
 region: Toyama / Hokuriku
 language: es
 license: AGPL-3.0-or-later
+source_license: CC-BY-SA-4.0
 source:
   name: "Wikipedia (Japanese)"
   url: "https://ja.wikipedia.org/wiki/%E3%81%B6%E3%82%8A%E3%81%A0%E3%81%84%E3%81%93%E3%82%93"

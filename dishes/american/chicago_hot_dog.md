@@ -3,6 +3,7 @@ title: Perro caliente de Chicago (Chicago-style hot dog)
 region: Chicago, Illinois
 language: es
 license: AGPL-3.0-or-later
+source_license: CC-BY-SA-4.0
 source:
   name: Wikipedia en inglés
   url: 'https://en.wikipedia.org/wiki/Chicago-style_hot_dog'

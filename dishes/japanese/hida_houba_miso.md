@@ -6,6 +6,7 @@ title: Hida Houba Miso
 region: Gifu (Takayama)
 language: es
 license: AGPL-3.0-or-later
+source_license: CC-BY-SA-4.0
 source:
   name: "Wikipedia (Japanese)"
   url: "https://ja.wikipedia.org/wiki/%E6%9C%B4%E8%90%89%E2%80%93%E3%81%BF%E3%81%9D"

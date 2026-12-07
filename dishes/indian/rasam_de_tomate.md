@@ -5,6 +5,7 @@ title: Rasam de Tomate
 region: Tamil Nadu / Sur de la India
 language: es
 license: AGPL-3.0-or-later
+source_license: CC-BY-SA-4.0
 source:
   name: "Wikipedia (Hindi)"
   url: "https://hi.wikipedia.org/wiki/%E0%A4%B0%E0%A4%B8%E0%A4%AE"

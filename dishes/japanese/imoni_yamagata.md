@@ -7,6 +7,7 @@ title: Imoni Yamagata
 region: Yamagata
 language: es
 license: AGPL-3.0-or-later
+source_license: CC-BY-SA-4.0
 source:
   name: "Wikipedia (Japanese)"
   url: "https://ja.wikipedia.org/wiki/%E3%81%84%E3%82%82%E3%81%AB"

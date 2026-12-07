@@ -7,6 +7,7 @@ title: Unagi no Kabayaki
 region: Shizuoka (Hamamatsu)
 language: es
 license: AGPL-3.0-or-later
+source_license: CC-BY-SA-4.0
 source:
   name: "Wikipedia (Japanese)"
   url: "https://ja.wikipedia.org/wiki/%E8%92%B2%E7%84%BC"

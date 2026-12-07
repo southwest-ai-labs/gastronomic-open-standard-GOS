@@ -3,6 +3,7 @@ title: Casquinha de siri
 region: Litoral do Brasil
 language: pt
 license: AGPL-3.0-or-later
+source_license: CC-BY-SA-4.0
 source:
   name: Wikipédia em português
   url: 'https://pt.wikipedia.org/wiki/Casquinha_de_siri'

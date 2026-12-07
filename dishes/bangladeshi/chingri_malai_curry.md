@@ -7,6 +7,7 @@ title: Chingri Malai Curry
 region: Khulna
 language: es
 license: AGPL-3.0-or-later
+source_license: CC-BY-SA-4.0
 source:
   name: "Wikipedia (English)"
   url: "https://en.wikipedia.org/wiki/Chingri_malai_curry"

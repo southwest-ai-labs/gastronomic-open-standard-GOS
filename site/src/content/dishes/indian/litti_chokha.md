@@ -7,6 +7,7 @@ title: Litti Chokha
 region: Bihar
 language: es
 license: AGPL-3.0-or-later
+source_license: CC-BY-SA-4.0
 source:
   name: "Wikipedia (Hindi)"
   url: "https://hi.wikipedia.org/wiki/%E0%A4%B2%E0%A4%BF%E0%A4%9F%E0%A5%8D%E0%A4%9F%E0%A5%80_%E0%A4%9A%E0%A5%8B%E0%A4%96%E0%A4%BE"

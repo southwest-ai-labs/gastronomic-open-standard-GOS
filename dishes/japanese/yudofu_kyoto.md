@@ -7,6 +7,7 @@ title: Yudofu Kyoto
 region: Kyoto
 language: es
 license: AGPL-3.0-or-later
+source_license: CC-BY-SA-4.0
 source:
   name: "Wikipedia (Japanese)"
   url: "https://ja.wikipedia.org/wiki/%E6%B9%AF%E2%80%93%E8%B1%86%E8%85%90"

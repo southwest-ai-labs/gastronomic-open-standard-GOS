@@ -5,6 +5,7 @@ title: Pato no Tucupi
 region: Pará, Brasil
 language: pt
 license: AGPL-3.0-or-later
+source_license: CC-BY-SA-4.0
 source:
   name: estadao.com.br
   url: 'https://paladar.estadao.com.br/noticias/comida,pato-no-tucupi-tradicao-do-cirio-de-nazare,70003461234'

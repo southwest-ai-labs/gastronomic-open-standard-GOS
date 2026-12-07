@@ -7,6 +7,7 @@ title: Indori Poha
 region: Madhya Pradesh / Indore
 language: es
 license: AGPL-3.0-or-later
+source_license: CC-BY-SA-4.0
 source:
   name: "Wikipedia (Hindi)"
   url: "https://hi.wikipedia.org/wiki/%E0%A4%AA%E0%A5%8B%E0%A4%B9%E0%A4%BE"

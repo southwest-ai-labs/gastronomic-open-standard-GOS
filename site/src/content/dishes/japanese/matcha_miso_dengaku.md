@@ -7,6 +7,7 @@ title: Matcha Miso Dengaku
 region: Aichi (Nagoya) / Kyoto
 language: es
 license: AGPL-3.0-or-later
+source_license: CC-BY-SA-4.0
 source:
   name: "Wikipedia (Japanese)"
   url: "https://ja.wikipedia.org/wiki/%E8%B1%86%E8%85%90%E7%94%B0%E4%B9%90"

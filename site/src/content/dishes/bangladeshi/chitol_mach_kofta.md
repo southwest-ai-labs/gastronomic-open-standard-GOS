@@ -7,6 +7,7 @@ title: Chitol Macher Muitha
 region: Dhaka
 language: es
 license: AGPL-3.0-or-later
+source_license: CC-BY-SA-4.0
 source:
   name: "Wikipedia (English)"
   url: "https://en.wikipedia.org/wiki/Chitala_chitala"

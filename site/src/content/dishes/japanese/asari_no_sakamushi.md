@@ -9,6 +9,7 @@ title: Asari no Sakamushi
 region: Izakaya / Nacional
 language: es
 license: AGPL-3.0-or-later
+source_license: CC-BY-SA-4.0
 source:
   name: "Wikipedia (Japanese)"
   url: "https://ja.wikipedia.org/wiki/%E3%82%A2%E3%82%B5%E3%83%AA"

@@ -3,6 +3,7 @@ title: Buchada de bode
 region: Nordeste do Brasil
 language: pt
 license: AGPL-3.0-or-later
+source_license: CC-BY-SA-4.0
 source:
   name: Wikipédia em português
   url: 'https://pt.wikipedia.org/wiki/Buchada_de_bode'

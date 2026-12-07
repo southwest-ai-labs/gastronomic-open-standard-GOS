@@ -7,6 +7,7 @@ title: Shorshe Ilish
 region: Barisal
 language: es
 license: AGPL-3.0-or-later
+source_license: CC-BY-SA-4.0
 source:
   name: "Wikipedia (English)"
   url: "https://en.wikipedia.org/wiki/Shorshe_Ilish"

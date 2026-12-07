@@ -5,6 +5,7 @@ title: Açaí na Tigela
 region: Pará / Brasil
 language: pt
 license: AGPL-3.0-or-later
+source_license: CC-BY-SA-4.0
 source:
   name: panelinha.com.br
   url: 'https://www.panelinha.com.br/receita/acai-na-tigela'

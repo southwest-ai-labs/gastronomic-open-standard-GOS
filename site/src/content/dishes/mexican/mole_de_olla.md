@@ -3,6 +3,7 @@ title: Mole de olla
 region: Centro de México
 language: es
 license: AGPL-3.0-or-later
+source_license: CC-BY-SA-4.0
 source:
   name: Wikipedia en español
   url: 'https://es.wikipedia.org/wiki/Mole_de_olla'

@@ -6,6 +6,7 @@ title: Unadon (Anguila sobre Arroz)
 region: Hamamatsu
 language: es
 license: AGPL-3.0-or-later
+source_license: CC-BY-SA-4.0
 source:
   name: "Wikipedia (Japanese)"
   url: "https://ja.wikipedia.org/wiki/%E9%B0%BB%E9%87%8D"
