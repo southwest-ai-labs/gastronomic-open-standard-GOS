@@ -82,6 +82,8 @@ El Mote de Queso es una sopa cremosa y emblemática de la región Caribe, especi
 - 2 dientes de ajo
 - 2 cucharadas de mantequilla
 - 1 taza de suero costeño (opcional, para servir)
+- 1 taza de hogao (cebolla, tomate, ajo, achiote), variante
+- Jugo de 1 limón, variante
 - Sal y pimienta al gusto
 - Cilantro fresco para decorar
 
@@ -102,6 +104,7 @@ El Mote de Queso es una sopa cremosa y emblemática de la región Caribe, especi
 * Puedes añadir leche para una textura más cremosa.
 * El suero costeño realza el sabor y aporta acidez.
 * Sirve con yuca cocida o arroz blanco como acompañamiento tradicional.
+* Otra versión costeña usa hogao en lugar del sofrito y añade el jugo de un limón al final, justo antes de servir.
 
 ---
 
