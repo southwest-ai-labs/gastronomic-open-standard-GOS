@@ -1,9 +1,9 @@
 import { defineConfig } from '@playwright/test'
 
-const PROD_BASE = process.env.PRODUCTION_BASE || 'https://gos-site.pages.dev'
+const PROD_BASE = process.env.PRODUCTION_BASE || 'https://gos.swal.network'
 const isProductionRun = process.env.RUN_AGAINST_PRODUCTION === '1'
 
-// Canonical deploy: Cloudflare Pages at root path (GitHub Pages retired 2026-09-05).
+// Public host is https://gos.swal.network. gos-site.pages.dev is the Pages hostname.
 const LOCAL_BASE = 'http://localhost:4321'
 
 export default defineConfig({

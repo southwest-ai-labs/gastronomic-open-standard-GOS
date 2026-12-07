@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Deploy GOS site to Cloudflare Pages (canonical single-target deploy).
-# GitHub Pages retired 2026-09-05 — Cloudflare Pages (gos-site.pages.dev) only.
+# GitHub Pages retired 2026-09-05. Pages project gos-site.
+# Public host and smoke target: https://gos.swal.network.
 #
 # Token resolution order (never commit a token, never echo it):
 #   1. $CLOUDFLARE_API_TOKEN (env, CI secret or your shell)
@@ -56,12 +57,12 @@ echo "==> [4/4] pages deploy"
 
 echo "==> smoke"
 for i in 1 2 3 4 5; do
-  CODE=$(curl -s -o /dev/null -w "%{http_code}" -m 20 "https://gos-site.pages.dev/") || CODE="000"
+  CODE=$(curl -s -o /dev/null -w "%{http_code}" -m 20 "https://gos.swal.network/") || CODE="000"
   [[ "$CODE" == "200" ]] && break
   echo "  attempt $i: HTTP $CODE, retry in 15s…"
   sleep 15
 done
-echo "  https://gos-site.pages.dev/ -> HTTP $CODE"
+echo "  https://gos.swal.network/ -> HTTP $CODE"
 [[ "$CODE" == "200" ]] || { echo "SMOKE FAILED"; exit 1; }
-curl -s -o /dev/null -w "  api/health -> HTTP %{http_code}\n" -m 20 "https://gos-site.pages.dev/api/health"
+curl -s -o /dev/null -w "  api/health -> HTTP %{http_code}\n" -m 20 "https://gos.swal.network/api/health"
 echo "DEPLOY OK"

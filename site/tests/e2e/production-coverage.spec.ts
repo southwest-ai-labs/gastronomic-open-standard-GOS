@@ -1,9 +1,9 @@
 import { expect, test } from '@playwright/test'
 
-// Production E2E coverage — points at the live Cloudflare Pages deployment.
-// baseURL is set in playwright.config.ts to PRODUCTION_BASE.
+// Production E2E coverage — points at https://gos.swal.network.
+// This spec ignores the Playwright baseURL and calls PROD directly.
 
-const PROD = process.env.PRODUCTION_BASE || 'https://gos-site.pages.dev'
+const PROD = process.env.PRODUCTION_BASE || 'https://gos.swal.network'
 
 const topLevelRoutes = [
   '/',
