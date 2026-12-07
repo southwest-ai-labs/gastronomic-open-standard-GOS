@@ -3,6 +3,11 @@ packages:
   - "packages/gos-client"
   - "packages/health-contract"
 
+# Igual que el valor por defecto de pnpm 11, pero explicito: un install local
+# con minimumReleaseAge mas laxo escribia lockfiles que la politica de CI
+# rechazaba (ERR_PNPM_MINIMUM_RELEASE_AGE_VIOLATION) y rompia todas las ramas.
+minimumReleaseAge: 1440
+
 allowBuilds:
   esbuild: set this to true or false
   protobufjs: set this to true or false
