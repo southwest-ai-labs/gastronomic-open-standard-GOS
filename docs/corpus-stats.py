@@ -27,6 +27,8 @@ def count_ingredient_json(ingredients_dir):
     published = 0
     pending_review = 0
     nonzero_nutrition = 0
+    with_source_url = 0
+    with_nominal_source = 0
 
     for path in sorted(ingredients_dir.rglob('*.json')):
         if 'pending_review' in path.parts:
@@ -45,11 +47,50 @@ def count_ingredient_json(ingredients_dir):
             record = {}
         if has_positive_number(record.get(NUTRITION_KEY)):
             nonzero_nutrition += 1
+        sources = record.get('sources')
+        if isinstance(sources, dict):
+            sources = [sources]
+        if isinstance(sources, list):
+            if any(
+                isinstance(item, dict)
+                and str(item.get('url', '')).strip().startswith(('http://', 'https://'))
+                for item in sources
+            ):
+                with_source_url += 1
+            if any(isinstance(item, str) and item.strip() for item in sources):
+                with_nominal_source += 1
 
     return {
         'published': published,
         'pending_review': pending_review,
         'nonzero_nutrition': nonzero_nutrition,
+        'with_source_url': with_source_url,
+        'with_nominal_source': with_nominal_source,
+    }
+
+
+def count_dish_cards(dishes_dir):
+    """Split dish Markdown into real cards, READMEs and regional indexes.
+
+    README files and ``recetas_<region>.md`` indexes are navigation, not
+    recipes; counting them inflated the corpus by 28 files (564 vs 536).
+    """
+    markdown_files = 0
+    readme_files = 0
+    regional_index_files = 0
+    for path in sorted(dishes_dir.rglob('*.md')):
+        markdown_files += 1
+        name = path.name.lower()
+        if name.startswith('readme'):
+            readme_files += 1
+        elif name.startswith('recetas_'):
+            regional_index_files += 1
+    real_cards = markdown_files - readme_files - regional_index_files
+    return {
+        'markdown_files': markdown_files,
+        'real_cards': real_cards,
+        'readme_files': readme_files,
+        'regional_index_files': regional_index_files,
     }
 
 
@@ -78,7 +119,7 @@ def main():
     count_basis = {
         'conditions': 'json',
         'diets': 'json',
-        'dishes': 'md',
+        'dishes': 'real_md',
         'ingredients': 'published_json',
         'mixtures': 'json',
         'substances': 'json',
@@ -103,11 +144,14 @@ def main():
     }
 
     ingredients_json = count_ingredient_json(site_content / 'ingredients')
+    dishes = count_dish_cards(site_content / 'dishes')
 
     for coll, basis in count_basis.items():
         coll_dir = site_content / coll
         if basis == 'md':
             counts[coll] = len(list(coll_dir.rglob('*.md')))
+        elif basis == 'real_md':
+            counts[coll] = dishes['real_cards']
         elif basis == 'json':
             counts[coll] = len(list(coll_dir.rglob('*.json')))
         elif basis == 'published_json':
@@ -120,6 +164,7 @@ def main():
         "source": "site/src/content",
         "count_basis": count_basis,
         "counts": counts,
+        "dishes": dishes,
         "root_mirror": root_mirror,
         "ingredients_json": ingredients_json,
     }
