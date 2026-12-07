@@ -21,7 +21,7 @@
     "calories": 61,
     "carbs_g": 4.8,
     "fat_g": 3.3,
-    "fiber_g": 0,
+    "fiber_g": null,
     "protein_g": 3.2,
     "sugar_g": 5
   },

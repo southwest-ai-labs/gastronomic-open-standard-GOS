@@ -8,11 +8,11 @@ license: AGPL-3.0-or-later
 source_status: missing
 difficulty: ★★☆☆☆
 nutrition:
-  calories: 0
+  calories: null
   macros:
-    protein_g: 0
-    fat_g: 0
-    carbs_g: 0
+    protein_g: null
+    fat_g: null
+    carbs_g: null
 description: 1. Sancocho Costeño
 media: []
 embedding_version: 1

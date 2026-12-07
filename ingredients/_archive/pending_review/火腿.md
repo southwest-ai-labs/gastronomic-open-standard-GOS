@@ -33,12 +33,12 @@ global_popularity:
 portions:
   default_g: 100
 nutrition_per_100g:
-  calories: 0
-  protein_g: 0
-  fat_g: 0
-  carbs_g: 0
-  fiber_g: 0
-  sugar_g: 0
+  calories: null
+  protein_g: null
+  fat_g: null
+  carbs_g: null
+  fiber_g: null
+  sugar_g: null
 
 # --- Micronutrients ---
 micronutrients:

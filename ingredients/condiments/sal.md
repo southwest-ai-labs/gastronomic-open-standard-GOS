@@ -29,10 +29,10 @@ micronutrients:
   sodium_mg: 38758
 name: Sal (Cloruro de Sodio)
 nutrition_per_100g:
-  calories: 0
-  carbs_g: 0
-  fat_g: 0
-  protein_g: 0
+  calories: null
+  carbs_g: null
+  fat_g: null
+  protein_g: null
 portions:
   default_g: 1
 scientific_name: NaCl

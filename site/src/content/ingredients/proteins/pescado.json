@@ -9,8 +9,8 @@
     "calories": 96,
     "protein_g": 20,
     "fat_g": 1.7,
-    "carbs_g": 0,
-    "fiber_g": 0
+    "carbs_g": null,
+    "fiber_g": null
   },
   "micronutrients": {
     "vitamin_d_iu": 124,

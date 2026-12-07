@@ -55,7 +55,7 @@
     "calories": 155,
     "carbs_g": 1.1,
     "fat_g": 11,
-    "fiber_g": 0,
+    "fiber_g": null,
     "protein_g": 13
   },
   "portions": {

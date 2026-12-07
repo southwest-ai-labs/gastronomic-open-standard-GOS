@@ -8,11 +8,11 @@ license: AGPL-3.0-or-later
 source_status: missing
 difficulty: ★★☆☆☆
 nutrition:
-  calories: 0
+  calories: null
   macros:
-    protein_g: 0
-    fat_g: 0
-    carbs_g: 0
+    protein_g: null
+    fat_g: null
+    carbs_g: null
 description: >-
   La gastronomía de la Orinoquía colombiana es un reflejo de su cultura llanera,
   con una fuerte presencia de carnes a la parrilla y productos locales.

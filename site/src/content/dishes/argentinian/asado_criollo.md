@@ -54,7 +54,7 @@ nutrition:
   macros:
     protein_g: 52
     fat_g: 64
-    carbs_g: 0
+    carbs_g: null
 images:
   - url: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600'
     description: Asado argentino criollo cocinado lentamente a las brasas

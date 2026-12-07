@@ -9,7 +9,7 @@ nutrition_per_100g:
   protein_g: 2.8
   fat_g: 36
   carbs_g: 2.7
-  fiber_g: 0
+  fiber_g: null
 micronutrients:
   vitamin_a_iu: 1470
 active_compounds:

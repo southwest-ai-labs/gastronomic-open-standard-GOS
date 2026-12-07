@@ -42,9 +42,9 @@ micronutrients:
 name: Carne de Res (Cortes Magros)
 nutrition_per_100g:
   calories: 217
-  carbs_g: 0
+  carbs_g: null
   fat_g: 11
-  fiber_g: 0
+  fiber_g: null
   protein_g: 26
 portions:
   default_g: 150

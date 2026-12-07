@@ -43,9 +43,9 @@ name: Panela (Piloncillo/Papelón)
 nutrition_per_100g:
   calories: 380
   carbs_g: 98
-  fat_g: 0
-  fiber_g: 0
-  protein_g: 0
+  fat_g: null
+  fiber_g: null
+  protein_g: null
   sugar_g: 98
 portions:
   default_g: 20

@@ -49,7 +49,7 @@ nutrition:
   macros:
     protein_g: 38
     fat_g: 34
-    carbs_g: 0
+    carbs_g: null
 images:
   - url: 'https://images.unsplash.com/photo-1544025162-d76694265947'
     description: Cortes de picanha asándose al carbón en espadas (Unsplash)

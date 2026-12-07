@@ -12,7 +12,7 @@ nutrition:
   calories: 4
   macros:
     protein_g: 0.1
-    fat_g: 0
+    fat_g: null
     carbs_g: 1.5
 description: >-
   La salsa rosada es un aderezo básico y muy popular en Colombia, mezcla de

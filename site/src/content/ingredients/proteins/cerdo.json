@@ -37,9 +37,9 @@
   "name": "Cerdo (Lomo/Pulpa)",
   "nutrition_per_100g": {
     "calories": 143,
-    "carbs_g": 0,
+    "carbs_g": null,
     "fat_g": 3.5,
-    "fiber_g": 0,
+    "fiber_g": null,
     "protein_g": 26
   },
   "portions": {

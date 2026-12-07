@@ -20,11 +20,11 @@ micronutrients:
 name: Aceite Vegetal (Mezcla)
 nutrition_per_100g:
   calories: 884
-  carbs_g: 0
+  carbs_g: null
   fat_g: 100
-  fiber_g: 0
-  protein_g: 0
-  sugar_g: 0
+  fiber_g: null
+  protein_g: null
+  sugar_g: null
 portions:
   default_g: 14
 scientific_name: N/A

@@ -44,7 +44,7 @@ nutrition:
   calories: 150
   macros:
     protein_g: 0.1
-    fat_g: 0
+    fat_g: null
     carbs_g: 38
 images:
   - url: 'https://im.ge/i/guarapo-1.AbC555'
