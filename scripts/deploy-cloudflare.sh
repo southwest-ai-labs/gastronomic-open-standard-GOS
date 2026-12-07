@@ -6,7 +6,9 @@
 # Token resolution order (never commit a token, never echo it):
 #   1. $CLOUDFLARE_API_TOKEN (env, CI secret or your shell)
 #   2. $HOME/.hermes/.env  (central SWAL vault, mode 0600)
-# Account ID: $CLOUDFLARE_ACCOUNT_ID or repo var (963f01052b7f84cb785e72ba2b4d6e12).
+# Account ID: $CLOUDFLARE_ACCOUNT_ID (CI: repo variable CLOUDFLARE_ACCOUNT_ID).
+#   El valor no se escribe aqui: un account ID hardcodeado se queda obsoleto y
+#   un fallback silencioso despliega en la cuenta equivocada sin avisar.
 #
 # Usage:
 #   ./scripts/deploy-cloudflare.sh            # build + deploy + smoke
@@ -31,8 +33,12 @@ if [[ "${1:-}" != "--build-only" ]]; then
     exit 1
   fi
   if [[ -z "$ACCOUNT_ID" ]]; then
-    ACCOUNT_ID="963f01052b7f84cb785e72ba2b4d6e12"
+    echo "ERROR: CLOUDFLARE_ACCOUNT_ID not set." >&2
+    echo "  export CLOUDFLARE_ACCOUNT_ID (or set the repo variable:" >&2
+    echo "  gh variable set CLOUDFLARE_ACCOUNT_ID --repo southwest-ai-labs/gastronomic-open-standard-GOS)." >&2
+    exit 1
   fi
+  export CLOUDFLARE_ACCOUNT_ID="$ACCOUNT_ID"
 fi
 
 echo "==> [1/4] install (frozen lockfile)"
