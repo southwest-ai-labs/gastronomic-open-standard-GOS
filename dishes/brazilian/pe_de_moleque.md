@@ -3,7 +3,6 @@ title: Pé de moleque
 region: São Paulo, Minas Gerais e Paraná
 language: pt
 license: AGPL-3.0-or-later
-source_license: CC-BY-SA-4.0
 source:
   name: Wikipédia em português
   url: 'https://pt.wikipedia.org/wiki/P%C3%A9_de_moleque'

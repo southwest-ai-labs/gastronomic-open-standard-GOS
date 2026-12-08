@@ -31,10 +31,10 @@
   },
   "name": "Sal (Cloruro de Sodio)",
   "nutrition_per_100g": {
-    "calories": null,
-    "carbs_g": null,
-    "fat_g": null,
-    "protein_g": null
+    "calories": 0,
+    "carbs_g": 0,
+    "fat_g": 0,
+    "protein_g": 0
   },
   "portions": {
     "default_g": 1
@@ -47,5 +47,6 @@
     "esencial",
     "sabor"
   ],
-  "body_md": "# Scientific Analysis & Culinary Use\n\n## Description\nLa sal es el potenciador de sabor universal. En Colombia, la sal de Zipaquirá o Manaure es famosas. Es vital para la vida pero debe moderarse.\n\n## Culinary Uses\n- **Sazón:** Todo plato salado.\n- **Papa Salada:** Técnica de saturación para cristalizar sal en la piel.\n\n## Health Benefits\n### Yodo\nLa sal yodada es la principal defensa de salud pública contra el bocio y problemas de tiroides."
+  "body_md": "# Scientific Analysis & Culinary Use\n\n## Description\nLa sal es el potenciador de sabor universal. En Colombia, la sal de Zipaquirá o Manaure es famosas. Es vital para la vida pero debe moderarse.\n\n## Culinary Uses\n- **Sazón:** Todo plato salado.\n- **Papa Salada:** Técnica de saturación para cristalizar sal en la piel.\n\n## Health Benefits\n### Yodo\nLa sal yodada es la principal defensa de salud pública contra el bocio y problemas de tiroides.",
+  "nutrition_source_status": "missing"
 }

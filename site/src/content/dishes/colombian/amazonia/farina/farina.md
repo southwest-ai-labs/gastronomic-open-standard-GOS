@@ -35,8 +35,8 @@ sensory:
 nutrition:
   calories: 3
   macros:
-    protein_g: null
-    fat_g: null
+    protein_g: 0
+    fat_g: 0
     carbs_g: 0.8
 images:
   - url: 'https://pixabay.com/photos/farina-amazonian-farofa-1234567/'

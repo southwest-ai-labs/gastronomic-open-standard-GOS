@@ -21,7 +21,7 @@ nutrition_per_100g:
   calories: 717
   carbs_g: 0.1
   fat_g: 81
-  fiber_g: null
+  fiber_g: 0
   protein_g: 0.9
 portions:
   default_g: 14

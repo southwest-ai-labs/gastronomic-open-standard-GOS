@@ -5,12 +5,6 @@ title: Misal Pav
 region: Maharashtra
 language: es
 license: AGPL-3.0-or-later
-source_license: CC-BY-SA-4.0
-source:
-  name: "Wikipedia (Hindi)"
-  url: "https://hi.wikipedia.org/wiki/%E0%A4%AE%E0%A4%BF%E0%A4%B8%E0%A4%B2_%E0%A4%AA%E0%A4%BE%E0%A4%B5"
-  date_retrieved: "2026-09-03"
-source_status: url_only
 categories:
   - Plato fuerte
   - Callejero
@@ -52,6 +46,7 @@ images:
     description: Misal Pav especiado servido con pan pav
 description: >-
   El Misal Pav es un plato callejero icónico de Maharashtra, compuesto por un curry picante de brotes de judía moth cubierto con farsan crujiente y servido con bollos suaves.
+source_status: missing
 ---
 # Misal Pav
 

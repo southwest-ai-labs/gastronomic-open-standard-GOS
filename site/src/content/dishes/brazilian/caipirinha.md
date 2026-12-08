@@ -50,7 +50,7 @@ nutrition:
   calories: 180
   macros:
     protein_g: 0.1
-    fat_g: null
+    fat_g: 0
     carbs_g: 15
 images:
   - url: 'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd'

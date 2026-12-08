@@ -8,5 +8,6 @@
     }
   },
   "nutrition_per_100g": {},
-  "body_md": "# Salchicha"
+  "body_md": "# Salchicha",
+  "nutrition_source_status": "missing"
 }

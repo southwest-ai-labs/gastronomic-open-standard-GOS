@@ -5,7 +5,6 @@ title: Caruru Baiano
 region: Bahia, Brasil
 language: pt
 license: AGPL-3.0-or-later
-source_license: CC-BY-SA-4.0
 source:
   name: panelinha.com.br
   url: 'https://www.panelinha.com.br/receita/caruru'

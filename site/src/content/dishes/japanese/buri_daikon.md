@@ -7,13 +7,6 @@ title: Buri Daikon
 region: Toyama / Hokuriku
 language: es
 license: AGPL-3.0-or-later
-source_license: CC-BY-SA-4.0
-source:
-  name: "Wikipedia (Japanese)"
-  url: "https://ja.wikipedia.org/wiki/%E3%81%B6%E3%82%8A%E3%81%A0%E3%81%84%E3%81%93%E3%82%93"
-  date_retrieved: "2026-09-03"
-  notes: "Verified Japanese culinary research sources"
-source_status: url_only
 categories:
   - Plato Principal
   - Nimono
@@ -55,6 +48,7 @@ images:
     description: Buri Daikon tradicional de invierno
 description: >-
   El Buri Daikon es un plato invernal reconfortante por excelencia en el que finos trozos de pez limón (buri) graso y ruedas gruesas de rábano daikon se cocinan lentamente hasta que el daikon absorbe todo el rico caldo agridulce.
+source_status: missing
 ---
 # Buri Daikon
 

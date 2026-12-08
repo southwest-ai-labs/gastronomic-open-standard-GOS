@@ -7,11 +7,6 @@ title: Okonomiyaki Estilo Osaka
 region: Osaka
 language: es
 license: AGPL-3.0-or-later
-source:
-  name: "Ajinomoto Park"
-  url: "https://park.ajinomoto.co.jp/recipe/card/703112/"
-  date_retrieved: "2026-09-03"
-source_status: url_only
 categories:
   - Plato fuerte
   - Street Food
@@ -59,6 +54,7 @@ images:
 description: >-
   El Okonomiyaki de Osaka es una sabrosa tortilla salada de col y harina
   cocinada a la plancha teppan con lonchas de cerdo y salsas umami.
+source_status: missing
 ---
 # Okonomiyaki Estilo Osaka
 

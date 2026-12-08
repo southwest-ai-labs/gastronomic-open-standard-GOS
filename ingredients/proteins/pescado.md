@@ -9,8 +9,8 @@ nutrition_per_100g:
   calories: 96
   protein_g: 20
   fat_g: 1.7
-  carbs_g: null
-  fiber_g: null
+  carbs_g: 0
+  fiber_g: 0
 micronutrients:
   vitamin_d_iu: 124
   selenium_ug: 41.8

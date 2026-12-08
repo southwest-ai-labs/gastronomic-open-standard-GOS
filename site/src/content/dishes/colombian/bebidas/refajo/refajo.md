@@ -42,7 +42,7 @@ nutrition:
   calories: 180
   macros:
     protein_g: 1
-    fat_g: null
+    fat_g: 0
     carbs_g: 25
 images:
   - url: 'https://im.ge/i/refajo-1.AbC555'

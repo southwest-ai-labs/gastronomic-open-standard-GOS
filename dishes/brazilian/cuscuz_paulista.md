@@ -3,7 +3,6 @@ title: Cuscuz paulista
 region: São Paulo
 language: pt
 license: AGPL-3.0-or-later
-source_license: CC-BY-SA-4.0
 source:
   name: Wikipédia em português
   url: 'https://pt.wikipedia.org/wiki/Cuscuz_paulista'

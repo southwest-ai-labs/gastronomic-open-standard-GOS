@@ -19,11 +19,11 @@
   "name": "Aceite Vegetal (Mezcla)",
   "nutrition_per_100g": {
     "calories": 884,
-    "carbs_g": null,
+    "carbs_g": 0,
     "fat_g": 100,
-    "fiber_g": null,
-    "protein_g": null,
-    "sugar_g": null
+    "fiber_g": 0,
+    "protein_g": 0,
+    "sugar_g": 0
   },
   "portions": {
     "default_g": 14
@@ -36,5 +36,6 @@
     "grasa",
     "coccion"
   ],
-  "body_md": "# Scientific Analysis & Culinary Use\n\n## Description\nEl aceite vegetal (soya, girasol, palma) es el medio de cocción estándar para sofritos y frituras en Colombia.\n\n## Culinary Uses\n- **Sofritos:** Base de sabor.\n- **Frituras:** Para patacones y tajadas."
+  "body_md": "# Scientific Analysis & Culinary Use\n\n## Description\nEl aceite vegetal (soya, girasol, palma) es el medio de cocción estándar para sofritos y frituras en Colombia.\n\n## Culinary Uses\n- **Sofritos:** Base de sabor.\n- **Frituras:** Para patacones y tajadas.",
+  "nutrition_source_status": "missing"
 }

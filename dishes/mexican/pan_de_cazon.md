@@ -3,7 +3,6 @@ title: Pan de cazón
 region: Champotón, Campeche
 language: es
 license: AGPL-3.0-or-later
-source_license: CC-BY-SA-4.0
 source:
   name: Wikipedia en español
   url: 'https://es.wikipedia.org/wiki/Pan_de_caz%C3%B3n'

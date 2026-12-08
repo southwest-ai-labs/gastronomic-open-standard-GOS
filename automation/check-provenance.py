@@ -25,9 +25,10 @@ import yaml
 REPO = pathlib.Path(__file__).resolve().parents[1]
 DISH_TREES = (REPO / "dishes", REPO / "site" / "src" / "content" / "dishes")
 INGREDIENT_TREES = (REPO / "ingredients", REPO / "site" / "src" / "content" / "ingredients")
+VALIDATION = REPO / "automation" / "source-validation.json"
 PENDING_LINE = re.compile(r"(?m)^\s*(?:source_)?url:\s*['\"]?pending\b", re.I)
 GOS_SOURCE = re.compile(r"GOS\s+Database|Gastronomic Open Standard.*Database", re.I)
-STATUSES = {"missing", "url_only", "verified"}
+STATUSES = {"missing", "url_only", "unverifiable"}
 
 
 def host_ok(url: str) -> bool:
@@ -49,6 +50,10 @@ def read_frontmatter(text: str):
 
 def check_dishes() -> tuple[int, int, list[str]]:
     errors: list[str] = []
+    artifact = json.loads(VALIDATION.read_text(encoding="utf-8"))
+    verdicts = {
+        url: item["verdict"] for url, item in artifact["urls"].items()
+    }
     counts = {"missing": 0, "url_only": 0, "with_url": 0}
     total = 0
     for tree in DISH_TREES:
@@ -86,6 +91,15 @@ def check_dishes() -> tuple[int, int, list[str]]:
                 errors.append(f"{rel}: source_status missing but a source block is present")
             if status == "url_only":
                 counts["url_only"] += 1
+                if verdicts.get(url) != "ok":
+                    errors.append(
+                        f"{rel}: url_only source is not validated as ok: {url!r}"
+                    )
+            if status == "unverifiable":
+                if verdicts.get(url) != "blocked":
+                    errors.append(
+                        f"{rel}: unverifiable source is not validated as blocked: {url!r}"
+                    )
             if host_ok(url):
                 counts["with_url"] += 1
             if status == "missing":

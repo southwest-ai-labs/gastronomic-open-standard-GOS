@@ -6,12 +6,6 @@ title: Bisi Bele Bath
 region: Karnataka
 language: es
 license: AGPL-3.0-or-later
-source_license: CC-BY-SA-4.0
-source:
-  name: "Wikipedia (Hindi)"
-  url: "https://hi.wikipedia.org/wiki/%E0%A4%AC%E0%A4%BF%E0%A4%B8%E0%A5%80_%E0%A4%AC%E0%A5%87%E0%A4%B2%E0%A5%87_%E0%A4%AD%E0%A4%BE%E0%A4%A4"
-  date_retrieved: "2026-09-03"
-source_status: url_only
 categories:
   - Plato fuerte
   - Tradicional
@@ -54,6 +48,7 @@ images:
     description: Bisi Bele Bath especiado de Karnataka
 description: >-
   El Bisi Bele Bath es un plato reconfortante de Karnataka que traduce 'arroz con lentejas calientes', enriquecido con una distintiva mezcla de especias molidas con coco y tamarindo.
+source_status: missing
 ---
 # Bisi Bele Bath
 

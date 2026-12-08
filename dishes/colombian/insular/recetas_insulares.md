@@ -8,11 +8,11 @@ license: AGPL-3.0-or-later
 source_status: missing
 difficulty: ★★☆☆☆
 nutrition:
-  calories: null
+  calories: 0
   macros:
-    protein_g: null
-    fat_g: null
-    carbs_g: null
+    protein_g: 0
+    fat_g: 0
+    carbs_g: 0
 description: 1. Rondón (Run Down)
 media: []
 embedding_version: 1

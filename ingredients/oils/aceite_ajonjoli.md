@@ -7,9 +7,9 @@ portions:
   default_g: 5
 nutrition_per_100g:
   calories: 884
-  protein_g: null
+  protein_g: 0
   fat_g: 100
-  carbs_g: null
+  carbs_g: 0
 micronutrients:
   vitamin_k_ug: 13.6
   vitamin_e_mg: 1.4

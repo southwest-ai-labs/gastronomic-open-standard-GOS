@@ -3,7 +3,6 @@ title: Paçoca
 region: Brasil
 language: pt
 license: AGPL-3.0-or-later
-source_license: CC-BY-SA-4.0
 source:
   name: Wikipédia em português
   url: 'https://pt.wikipedia.org/wiki/Pa%C3%A7oca'

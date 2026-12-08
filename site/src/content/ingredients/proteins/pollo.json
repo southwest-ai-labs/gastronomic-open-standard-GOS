@@ -46,9 +46,9 @@
   "name": "Pollo (Pechuga sin piel)",
   "nutrition_per_100g": {
     "calories": 110,
-    "carbs_g": null,
+    "carbs_g": 0,
     "fat_g": 1.2,
-    "fiber_g": null,
+    "fiber_g": 0,
     "protein_g": 23
   },
   "portions": {
@@ -63,5 +63,6 @@
     "ajiaco",
     "dieta"
   ],
-  "body_md": "# Scientific Analysis & Culinary Use\n\n## Description\nLa pechuga de pollo es la proteína magra estándar de oro. Baja en grasa saturada y alta en niacina (Vit B3), esencial para el metabolismo energético.\n\n## Culinary Uses\n- **Ajiaco:** Desmechada.\n- **Arroz con Pollo:** Troceada y cocida con el arroz.\n- **Sudado:** Cocción húmeda que preserva la jugosidad.\n\n## Health Benefits\n### Metabolismo\nSu alto contenido de Vitaminas del complejo B facilita la conversión de carbohidratos en energía utilizable."
+  "body_md": "# Scientific Analysis & Culinary Use\n\n## Description\nLa pechuga de pollo es la proteína magra estándar de oro. Baja en grasa saturada y alta en niacina (Vit B3), esencial para el metabolismo energético.\n\n## Culinary Uses\n- **Ajiaco:** Desmechada.\n- **Arroz con Pollo:** Troceada y cocida con el arroz.\n- **Sudado:** Cocción húmeda que preserva la jugosidad.\n\n## Health Benefits\n### Metabolismo\nSu alto contenido de Vitaminas del complejo B facilita la conversión de carbohidratos en energía utilizable.",
+  "nutrition_source_status": "missing"
 }

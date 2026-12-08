@@ -40,9 +40,9 @@ micronutrients:
 name: Pollo (Pechuga sin piel)
 nutrition_per_100g:
   calories: 110
-  carbs_g: null
+  carbs_g: 0
   fat_g: 1.2
-  fiber_g: null
+  fiber_g: 0
   protein_g: 23
 portions:
   default_g: 150

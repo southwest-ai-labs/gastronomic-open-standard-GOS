@@ -11,7 +11,7 @@ source:
   name: "NDTV Food"
   url: "https://food.ndtv.com/recipe-garlic-naan-218231"
   date_retrieved: "2026-09-03"
-source_status: url_only
+source_status: unverifiable
 categories:
   - Plato fuerte
   - Tradicional

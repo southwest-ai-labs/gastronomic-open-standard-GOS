@@ -37,9 +37,9 @@
   "name": "Cerdo (Lomo/Pulpa)",
   "nutrition_per_100g": {
     "calories": 143,
-    "carbs_g": null,
+    "carbs_g": 0,
     "fat_g": 3.5,
-    "fiber_g": null,
+    "fiber_g": 0,
     "protein_g": 26
   },
   "portions": {
@@ -53,5 +53,6 @@
     "plato_fuerte",
     "proteina"
   ],
-  "body_md": "# Scientific Analysis & Culinary Use\n\n## Description\nEl cerdo (especialmente el lomo) es una proteína magra eficiente. En Colombia se consume frito (chicharrón - corte graso) o sudado/asado (lomo - corte magro). Esta ficha se enfoca en la pulpa magra.\n\n## Culinary Uses\n- **Chuleta Valluna:** Empanizada y frita.\n- **Lechona:** Piel y carne cocida con arroz y arvejas.\n- **Frijoles:** La pezuña o el tocino dan sabor.\n\n## Health Benefits\n### Energía (Vitamina B1)\nEl cerdo contiene hasta 10 veces más Tiamina que la res, siendo vital para sistemas nerviosos activos."
+  "body_md": "# Scientific Analysis & Culinary Use\n\n## Description\nEl cerdo (especialmente el lomo) es una proteína magra eficiente. En Colombia se consume frito (chicharrón - corte graso) o sudado/asado (lomo - corte magro). Esta ficha se enfoca en la pulpa magra.\n\n## Culinary Uses\n- **Chuleta Valluna:** Empanizada y frita.\n- **Lechona:** Piel y carne cocida con arroz y arvejas.\n- **Frijoles:** La pezuña o el tocino dan sabor.\n\n## Health Benefits\n### Energía (Vitamina B1)\nEl cerdo contiene hasta 10 veces más Tiamina que la res, siendo vital para sistemas nerviosos activos.",
+  "nutrition_source_status": "missing"
 }

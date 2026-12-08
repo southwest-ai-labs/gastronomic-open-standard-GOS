@@ -7,11 +7,6 @@ title: Yakitori de Pollo en Tare
 region: Tokyo
 language: es
 license: AGPL-3.0-or-later
-source:
-  name: "Ajinomoto Park"
-  url: "https://park.ajinomoto.co.jp/recipe/card/702410/"
-  date_retrieved: "2026-09-03"
-source_status: url_only
 categories:
   - Izakaya
   - Parrilla
@@ -58,6 +53,7 @@ images:
 description: >-
   El Yakitori en Tare son brochetas de pollo ensartadas con cebolleta, asadas a
   fuego vivo de carbón y sumergidas en un glaseado umami concentrado.
+source_status: missing
 ---
 # Yakitori de Pollo en Tare
 

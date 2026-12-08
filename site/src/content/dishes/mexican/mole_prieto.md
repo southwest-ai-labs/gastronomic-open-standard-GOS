@@ -3,7 +3,6 @@ title: Mole prieto
 region: Santa Ana Chiautempan y Contla de Juan Cuamatzi, Tlaxcala
 language: es
 license: AGPL-3.0-or-later
-source_license: CC-BY-SA-4.0
 source:
   name: Wikipedia en español
   url: 'https://es.wikipedia.org/wiki/Mole_prieto'

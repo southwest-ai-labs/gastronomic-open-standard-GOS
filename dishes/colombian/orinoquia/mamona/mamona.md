@@ -45,7 +45,7 @@ nutrition:
   macros:
     protein_g: 32
     fat_g: 28
-    carbs_g: null
+    carbs_g: 0
 images:
   - url: 'https://im.ge/i/mamona-1.AbC456'
     description: Mamona asándose de forma vertical en estacas

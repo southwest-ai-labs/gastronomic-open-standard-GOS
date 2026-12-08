@@ -21,7 +21,7 @@
     "calories": 61,
     "carbs_g": 4.8,
     "fat_g": 3.3,
-    "fiber_g": null,
+    "fiber_g": 0,
     "protein_g": 3.2,
     "sugar_g": 5
   },
@@ -37,5 +37,6 @@
     "postre",
     "sopa"
   ],
-  "body_md": "# Scientific Analysis & Culinary Use\n\n## Description\nLa leche es base de bebidas calientes (chocolate, café), postres (arroz con leche) y algunas sopas (changua).\n\n## Culinary Uses\n- **Chocolate Santafereño:** Preparado con leche.\n- **Changua:** Caldo de leche con huevo."
+  "body_md": "# Scientific Analysis & Culinary Use\n\n## Description\nLa leche es base de bebidas calientes (chocolate, café), postres (arroz con leche) y algunas sopas (changua).\n\n## Culinary Uses\n- **Chocolate Santafereño:** Preparado con leche.\n- **Changua:** Caldo de leche con huevo.",
+  "nutrition_source_status": "missing"
 }

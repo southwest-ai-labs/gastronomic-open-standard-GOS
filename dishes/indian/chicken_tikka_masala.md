@@ -10,7 +10,7 @@ source:
   name: "NDTV Food"
   url: "https://food.ndtv.com/recipe-chicken-tikka-masala-218230"
   date_retrieved: "2026-09-03"
-source_status: url_only
+source_status: unverifiable
 categories:
   - Plato fuerte
   - Tradicional

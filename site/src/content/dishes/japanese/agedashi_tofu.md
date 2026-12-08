@@ -7,11 +7,6 @@ title: Agedashi Tofu
 region: Tokyo
 language: es
 license: AGPL-3.0-or-later
-source:
-  name: "Ajinomoto Park"
-  url: "https://park.ajinomoto.co.jp/recipe/card/703632/"
-  date_retrieved: "2026-09-03"
-source_status: url_only
 categories:
   - Entrante
   - Izakaya
@@ -58,6 +53,7 @@ images:
 description: >-
   El Agedashi Tofu consiste en cubos de tofu rebozados en almidón de patata y
   fritos hasta quedar dorados, servidos en un caldo caliente tentsuyu.
+source_status: missing
 ---
 # Agedashi Tofu
 

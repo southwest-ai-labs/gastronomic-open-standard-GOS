@@ -2,6 +2,8 @@ import json
 import pathlib
 import sys
 
+import yaml
+
 NUTRITION_KEY = 'nutrition_per_100g'
 
 
@@ -78,19 +80,33 @@ def count_dish_cards(dishes_dir):
     markdown_files = 0
     readme_files = 0
     regional_index_files = 0
+    alias_cards = 0
     for path in sorted(dishes_dir.rglob('*.md')):
         markdown_files += 1
         name = path.name.lower()
         if name.startswith('readme'):
             readme_files += 1
-        elif name.startswith('recetas_'):
+            continue
+        if name.startswith('recetas_'):
             regional_index_files += 1
-    real_cards = markdown_files - readme_files - regional_index_files
+            continue
+        try:
+            with open(path, 'r', encoding='utf-8') as f:
+                front = f.read().split('---', 2)
+            record = yaml.safe_load(front[1]) if len(front) > 2 else {}
+        except (OSError, yaml.YAMLError):
+            record = {}
+        if isinstance(record, dict) and record.get('canonical_id'):
+            alias_cards += 1
+    real_cards = (
+        markdown_files - readme_files - regional_index_files - alias_cards
+    )
     return {
         'markdown_files': markdown_files,
         'real_cards': real_cards,
         'readme_files': readme_files,
         'regional_index_files': regional_index_files,
+        'alias_cards': alias_cards,
     }
 
 

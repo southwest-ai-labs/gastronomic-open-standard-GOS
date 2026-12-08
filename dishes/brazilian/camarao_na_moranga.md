@@ -3,7 +3,6 @@ title: Camarão na moranga
 region: Ubatuba, São Paulo
 language: pt
 license: AGPL-3.0-or-later
-source_license: CC-BY-SA-4.0
 source:
   name: Wikipédia em português
   url: 'https://pt.wikipedia.org/wiki/Camar%C3%A3o_na_moranga'

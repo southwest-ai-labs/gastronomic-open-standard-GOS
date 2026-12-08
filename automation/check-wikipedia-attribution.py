@@ -1,25 +1,21 @@
 #!/usr/bin/env python3
-"""Gate Wikipedia attribution, and optionally tag the affected dish cards.
+"""Attribute Wikipedia only when the cited page was actually verified.
 
-A dish "cites Wikipedia" when any of these is true:
-
-* its front matter has a ``*.wikipedia.org`` URL;
-* its source name or notes mention Wikipedia;
-* its body text mentions Wikipedia.
-
-Every such card must declare ``source_license: CC-BY-SA-4.0`` and
-``NOTICE.md`` must carry the licence URL and the attribution criterion.  The
-licence of the repository is unchanged: the field describes the licence of the
-adapted Wikipedia material, not of the GOS card.
+A card is covered when ``source.url`` is a Wikipedia URL whose entry in
+``automation/source-validation.json`` has verdict ``ok`` (HTTP 200 and a sane
+page title). Cards whose Wikipedia URL returned 403/404 or a different recipe
+carry no CC BY-SA claim: the licence cannot be attributed to a page nobody
+could read.
 
 Usage:
     python3 automation/check-wikipedia-attribution.py            # gate
-    python3 automation/check-wikipedia-attribution.py --list     # affected cards
-    python3 automation/check-wikipedia-attribution.py --tag      # add the field
+    python3 automation/check-wikipedia-attribution.py --list     # verified cards
+    python3 automation/check-wikipedia-attribution.py --sync     # set the field
 """
 from __future__ import annotations
 
 import argparse
+import json
 import pathlib
 import re
 import sys
@@ -28,6 +24,7 @@ import yaml
 
 REPO = pathlib.Path(__file__).resolve().parents[1]
 DISH_TREES = (REPO / "dishes", REPO / "site" / "src" / "content" / "dishes")
+VALIDATION = REPO / "automation" / "source-validation.json"
 NOTICE = REPO / "NOTICE.md"
 LICENSE_ID = "CC-BY-SA-4.0"
 LICENSE_URL = "https://creativecommons.org/licenses/by-sa/4.0/"
@@ -45,30 +42,31 @@ def split_frontmatter(text: str):
         data = yaml.safe_load(raw)
     except yaml.YAMLError:
         return None, "", text
-    return (data if isinstance(data, dict) else {}, raw, text[end:])
+    return (data if isinstance(data, dict) else {}), raw, text[end:]
 
 
-def cites_wikipedia(data: dict, body: str) -> bool:
-    source = data.get("source")
-    if isinstance(source, dict):
-        for key in ("name", "url", "notes"):
-            if WIKI.search(str(source.get(key, ""))):
-                return True
-    return bool(WIKI.search(body))
+def verified_wikipedia_url(front: dict, verdicts: dict) -> str | None:
+    source = front.get("source")
+    if not isinstance(source, dict):
+        return None
+    url = str(source.get("url", "")).strip()
+    if "wikipedia.org" not in url:
+        return None
+    return url if verdicts.get(url) == "ok" else None
 
 
-def tag_text(text: str) -> tuple[str, bool]:
-    parsed = split_frontmatter(text)
-    if parsed[0] is None:
-        return text, False
-    data, raw, tail = parsed
-    if "source_license" in raw:
-        return text, False
+def set_tag(text: str, wanted: bool) -> tuple[str, bool]:
     lines = text.splitlines(keepends=True)
-    for index, line in enumerate(lines):
-        if line.rstrip("\n") == "license: AGPL-3.0-or-later":
-            lines.insert(index + 1, f"source_license: {LICENSE_ID}\n")
-            return "".join(lines), True
+    has = any(line.startswith("source_license:") for line in lines)
+    if wanted and not has:
+        for index, line in enumerate(lines):
+            if line.rstrip("\n") == "license: AGPL-3.0-or-later":
+                lines.insert(index + 1, f"source_license: {LICENSE_ID}\n")
+                return "".join(lines), True
+        return text, False
+    if not wanted and has:
+        lines = [line for line in lines if not line.startswith("source_license:")]
+        return "".join(lines), True
     return text, False
 
 
@@ -77,12 +75,7 @@ def notice_ok() -> list[str]:
     if not NOTICE.is_file():
         return ["NOTICE.md is missing"]
     text = NOTICE.read_text(encoding="utf-8")
-    for needle in (
-        "CC BY-SA 4.0",
-        LICENSE_URL,
-        "Wikipedia",
-        "source_license",
-    ):
+    for needle in ("CC BY-SA 4.0", LICENSE_URL, "Wikipedia", "source_license"):
         if needle not in text:
             errors.append(f"NOTICE.md is missing {needle!r}")
     return errors
@@ -91,45 +84,65 @@ def notice_ok() -> list[str]:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--list", action="store_true")
-    parser.add_argument("--tag", action="store_true")
+    parser.add_argument("--sync", action="store_true")
     args = parser.parse_args()
 
-    affected: list[pathlib.Path] = []
-    missing: list[pathlib.Path] = []
-    tagged = 0
+    artifact = json.loads(VALIDATION.read_text(encoding="utf-8"))
+    verdicts = {
+        url: item["verdict"] for url, item in artifact["urls"].items()
+    }
+    verified: list[pathlib.Path] = []
+    stale: list[pathlib.Path] = []
+    unverified_mentions = 0
+    synced = 0
     for tree in DISH_TREES:
         if not tree.is_dir():
             continue
         for path in sorted(tree.rglob("*.md")):
             text = path.read_text(encoding="utf-8")
-            parsed = split_frontmatter(text)
-            if parsed[0] is None:
+            front, raw, body = split_frontmatter(text)
+            if front is None:
                 continue
-            data, _raw, tail = parsed
-            if not cites_wikipedia(data, tail):
-                continue
-            affected.append(path)
-            if str(data.get("source_license", "")) != LICENSE_ID:
-                missing.append(path)
-                if args.tag:
-                    new_text, changed = tag_text(text)
-                    if changed:
-                        path.write_text(new_text, encoding="utf-8")
-                        tagged += 1
+            url = verified_wikipedia_url(front, verdicts)
+            has_tag = "source_license:" in raw
+            if url:
+                verified.append(path)
+                if not has_tag:
+                    if args.sync:
+                        new_text, changed = set_tag(text, True)
+                        if changed:
+                            path.write_text(new_text, encoding="utf-8")
+                            synced += 1
+            else:
+                if has_tag:
+                    stale.append(path)
+                    if args.sync:
+                        new_text, changed = set_tag(text, False)
+                        if changed:
+                            path.write_text(new_text, encoding="utf-8")
+                            synced += 1
+                if WIKI.search(raw) or WIKI.search(body):
+                    unverified_mentions += 1
 
     if args.list:
-        for path in affected:
+        for path in verified:
             print(path.relative_to(REPO))
-        print(f"{len(affected)} cards cite Wikipedia")
+        print(f"{len(verified)} cards cite a verified Wikipedia page")
         return 0
-    if args.tag:
-        print(f"tagged {tagged} cards with source_license: {LICENSE_ID}")
+    if args.sync:
+        print(f"synced {synced} cards; verified={len(verified)} stale_tags={len(stale)}")
         return 0
 
     errors = notice_ok()
-    if missing:
-        errors.append(f"{len(missing)} Wikipedia-citing cards lack {LICENSE_ID}")
-    print(f"wikipedia-citing cards={len(affected)} missing={len(missing)}")
+    if stale:
+        errors.append(
+            f"{len(stale)} cards claim {LICENSE_ID} without a verified Wikipedia URL"
+        )
+    print(
+        f"verified wikipedia cards={len(verified)} "
+        f"stale claims={len(stale)} "
+        f"unverified mentions={unverified_mentions}"
+    )
     if errors:
         print("WIKIPEDIA ATTRIBUTION VIOLATIONS")
         for line in errors:

@@ -3,7 +3,6 @@ title: Maniçoba
 region: Pará, Bahia e Sergipe
 language: pt
 license: AGPL-3.0-or-later
-source_license: CC-BY-SA-4.0
 source:
   name: Wikipédia em português
   url: 'https://pt.wikipedia.org/wiki/Mani%C3%A7oba'

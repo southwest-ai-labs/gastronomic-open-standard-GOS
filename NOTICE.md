@@ -59,12 +59,14 @@ See `exercises/README.md` for what was and was not taken from that dataset.
 
 Some dish cards adapt text from Wikipedia. Wikipedia text is available under the
 [**Creative Commons Attribution-ShareAlike 4.0 International** licence](https://creativecommons.org/licenses/by-sa/4.0/).
-A card counts as citing Wikipedia when its source URL is on `*.wikipedia.org`, its source name or
-notes mention Wikipedia, or its body text mentions Wikipedia. Every such card declares
-`source_license: CC-BY-SA-4.0` in its front matter and keeps the reference to the article it used.
-That licence covers the adapted Wikipedia material; GOS's own contributions to the same card remain
-AGPL-3.0-or-later. The set is measured, not hand-maintained:
-`python3 automation/check-wikipedia-attribution.py --list` (134 root cards on 2026-12-07).
+A card counts as citing Wikipedia only when its source URL is on `*.wikipedia.org` **and** that URL
+is recorded as `ok` in `automation/source-validation.json` (HTTP 200 and a sane page title). Every
+such card declares `source_license: CC-BY-SA-4.0` in its front matter and keeps the reference to the
+article it used. Cards whose Wikipedia URL returned 403/404 or pointed at a different recipe carry no
+CC BY-SA claim: the licence cannot be attributed to a page nobody could read. That licence covers the
+adapted Wikipedia material; GOS's own contributions to the same card remain AGPL-3.0-or-later. The set
+is measured, not hand-maintained: `python3 automation/check-wikipedia-attribution.py --list`
+(34 root cards on 2026-12-07).
 
 ## Exercise artwork
 

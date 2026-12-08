@@ -20,7 +20,7 @@
     "calories": 717,
     "carbs_g": 0.1,
     "fat_g": 81,
-    "fiber_g": null,
+    "fiber_g": 0,
     "protein_g": 0.9
   },
   "portions": {
@@ -34,5 +34,6 @@
     "grasa",
     "reposteria"
   ],
-  "body_md": "# Scientific Analysis & Culinary Use\n\n## Description\nLa mantequilla es la grasa láctea batida. Se usa en panadería y para finalizar salsas.\n\n## Culinary Uses\n- **Arepas:** Untada encima.\n- **Panadería:** Pandebonos, tortas."
+  "body_md": "# Scientific Analysis & Culinary Use\n\n## Description\nLa mantequilla es la grasa láctea batida. Se usa en panadería y para finalizar salsas.\n\n## Culinary Uses\n- **Arepas:** Untada encima.\n- **Panadería:** Pandebonos, tortas.",
+  "nutrition_source_status": "missing"
 }

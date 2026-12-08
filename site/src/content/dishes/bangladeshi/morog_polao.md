@@ -11,7 +11,7 @@ source:
   name: "Dhaka Tribune"
   url: "https://www.dhakatribune.com/food/289123/dhaka-morog-polao-a-royal-heritage"
   date_retrieved: "2026-03-30"
-source_status: url_only
+source_status: unverifiable
 categories:
   - Plato fuerte
   - Festivo

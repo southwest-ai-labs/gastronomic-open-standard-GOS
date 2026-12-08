@@ -7,13 +7,6 @@ title: Saba no Miso-ni
 region: Nacional
 language: es
 license: AGPL-3.0-or-later
-source_license: CC-BY-SA-4.0
-source:
-  name: "Wikipedia (Japanese)"
-  url: "https://ja.wikipedia.org/wiki/%E3%81%95%E3%81%B0%E3%81%AE%E3%81%BF%E3%81%9D%E7%85%AE"
-  date_retrieved: "2026-09-03"
-  notes: "Verified Japanese culinary research sources"
-source_status: url_only
 categories:
   - Plato Principal
   - Washoku
@@ -55,6 +48,7 @@ images:
     description: Saba no Miso-ni caballa simmered en salsa dulce de miso
 description: >-
   El Saba no Miso-ni es un clásico hogareño indispensable de la gastronomía japonesa, donde filetes grasos de caballa se cocinan suavemente en una reducción espesa de miso, sake, mirin y abundante jengibre fresco.
+source_status: missing
 ---
 # Saba no Miso-ni
 

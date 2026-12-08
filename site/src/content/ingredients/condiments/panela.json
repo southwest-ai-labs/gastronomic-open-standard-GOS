@@ -42,9 +42,9 @@
   "nutrition_per_100g": {
     "calories": 380,
     "carbs_g": 98,
-    "fat_g": null,
-    "fiber_g": null,
-    "protein_g": null,
+    "fat_g": 0,
+    "fiber_g": 0,
+    "protein_g": 0,
     "sugar_g": 98
   },
   "portions": {
@@ -59,5 +59,6 @@
     "bebida",
     "energia"
   ],
-  "body_md": "# Scientific Analysis & Culinary Use\n\n## Description\nLa panela es jugo de caña de azúcar deshidratado, sin refinar (sin centrifugar), conservando trazas de minerales que el azúcar blanco pierde. Es la bebida nacional (Aguapanela).\n\n## Culinary Uses\n- **Aguapanela:** Bebida caliente (con queso) o fría (con limón).\n- **Endulzante:** Para café o postres.\n\n## Health Benefits\n### Minerales Traza\nAunque es 98% azúcar, contiene cantidades pequeñas pero medibles de hierro y calcio, a diferencia del azúcar refinado que es calorías vacías puras."
+  "body_md": "# Scientific Analysis & Culinary Use\n\n## Description\nLa panela es jugo de caña de azúcar deshidratado, sin refinar (sin centrifugar), conservando trazas de minerales que el azúcar blanco pierde. Es la bebida nacional (Aguapanela).\n\n## Culinary Uses\n- **Aguapanela:** Bebida caliente (con queso) o fría (con limón).\n- **Endulzante:** Para café o postres.\n\n## Health Benefits\n### Minerales Traza\nAunque es 98% azúcar, contiene cantidades pequeñas pero medibles de hierro y calcio, a diferencia del azúcar refinado que es calorías vacías puras.",
+  "nutrition_source_status": "missing"
 }

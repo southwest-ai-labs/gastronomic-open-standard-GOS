@@ -7,11 +7,6 @@ title: Kitsune Udon
 region: Osaka
 language: es
 license: AGPL-3.0-or-later
-source:
-  name: "Ajinomoto Park"
-  url: "https://park.ajinomoto.co.jp/recipe/card/703810/"
-  date_retrieved: "2026-09-03"
-source_status: url_only
 categories:
   - Plato fuerte
   - Sopa de fideos
@@ -57,6 +52,7 @@ description: >-
   El Kitsune Udon destaca por sus reconfortantes fideos gruesos de trigo
   servidos en un caldo ligero con un bolsillo de tofu frito (aburaage) guisado
   dulce.
+source_status: missing
 ---
 # Kitsune Udon
 

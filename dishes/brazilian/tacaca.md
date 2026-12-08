@@ -5,7 +5,6 @@ title: Tacacá Amazônico
 region: Pará, Brasil
 language: pt
 license: AGPL-3.0-or-later
-source_license: CC-BY-SA-4.0
 source:
   name: folha.uol.com.br
   url: 'https://www1.folha.uol.com.br/comida/2021/10/tacaca-caldo-amazonico.shtml'

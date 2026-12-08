@@ -9,11 +9,6 @@ title: Chawanmushi (Flan Salado)
 region: Kyoto
 language: es
 license: AGPL-3.0-or-later
-source:
-  name: "Ajinomoto Park"
-  url: "https://park.ajinomoto.co.jp/recipe/card/702781/"
-  date_retrieved: "2026-09-03"
-source_status: url_only
 categories:
   - Entrante
   - Kaiseki
@@ -60,6 +55,7 @@ images:
 description: >-
   El Chawanmushi es un natilla o flan salado al vapor preparado a partir de
   huevo y caldo dashi enriquecido con pollo, langostino y setas.
+source_status: missing
 ---
 # Chawanmushi (Flan Salado)
 

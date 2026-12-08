@@ -10,7 +10,7 @@ source:
   name: "Dhaka Tribune"
   url: "https://www.dhakatribune.com/food/312015/bhorta-the-heart-of-bangladeshi-comfort-food"
   date_retrieved: "2026-03-30"
-source_status: url_only
+source_status: unverifiable
 categories:
   - Acompañamiento
   - Tradicional

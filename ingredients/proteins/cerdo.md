@@ -36,9 +36,9 @@ micronutrients:
 name: Cerdo (Lomo/Pulpa)
 nutrition_per_100g:
   calories: 143
-  carbs_g: null
+  carbs_g: 0
   fat_g: 3.5
-  fiber_g: null
+  fiber_g: 0
   protein_g: 26
 portions:
   default_g: 150

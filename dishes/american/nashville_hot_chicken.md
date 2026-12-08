@@ -3,7 +3,6 @@ title: Pollo picante de Nashville (Nashville hot chicken)
 region: Nashville, Tennessee
 language: es
 license: AGPL-3.0-or-later
-source_license: CC-BY-SA-4.0
 source:
   name: Wikipedia en inglés
   url: 'https://en.wikipedia.org/wiki/Hot_chicken'

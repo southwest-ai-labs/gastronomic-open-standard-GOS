@@ -3,7 +3,6 @@ title: Feijão-tropeiro
 region: Minas Gerais, São Paulo, Goiás, Mato Grosso e Paraná
 language: pt
 license: AGPL-3.0-or-later
-source_license: CC-BY-SA-4.0
 source:
   name: Wikipédia em português
   url: 'https://pt.wikipedia.org/wiki/Feij%C3%A3o-tropeiro'
