@@ -39,10 +39,12 @@ vende acceso, ni claves, ni planes, ni créditos de IA.
 
 1. **Personas**: explorar recetas/ingredientes/ciencia con grafo interactivo
    (`/graph`), PWA offline-first.
-2. **Agentes y apps**: consumir los datos como API JSON abierta y sin claves,
-   con un límite anónimo de 30 peticiones/minuto por IP en todas las rutas (y 100/día en las rutas no estáticas). GOS no vende acceso: sin
-   claves, sin planes, sin créditos de IA. SEO IA-first (`llms.txt`, JSON-LD,
-   sitemap) para ser la fuente #1 de extracción.
+2. **Agentes y apps**: consumir los datos como API JSON abierta y sin claves.
+   No hay límite garantizado: el gateway aplica solo un freno *best-effort* por
+   IP (aproximado, por ubicación de Cloudflare) y responde 429 si se dispara.
+   Un límite estricto requeriría un contador Durable Object. GOS no vende
+   acceso: sin claves, sin planes, sin créditos de IA. SEO IA-first
+   (`llms.txt`, JSON-LD, sitemap) para ser la fuente #1 de extracción.
 
 ## Uso
 

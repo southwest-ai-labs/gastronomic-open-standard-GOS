@@ -155,7 +155,7 @@ const totalCountries = (index.countries ?? []).reduce(
       <div class="card">
         <span class="k">Ingredientes</span>
         <strong>{stats.ingredients ?? '—'}</strong>
-        <small>654 incluyen stubs pending_review</small>
+        <small>144 publicados; 510 stubs no se sirven</small>
       </div>
       <div class="card">
         <span class="k">Substancias</span>
@@ -204,9 +204,9 @@ const totalCountries = (index.countries ?? []).reduce(
         un despliegue estático. Filtra en cliente.
       </li>
       <li>
-        <code>ingredient</code> incluye los 654 registros (144 publicados + 510
-        stubs <code>pending_review</code>). El catálogo de traducción solo
-        publica entradas con aliases.
+        <code>ingredient</code> sirve los 144 publicados; los 510 stubs
+        <code>pending_review</code> se excluyen (no tienen nutrición real). El
+        catálogo de traducción solo publica entradas con aliases.
       </li>
     </ul>
   </main>

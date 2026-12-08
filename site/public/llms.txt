@@ -1,7 +1,7 @@
 # GOS — Gastronomic Open Standard — AI Agent Protocol
 # appId: gos
 # Graph: /graph-data.json (4761 nodes, 14222 edges)
-# Catalog: /api/by-country/catalog.json (19 countries cataloged)
+# Countries (API index, slug-addressed): https://gos.swal.network/api/index.json (20 countries)
 # Full Document: /llms-full.txt
 # Access: open, keyless. No quota is guaranteed (best-effort bulk limiter only).
 # SEO: JSON-LD Schema.org Recipe/Ingredient/ChemicalSubstance embedded on detail pages
@@ -13,8 +13,8 @@
 - Full Specification: https://gos.swal.network/llms-full.txt
 
 ## Public API Totals (generated from the served data)
-- Recipes: 539
-- Ingredients: 654
+- Recipes: 536
+- Ingredients: 144
 - Substances: 30
 
 ## Live Statistics
@@ -33,7 +33,8 @@
 - bangladesh: https://gos.swal.network/api/by-country/bangladesh.json (15 recipes)
 - brazil: https://gos.swal.network/api/by-country/brazil.json (47 recipes)
 - chile: https://gos.swal.network/api/by-country/chile.json (10 recipes)
-- colombia: https://gos.swal.network/api/by-country/colombia.json (109 recipes)
+- china: https://gos.swal.network/api/by-country/china.json (3 recipes)
+- colombia: https://gos.swal.network/api/by-country/colombia.json (103 recipes)
 - cuba: https://gos.swal.network/api/by-country/cuba.json (10 recipes)
 - dominican-republic: https://gos.swal.network/api/by-country/dominican-republic.json (10 recipes)
 - france: https://gos.swal.network/api/by-country/france.json (20 recipes)

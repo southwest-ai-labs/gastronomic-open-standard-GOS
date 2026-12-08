@@ -42,14 +42,15 @@ curl https://gos.swal.network/api/health              # build snapshot
 Country slugs are canonical (`colombia`, `united-states`), never folder demonyms
 (`colombian`, `american`). A country is listed only if its
 `/api/by-country/<slug>.json` exists, and the sum of `count` equals
-`index.totalRecipes` exactly.
+`index.totalRecipes` exactly. China is included with the three reviewed dishes
+that the site publishes (`dishes/china/principales/{mapo-doufu,gongbao-jiding,huiguo-rou}.md`).
 
 ### Recipes by language / country
 
 | Endpoint | What it returns |
 |---|---|
 | `/api/by-country/<slug>.json` | Recipes of one country |
-| `/api/by-country/catalog.json` | Country catalog with sample dishes (all countries) |
+| `/api/by-country/catalog.json` | Sample catalog from source folder names (not the slug-addressed country list above) |
 | `/api/<language>/index.json` | Recipes grouped by detected language |
 | `/api/<language>/<folder>.json` | Recipes of one language + source folder |
 
@@ -59,7 +60,7 @@ Country slugs are canonical (`colombia`, `united-states`), never folder demonyms
 |---|---|
 | `/api/entities/dish` | Recipes served by `/api/all.json` |
 | `/api/entities/recipe` | Alias of `dish` (legacy name, same data) |
-| `/api/entities/ingredient` | Ingredient records, including `pending_review` stubs |
+| `/api/entities/ingredient` | Published ingredients (the 510 `pending_review` stubs are not served) |
 | `/api/entities/substance` | Bioactive substances |
 | `/api/entities/vitamin` | Vitamins |
 | `/api/entities/condition` | Health conditions |
@@ -76,7 +77,9 @@ Response:
 }
 ```
 
-`dish` and `recipe` are aliases of the same pre-rendered collection. These are
+`dish` and `recipe` are aliases of the same pre-rendered collection. `dish`
+excludes README/index navigation files (`recetas_*`) and unreviewed Chinese
+dishes, matching the canonical dish set. These are
 static files: query parameters are **not** evaluated in a static deployment, so
 filter `records` in client code (the old `?id=` filter was advertised and
 silently ignored). There is no `technique` collection: the route was retired
@@ -191,9 +194,10 @@ static host infers MIME from the extension and these files have none.
 1. `site/scripts/copy-content.js` copies `dishes/` into `site/src/content/dishes`,
    skipping `dishes/china/` (except three reviewed dishes) and CJK file names.
 2. `site/scripts/generate-api.js` scans the repository's `dishes/` directory
-   (skipping `china/`, CJK names and `README.md`), maps folder demonyms to
-   country slugs, and writes `index.json`, `all.json`, `countries`, per-country
-   files, `stats.json` and `entities/*.json`.
+   (skipping `README.md`, `recetas_*` navigation files, CJK names and
+   unreviewed `china/` files; the three reviewed China dishes are included),
+   maps folder demonyms to country slugs, and writes `index.json`, `all.json`,
+   `countries`, per-country files, `stats.json` and `entities/*.json`.
 3. `site/scripts/generate-catalog.js` writes the sample catalog.
 4. `site/scripts/enrich-ingredients.js` writes `ingredients/*.json`.
 5. `scripts/export-v1.mjs` writes the versioned v1 dataset and manifest.

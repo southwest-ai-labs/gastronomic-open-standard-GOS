@@ -41,7 +41,7 @@ export interface Env {
   /**
    * Workers Rate Limiting binding: rafaga anonima por IP. Aproximado y por
    * ubicacion (limite local con sincronizacion en segundo plano): NO es una
-   * cuota estricta de 30/min. Obligatorio: si falta, el gateway responde 503
+   * cuota estricta. Obligatorio: si falta, el gateway responde 503
    * (fail-closed).
    */
   RL_FREE_BURST?: RateLimit
@@ -142,6 +142,7 @@ const OPEN_ROUTES = {
   entities: '/api/entities/{entity}',
   translate: '/api/v1/translate',
   health: '/api/health',
+  apiDocs: '/api-docs',
   graphData: '/graph-data.json',
   llmsSummary: '/llms.txt',
   llmsFull: '/llms-full.txt',

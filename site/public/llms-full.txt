@@ -38,7 +38,7 @@ GOS links entities via strictly typed edge relationships:
 - RELATED_DISHES: Recipe -> Recipe (shared ingredients >= 3 or region)
 - SUBSTITUTE_FOR: Ingredient -> Ingredient
 
-## Country Recipe Catalog (19 Countries)
+## Country Recipe Catalog (20 Countries)
 
 ### Country: UNITED-STATES (57 recipes)
 Endpoint: https://gos.swal.network/api/by-country/united-states.json
@@ -55,7 +55,10 @@ Endpoint: https://gos.swal.network/api/by-country/brazil.json
 ### Country: CHILE (10 recipes)
 Endpoint: https://gos.swal.network/api/by-country/chile.json
 
-### Country: COLOMBIA (109 recipes)
+### Country: CHINA (3 recipes)
+Endpoint: https://gos.swal.network/api/by-country/china.json
+
+### Country: COLOMBIA (103 recipes)
 Endpoint: https://gos.swal.network/api/by-country/colombia.json
 
 ### Country: CUBA (10 recipes)

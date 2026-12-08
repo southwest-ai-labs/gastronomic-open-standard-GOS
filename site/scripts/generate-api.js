@@ -112,6 +112,26 @@ function parseRecipe(filePath) {
 }
 
 /**
+ * Reviewed Chinese dishes. `copy-content.js` publishes exactly these three into
+ * the site, so the API must serve them too; the rest of `dishes/china/` stays
+ * out (unreviewed, mostly CJK). Keep this list in sync with copy-content.js.
+ */
+const REVIEWED_CHINA_DISHES = new Set([
+  'china/principales/mapo-doufu.md',
+  'china/principales/gongbao-jiding.md',
+  'china/principales/huiguo-rou.md',
+])
+
+/** Canonical dish exclusion rule (mirrors the Phase 3 set): no README and no
+ * regional `recetas_*` index files, which are navigation, not recipes. */
+function isExcludedDish(relativePath) {
+  const name = path.basename(relativePath)
+  if (name === 'README.md') return true
+  if (/^recetas_.*\.md$/i.test(name)) return true
+  return false
+}
+
+/**
  * Scan all recipe files
  */
 function scanRecipes() {
@@ -122,21 +142,25 @@ function scanRecipes() {
 
     for (const entry of entries) {
       const fullPath = path.join(dir, entry.name)
+      const relativePath = path
+        .relative(dishesDir, fullPath)
+        .replace(/\\/g, '/')
 
       if (entry.isDirectory()) {
-        if (
-          entry.name.toLowerCase() === 'china' ||
-          /[\u4e00-\u9fa5]/.test(entry.name)
-        ) {
-          continue
-        }
+        if (/[\u4e00-\u9fa5]/.test(entry.name)) continue
         scanDir(fullPath)
       } else if (
         entry.isFile() &&
         entry.name.endsWith('.md') &&
-        entry.name !== 'README.md'
+        !isExcludedDish(relativePath)
       ) {
         if (/[\u4e00-\u9fa5]/.test(entry.name)) continue
+        if (
+          relativePath.startsWith('china/') &&
+          !REVIEWED_CHINA_DISHES.has(relativePath)
+        ) {
+          continue
+        }
         try {
           const recipe = parseRecipe(fullPath)
           recipes.push(recipe)
@@ -226,7 +250,16 @@ function readJsonCollection(name) {
  * this instead of hardcoding a number.
  */
 function computeStats(recipes) {
-  const ingredients = readJsonCollection('ingredients')
+  const ingredientRecords = readJsonCollection('ingredients')
+  // `pending_review/` stubs are staging records: the Astro collection excludes
+  // them and the site never publishes them. No public count or entity may
+  // include them (they carry placeholder zero nutrition).
+  const pendingIngredients = ingredientRecords.filter((i) =>
+    String(i.id).startsWith('pending_review/'),
+  )
+  const ingredients = ingredientRecords.filter(
+    (i) => !String(i.id).startsWith('pending_review/'),
+  )
   const substances = readJsonCollection('substances')
   const vitamins = readJsonCollection('vitamins')
   const conditions = readJsonCollection('conditions')
@@ -241,6 +274,8 @@ function computeStats(recipes) {
       'site/src/content (ingredients, substances, vitamins, conditions, diets) + root dishes/ scan',
     dishes: recipes.length,
     ingredients: ingredients.length,
+    ingredientsPendingReview: pendingIngredients.length,
+    ingredientsTotal: ingredientRecords.length,
     substances: substances.length,
     vitamins: vitamins.length,
     conditions: conditions.length,
@@ -313,6 +348,8 @@ function generateAPI() {
     counts: {
       dishes: stats.dishes,
       ingredients: stats.ingredients,
+      ingredientsPendingReview: stats.ingredientsPendingReview,
+      ingredientsTotal: stats.ingredientsTotal,
       substances: stats.substances,
       vitamins: stats.vitamins,
       conditions: stats.conditions,
@@ -360,7 +397,10 @@ function generateAPI() {
   // adapter, so a static deployment never answers count:0.
   const entitySources = {
     dish: recipes,
-    ingredient: readJsonCollection('ingredients'),
+    // Published ingredients only: `pending_review/` stubs are staging data.
+    ingredient: readJsonCollection('ingredients').filter(
+      (i) => !String(i.id).startsWith('pending_review/'),
+    ),
     substance: readJsonCollection('substances'),
     vitamin: readJsonCollection('vitamins'),
     condition: readJsonCollection('conditions'),

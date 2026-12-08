@@ -109,7 +109,7 @@ function generateLLMFiles() {
   const llmsTxtContent = `# GOS — Gastronomic Open Standard — AI Agent Protocol
 # appId: gos
 # Graph: /graph-data.json (${totalNodes} nodes, ${totalEdges} edges)
-# Catalog: /api/by-country/catalog.json (${countries.length} countries cataloged)
+# Countries (API index, slug-addressed): ${ORIGIN}/api/index.json (${countries.length} countries)
 # Full Document: /llms-full.txt
 # Access: open, keyless. No quota is guaranteed (best-effort bulk limiter only).
 # SEO: JSON-LD Schema.org Recipe/Ingredient/ChemicalSubstance embedded on detail pages

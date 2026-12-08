@@ -18,6 +18,7 @@ const siteRoot = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
   '../..',
 )
+const repoRoot = path.resolve(siteRoot, '..')
 const apiDir = path.join(siteRoot, 'public/api')
 const readJson = (file: string) =>
   JSON.parse(fs.readFileSync(path.join(apiDir, file), 'utf8'))
@@ -41,7 +42,10 @@ function walkFiles(dir: string, ext: string): string[] {
 
 describe('API counts come from one source', () => {
   const index = readJson('index.json') as Index
-  const all = readJson('all.json') as { count: number; recipes: unknown[] }
+  const all = readJson('all.json') as {
+    count: number
+    recipes: Array<{ country?: string }>
+  }
   const stats = readJson('stats.json')
 
   it('index.totalRecipes === all.json count === all.json records', () => {
@@ -89,9 +93,43 @@ describe('API counts come from one source', () => {
     expect(dish.count).toBe(index.totalRecipes)
     expect(ingredient.count).toBe(stats.ingredients)
     expect(substance.count).toBe(stats.substances)
-    // The number this API was audited for: 654 ingredient records are served.
-    expect(ingredient.count).toBe(654)
     expect(substance.count).toBe(30)
+  })
+
+  it('entity ingredient serves only published ingredients, never stubs', () => {
+    const ingredient = readJson('entities/ingredient.json')
+    const files = walkFiles(
+      path.join(siteRoot, 'src/content/ingredients'),
+      '.json',
+    ).map((file) =>
+      path
+        .relative(path.join(siteRoot, 'src/content/ingredients'), file)
+        .replace(/\.json$/, '')
+        .split(path.sep)
+        .join('/'),
+    )
+    const published = files.filter((id) => !id.startsWith('pending_review/'))
+    const pending = files.length - published.length
+
+    expect(ingredient.count).toBe(published.length)
+    expect(stats.ingredients).toBe(published.length)
+    expect(stats.ingredientsPendingReview).toBe(pending)
+    expect(stats.ingredientsTotal).toBe(files.length)
+    // The exact bug the adversarial review found: 510 zero-calorie stubs were
+    // being served as if they were published ingredients.
+    for (const record of ingredient.records) {
+      expect(String(record.id).startsWith('pending_review/')).toBe(false)
+    }
+  })
+
+  it('countries include China with the dishes all.json serves', () => {
+    const china = index.countries.find((c) => c.country === 'china')
+    const chinaRecipes = all.recipes.filter((r) => r.country === 'china')
+    expect(china, 'china must be in /api/countries').toBeTruthy()
+    expect(china?.count).toBe(chinaRecipes.length)
+    expect(chinaRecipes.length).toBeGreaterThan(0)
+    const sum = index.countries.reduce((acc, c) => acc + c.count, 0)
+    expect(sum).toBe(index.totalRecipes)
   })
 
   it('manifest counts match the content collections', () => {
@@ -134,6 +172,22 @@ describe('discovery artifacts agree with the graph', () => {
     const robots = fs.readFileSync(robotsPath, 'utf8')
     expect(robots).not.toMatch(/^\s*#\s*\/api\/knowledge\.json/m)
     expect(robots).toContain('/api/agent/knowledge.json')
+  })
+
+  it('no public document restores a fixed requests-per-minute promise', () => {
+    const docs = [
+      path.join(repoRoot, 'README.md'),
+      path.join(repoRoot, 'README.es.md'),
+      path.join(repoRoot, 'API_README.md'),
+      path.join(siteRoot, 'public/llms.txt'),
+      path.join(siteRoot, 'public/llms-full.txt'),
+    ]
+    const pattern = /30\s+(peticiones|requests?)\s*\/\s*(minuto|min|minute)/i
+    for (const doc of docs) {
+      const text = fs.readFileSync(doc, 'utf8')
+      expect(text, `${doc} promises a fixed rate limit`).not.toMatch(pattern)
+      expect(text).not.toMatch(/100\s+(peticiones|requests?)\s*\/\s*d[ií]a/i)
+    }
   })
 
   it('llms artifacts do not promise a fixed requests-per-minute quota', () => {

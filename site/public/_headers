@@ -39,5 +39,7 @@
   Content-Type: application/json
 /api/entities/*
   Content-Type: application/json
+/api/ai/ask
+  Content-Type: application/json
 /api/v1/translate
   Content-Type: application/json
