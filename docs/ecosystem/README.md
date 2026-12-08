@@ -85,3 +85,11 @@ Cada cambio normativo actualiza conjuntamente el contrato, los schemas, tipos, v
 Desde la raíz: `pnpm install`, `pnpm --filter @swal/health-contract build` y `pnpm --filter @swal/health-contract test`. El build genera `dist/` con JavaScript ESM y declaraciones TypeScript; `prepack` lo ejecuta antes de empaquetar. Se requiere un entorno moderno con Web Crypto, TextEncoder/TextDecoder y base64 web; gzip usa las APIs web nativas, sin dependencias de runtime.
 
 Los fixtures incluyen tres válidos por schema y diez inválidos para `envelope`, `meal-log` y `workout-session`, once para `dietary-profile`. También se prueban fechas de calendario, propiedades desconocidas/ausentes, gzip interoperable, fallback UTF-8, importaciones malformadas y el límite exacto de 8192 bytes.
+
+## Integración y SLA
+
+[GOS-INTEGRATION-SLA-DRAFT.md](./GOS-INTEGRATION-SLA-DRAFT.md) es un **borrador no
+vinculante** de lo que GOS garantiza hoy a Fize (dataset versionado, `contentHash`,
+AGPL, sin SLA de disponibilidad) y de lo que exigiría un SLA real (uptime, ventana
+de cambios incompatibles, soporte). El precio y los compromisos los decide el
+owner; el documento no fija cifras.

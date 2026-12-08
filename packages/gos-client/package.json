@@ -2,24 +2,57 @@
   "name": "@swal/gos-client",
   "version": "0.1.0",
   "private": false,
-  "type": "module",
-  "description": "Cliente sin dependencias para el contrato GOS v1",
+  "description": "Cliente TypeScript sin dependencias para el contrato GOS v1 (recetas, ingredientes y nutrición).",
   "license": "AGPL-3.0-or-later",
+  "author": "SouthWest AI Labs (SWAL)",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "sideEffects": false,
   "files": [
     "dist",
     "README.md",
     "LICENSE"
   ],
-  "exports": {
-    ".": {
-      "types": "./dist/index.d.ts",
-      "import": "./dist/index.js"
-    }
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/iberi22/gastronomic-open-standard-GOS.git",
+    "directory": "packages/gos-client"
   },
-  "types": "./dist/index.d.ts",
+  "homepage": "https://gos.swal.network",
+  "bugs": {
+    "url": "https://github.com/iberi22/gastronomic-open-standard-GOS/issues"
+  },
+  "keywords": [
+    "gos",
+    "gastronomy",
+    "recipes",
+    "ingredients",
+    "nutrition",
+    "open-data",
+    "client",
+    "typescript",
+    "esm",
+    "swal"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=18"
+  },
   "scripts": {
     "build": "tsc -p tsconfig.json",
-    "test": "vitest run"
+    "test": "vitest run",
+    "prepack": "pnpm run build",
+    "prepublishOnly": "pnpm run build && pnpm run test"
   },
   "devDependencies": {
     "typescript": "^5.5.4",

@@ -3,15 +3,58 @@ requires = ["setuptools>=61.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "gos"
+# Nombre de distribución libre en PyPI (`gos` ya está ocupado). El módulo
+# importable sigue siendo `gos`; no cambiar [project.scripts] ni los imports.
+# Tras este renombrado, `uv.lock` debe regenerarse con `uv lock` en una tarea
+# de dependencias: hoy declara el proyecto como `gos` y `uv lock --check` falla.
+name = "gos-standard"
 version = "2.0.0"
-description = "Gastronomic Open Standard - AI-ready recipe framework"
+description = "Gastronomic Open Standard: dataset, schemas and offline CLI for world recipes and ingredients."
+readme = "README.md"
 requires-python = ">=3.10"
+license = { text = "AGPL-3.0-or-later" }
+authors = [
+    { name = "SouthWest AI Labs (SWAL)" },
+]
+maintainers = [
+    { name = "SouthWest AI Labs (SWAL)" },
+]
+keywords = [
+    "gastronomy",
+    "recipes",
+    "ingredients",
+    "nutrition",
+    "open-data",
+    "open-standard",
+    "dataset",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: GNU Affero General Public License v3 or later (AGPLv3+)",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Database",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+]
 dependencies = [
     "pydantic>=2.14.3",
     "pyyaml>=6.0.0",
     "click>=8.5.1",
 ]
+
+[project.urls]
+Homepage = "https://gos.swal.network"
+Repository = "https://github.com/iberi22/gastronomic-open-standard-GOS"
+Issues = "https://github.com/iberi22/gastronomic-open-standard-GOS/issues"
+Documentation = "https://github.com/iberi22/gastronomic-open-standard-GOS/blob/develop/docs/README.md"
+Changelog = "https://github.com/iberi22/gastronomic-open-standard-GOS/blob/develop/CHANGELOG.md"
 
 [project.scripts]
 gos = "gos.cli:main"
