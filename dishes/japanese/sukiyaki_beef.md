@@ -7,11 +7,6 @@ title: Sukiyaki Nabemono
 region: Kanto
 language: es
 license: AGPL-3.0-or-later
-source:
-  name: Gastronomic Open Standard (GOS) Database
-  url: https://park.ajinomoto.co.jp/recipe/card/702914/
-  date_retrieved: '2026-09-03'
-  notes: Derived from GOS Database
 categories:
   - Plato fuerte
   - Nabemono / Cazuela
@@ -59,6 +54,7 @@ description: >-
   El Sukiyaki es un plato de cazuela (nabemono) donde finas láminas de res de
   alta calidad se cocinan en la mesa en una salsa dulce y densa de soja y
   azúcar.
+source_status: missing
 ---
 # Sukiyaki Nabemono
 

@@ -5,11 +5,13 @@ title: Ichigo Daifuku
 region: Tokyo / Kansai
 language: es
 license: AGPL-3.0-or-later
+source_license: CC-BY-SA-4.0
 source:
-  name: Gastronomic Open Standard (GOS) Database
-  url: https://ja.wikipedia.org/wiki/%E3%81%84%E3%81%A1%E3%81%94%E5%A4%A7%E7%A6%8F
-  date_retrieved: '2026-09-03'
-  notes: Verified Japanese culinary research sources
+  name: "Wikipedia (Japanese)"
+  url: "https://ja.wikipedia.org/wiki/%E3%81%84%E3%81%A1%E3%81%94%E5%A4%A7%E7%A6%8F"
+  date_retrieved: "2026-09-03"
+  notes: "Verified Japanese culinary research sources"
+source_status: url_only
 categories:
   - Postre
   - Wagashi

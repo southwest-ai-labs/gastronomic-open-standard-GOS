@@ -7,11 +7,6 @@ title: Imoni Yamagata
 region: Yamagata
 language: es
 license: AGPL-3.0-or-later
-source:
-  name: Gastronomic Open Standard (GOS) Database
-  url: https://ja.wikipedia.org/wiki/%E3%81%84%E3%82%82%E3%81%AB
-  date_retrieved: '2026-09-03'
-  notes: Verified Japanese culinary research sources
 categories:
   - Estofado / Nimono
   - Kyodo Ryori
@@ -55,6 +50,7 @@ images:
     description: Imoni de Yamagata estofado tradicional de taro
 description: >-
   El Imoni es un estofado de otoño característico de Yamagata preparado con tubérculos de satoimo (taro), tiras de ternera jugosa, konjac y cebolleta cocidos en un caldo sazonado de soya, sake y azúcar.
+source_status: missing
 ---
 # Imoni Yamagata
 

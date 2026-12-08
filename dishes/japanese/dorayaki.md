@@ -7,11 +7,13 @@ title: Dorayaki
 region: Tokyo
 language: es
 license: AGPL-3.0-or-later
+source_license: CC-BY-SA-4.0
 source:
-  name: Gastronomic Open Standard (GOS) Database
-  url: https://ja.wikipedia.org/wiki/%E3%81%A9%E3%82%89%E7%84%BC%E3%81%8D
-  date_retrieved: '2026-09-03'
-  notes: Verified Japanese culinary research sources
+  name: "Wikipedia (Japanese)"
+  url: "https://ja.wikipedia.org/wiki/%E3%81%A9%E3%82%89%E7%84%BC%E3%81%8D"
+  date_retrieved: "2026-09-03"
+  notes: "Verified Japanese culinary research sources"
+source_status: url_only
 categories:
   - Postre
   - Wagashi

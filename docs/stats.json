@@ -3,7 +3,7 @@
   "count_basis": {
     "conditions": "json",
     "diets": "json",
-    "dishes": "md",
+    "dishes": "real_md",
     "ingredients": "published_json",
     "mixtures": "json",
     "substances": "json",
@@ -13,12 +13,19 @@
   "counts": {
     "conditions": 35,
     "diets": 6,
-    "dishes": 564,
+    "dishes": 534,
     "ingredients": 144,
     "mixtures": 45,
     "substances": 30,
     "tips": 18,
     "vitamins": 40
+  },
+  "dishes": {
+    "markdown_files": 564,
+    "real_cards": 534,
+    "readme_files": 22,
+    "regional_index_files": 6,
+    "alias_cards": 2
   },
   "root_mirror": {
     "dishes_md": 679,
@@ -28,6 +35,8 @@
   "ingredients_json": {
     "published": 144,
     "pending_review": 510,
-    "nonzero_nutrition": 36
+    "nonzero_nutrition": 36,
+    "with_source_url": 1,
+    "with_nominal_source": 37
   }
 }

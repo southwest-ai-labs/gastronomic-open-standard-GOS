@@ -11,7 +11,6 @@ source:
   name: El Universal Menú
   url: 'https://www.eluniversal.com.mx/menu/receta-de-chiles-en-nogada-tradicional-de-puebla/'
   date_retrieved: '2026-09-03'
-  notes: Derived from GOS Database
 categories:
   - Plato fuerte
   - Patrio

@@ -8,11 +8,6 @@ title: Tamagoyaki (Tortilla Dulce)
 region: Tokyo
 language: es
 license: AGPL-3.0-or-later
-source:
-  name: Gastronomic Open Standard (GOS) Database
-  url: https://park.ajinomoto.co.jp/recipe/card/701230/
-  date_retrieved: '2026-09-03'
-  notes: Derived from GOS Database
 categories:
   - Acompañamiento
   - Bento
@@ -58,6 +53,7 @@ description: >-
   El Tamagoyaki es la famosa tortilla enrollada japonesa hecha en sartén
   rectangular (makiyakinabe), superponiendo finas capas de huevo batido con
   dashi.
+source_status: missing
 ---
 # Tamagoyaki (Tortilla Dulce)
 

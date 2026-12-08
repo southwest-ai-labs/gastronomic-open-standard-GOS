@@ -7,11 +7,12 @@ title: Chitol Macher Muitha
 region: Dhaka
 language: es
 license: AGPL-3.0-or-later
+source_license: CC-BY-SA-4.0
 source:
-  name: Gastronomic Open Standard (GOS) Database
-  url: https://en.wikipedia.org/wiki/Chitala_chitala
-  date_retrieved: '2026-03-30'
-  notes: Derived from GOS Database and Authentic Bangladeshi Recipes
+  name: "Wikipedia (English)"
+  url: "https://en.wikipedia.org/wiki/Chitala_chitala"
+  date_retrieved: "2026-03-30"
+source_status: url_only
 categories:
   - Plato fuerte
   - Tradicional

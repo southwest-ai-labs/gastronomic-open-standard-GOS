@@ -7,11 +7,6 @@ title: Takoyaki de Osaka
 region: Osaka
 language: es
 license: AGPL-3.0-or-later
-source:
-  name: Gastronomic Open Standard (GOS) Database
-  url: https://park.ajinomoto.co.jp/recipe/card/705112/
-  date_retrieved: '2026-09-03'
-  notes: Derived from GOS Database
 categories:
   - Street Food
   - Snack
@@ -58,6 +53,7 @@ images:
 description: >-
   Los Takoyaki son famosísimas bolitas de masa de dashi rellenadas con un trozo
   de pulpo jugoso y cocinadas en moldes de hierro semiesféricos.
+source_status: missing
 ---
 # Takoyaki de Osaka
 

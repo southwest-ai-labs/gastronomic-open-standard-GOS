@@ -7,10 +7,10 @@ region: Goa
 language: es
 license: AGPL-3.0-or-later
 source:
-  name: Gastronomic Open Standard (GOS) Database
-  url: https://food.ndtv.com/recipe-goan-pork-vindaloo-218342
-  date_retrieved: '2026-09-03'
-  notes: Derived from GOS Database research
+  name: "NDTV Food"
+  url: "https://food.ndtv.com/recipe-goan-pork-vindaloo-218342"
+  date_retrieved: "2026-09-03"
+source_status: unverifiable
 categories:
   - Plato fuerte
   - Tradicional

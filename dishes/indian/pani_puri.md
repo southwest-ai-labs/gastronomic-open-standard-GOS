@@ -5,11 +5,6 @@ title: Pani Puri (Golgappa)
 region: Mumbai
 language: es
 license: AGPL-3.0-or-later
-source:
-  name: Gastronomic Open Standard (GOS) Database
-  url: https://hi.wikipedia.org/wiki/%E0%A4%AA%E0%A4%BE%E0%A4%A8%E0%A5%80_%E0%A4%AA%E0%A5%81%E0%A4%B0%E0%A5%80
-  date_retrieved: '2026-09-03'
-  notes: Derived from GOS Database
 categories:
   - Plato fuerte
   - Tradicional
@@ -51,6 +46,7 @@ description: >-
   Pani Puri (Golgappa) es uno de los platos más emblemáticos de la gastronomía
   de Mumbai, conocido por su equilibrio de sabores e ingredientes de alta
   calidad.
+source_status: missing
 ---
 # Pani Puri (Golgappa)
 

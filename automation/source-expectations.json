@@ -1,0 +1,62 @@
+{
+  "https://park.ajinomoto.co.jp/recipe/card/701046/": {
+    "dish": "japanese/nikujaga_home",
+    "must_include": "肉じゃが"
+  },
+  "https://park.ajinomoto.co.jp/recipe/card/700810/": {
+    "dish": "japanese/miso_soup_classic",
+    "must_include": "味噌汁"
+  },
+  "https://park.ajinomoto.co.jp/recipe/card/701831/": {
+    "dish": "japanese/karaage_chicken",
+    "must_include": "唐揚げ"
+  },
+  "https://park.ajinomoto.co.jp/recipe/card/701230/": {
+    "dish": "japanese/tamagoyaki_omelet",
+    "must_include": "卵焼き"
+  },
+  "https://park.ajinomoto.co.jp/recipe/card/701982/": {
+    "dish": "japanese/tonkatsu_pork",
+    "must_include": "とんかつ"
+  },
+  "https://park.ajinomoto.co.jp/recipe/card/702115/": {
+    "dish": "japanese/tempura_moriawase",
+    "must_include": "天ぷら"
+  },
+  "https://park.ajinomoto.co.jp/recipe/card/703314/": {
+    "dish": "japanese/gyudon_beef_bowl",
+    "must_include": "牛丼"
+  },
+  "https://park.ajinomoto.co.jp/recipe/card/702914/": {
+    "dish": "japanese/sukiyaki_beef",
+    "must_include": "すき焼き"
+  },
+  "https://park.ajinomoto.co.jp/recipe/card/703632/": {
+    "dish": "japanese/agedashi_tofu",
+    "must_include": "揚げ出し豆腐"
+  },
+  "https://park.ajinomoto.co.jp/recipe/card/702781/": {
+    "dish": "japanese/chawanmushi",
+    "must_include": "茶碗蒸し"
+  },
+  "https://park.ajinomoto.co.jp/recipe/card/703810/": {
+    "dish": "japanese/udon_kitsune",
+    "must_include": "うどん"
+  },
+  "https://park.ajinomoto.co.jp/recipe/card/704112/": {
+    "dish": "japanese/soba_zaru",
+    "must_include": "そば"
+  },
+  "https://park.ajinomoto.co.jp/recipe/card/705112/": {
+    "dish": "japanese/takoyaki_osaka",
+    "must_include": "たこ焼き"
+  },
+  "https://park.ajinomoto.co.jp/recipe/card/702410/": {
+    "dish": "japanese/yakitori_tare",
+    "must_include": "焼き鳥"
+  },
+  "https://park.ajinomoto.co.jp/recipe/card/703112/": {
+    "dish": "japanese/okonomiyaki_osaka",
+    "must_include": "お好み焼き"
+  }
+}

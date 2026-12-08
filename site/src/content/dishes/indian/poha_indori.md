@@ -7,11 +7,6 @@ title: Indori Poha
 region: Madhya Pradesh / Indore
 language: es
 license: AGPL-3.0-or-later
-source:
-  name: Gastronomic Open Standard (GOS) Database
-  url: https://hi.wikipedia.org/wiki/%E0%A4%AA%E0%A5%8B%E0%A4%B9%E0%A4%BE
-  date_retrieved: '2026-09-03'
-  notes: Derived from GOS Database research
 categories:
   - Desayuno
   - Tradicional
@@ -54,6 +49,7 @@ images:
     description: Indori Poha servido con sev y cebollas
 description: >-
   El Indori Poha es una especialidad matutina de la ciudad de Indore en Madhya Pradesh, famoso por cocinarse al vapor y sazonarse con la mezcla especial de especias Jeeravan.
+source_status: missing
 ---
 # Indori Poha
 

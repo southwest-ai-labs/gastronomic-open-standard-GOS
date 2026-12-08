@@ -54,11 +54,7 @@ sensory:
   - Sedosa (Masa de papa)
   - Jugosa (Guiso de carne interior)
 servings: 6
-source:
-  date_retrieved: '2026-09-03'
-  name: Gastronomic Open Standard (GOS) Database
-  notes: Derived from GOS Database
-  url: pending
+source_status: missing
 tags:
 - Papa
 - Rellena

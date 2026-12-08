@@ -7,11 +7,6 @@ title: Nikujaga (Res con Patatas)
 region: Japón Nacional
 language: es
 license: AGPL-3.0-or-later
-source:
-  name: Gastronomic Open Standard (GOS) Database
-  url: https://park.ajinomoto.co.jp/recipe/card/701046/
-  date_retrieved: '2026-09-03'
-  notes: Derived from GOS Database
 categories:
   - Plato fuerte
   - Katei Riori (Casero)
@@ -58,6 +53,7 @@ images:
 description: >-
   Nikujaga literalmente significa 'carne y patatas', siendo el guiso casero por
   excelencia que evoca la calidez del hogar en la cocina japonesa.
+source_status: missing
 ---
 # Nikujaga (Res con Patatas)
 

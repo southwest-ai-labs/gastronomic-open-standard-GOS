@@ -5,11 +5,6 @@ title: Baingan Bharta
 region: Punjab / Norte de la India
 language: es
 license: AGPL-3.0-or-later
-source:
-  name: Gastronomic Open Standard (GOS) Database
-  url: https://hi.wikipedia.org/wiki/%E0%A4%AC%E0%A5%88%E0%A4%82%E0%A4%97%E0%A4%A8_%E0%A4%95%E0%A4%BE_%E0%A4%AD%E0%A4%B0%E0%A4%A4%E0%A4%BE
-  date_retrieved: '2026-09-03'
-  notes: Derived from GOS Database research
 categories:
   - Plato fuerte
   - Tradicional
@@ -51,6 +46,7 @@ images:
     description: Baingan Bharta ahumado punjabi
 description: >-
   El Baingan Bharta es un clásico de la cocina punjabi preparado asando la berenjena directamente sobre fuego abierto para impregnarla de un sabor ahumado característico.
+source_status: missing
 ---
 # Baingan Bharta
 

@@ -8,11 +8,6 @@ title: Tonkatsu de Cerdo
 region: Tokyo
 language: es
 license: AGPL-3.0-or-later
-source:
-  name: Gastronomic Open Standard (GOS) Database
-  url: https://park.ajinomoto.co.jp/recipe/card/701982/
-  date_retrieved: '2026-09-03'
-  notes: Derived from GOS Database
 categories:
   - Plato fuerte
   - Yoshoku
@@ -58,6 +53,7 @@ images:
 description: >-
   El Tonkatsu es una chuleta gruesa de cerdo rebozada en copos de panko
   crujientes y frita a la perfección, servida con abundante col rallada.
+source_status: missing
 ---
 # Tonkatsu de Cerdo
 

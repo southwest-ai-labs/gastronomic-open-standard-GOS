@@ -7,11 +7,6 @@ title: Chashu de Cerdo para Ramen
 region: Fukuoka
 language: es
 license: AGPL-3.0-or-later
-source:
-  name: Gastronomic Open Standard (GOS) Database
-  url: https://www.nhk.or.jp/lifestyle/kp/
-  date_retrieved: '2026-09-03'
-  notes: Derived from GOS Database
 categories:
   - Acompañamiento
   - Ramen Topping
@@ -57,6 +52,7 @@ images:
 description: >-
   El Chashu es el infaltable topping de panceta de cerdo enrollada y guisada a
   fuego lento en un adobo concentrado de soja y sake hasta quedar fundente.
+source_status: missing
 ---
 # Chashu de Cerdo para Ramen
 

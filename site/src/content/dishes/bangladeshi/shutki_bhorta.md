@@ -7,11 +7,6 @@ title: Shutki Bhorta
 region: Chittagong
 language: es
 license: AGPL-3.0-or-later
-source:
-  name: Gastronomic Open Standard (GOS) Database
-  url: https://www.prothomalo.com/lifestyle/recipe/dried-fish-bhorta-recipes
-  date_retrieved: '2026-03-30'
-  notes: Derived from GOS Database and Authentic Bangladeshi Recipes
 categories:
   - Plato fuerte
   - Tradicional
@@ -56,6 +51,7 @@ images:
     description: 'Shutki Bhorta picante de pescado seco'
 description: >-
   Shutki Bhorta es la cúspide de la cocina picante del sudeste de Bangladesh (Chittagong). Elaborado con pescado secado artesanalmente al sol, se sofrie intensamente con abundantes dientes de ajo, chiles rojos secos y aceite de mostaza.
+source_status: missing
 ---
 # Shutki Bhorta
 

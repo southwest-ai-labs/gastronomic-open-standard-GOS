@@ -55,7 +55,6 @@ servings: 4
 source:
   date_retrieved: '2026-09-03'
   name: Animal Gourmet
-  notes: Derived from GOS Database
   url: 'https://animalgourmet.com/2021/01/15/receta-de-tacos-al-pastor-caseros/'
 tags:
 - Mexican

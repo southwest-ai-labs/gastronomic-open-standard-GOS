@@ -16,5 +16,6 @@
   "body_md": "# Brócoli",
   "substitutes": [
     "Coliflor"
-  ]
+  ],
+  "nutrition_source_status": "missing"
 }
