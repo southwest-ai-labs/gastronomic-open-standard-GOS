@@ -11,9 +11,10 @@ Live: **https://gos.swal.network** (Cloudflare Pages, single canonical deploy)
 
 1. **Humans**: browse recipes/ingredients/science with an interactive graph
    (`/graph`), PWA offline-first.
-2. **Agents & apps (business)**: consume the data as a free JSON API with rate
-   limit, or paid keyed tier for health/diet apps (see issue #237). AI-first SEO
-   (`llms.txt`, JSON-LD, sitemap) makes GOS the #1 extraction source.
+2. **Agents & apps (business)**: consume the data as a free, keyless JSON API
+   with no guaranteed quota. There is no paid keyed tier: GOS sells no access,
+   no keys and no tiers. AI-first SEO (`llms.txt`, JSON-LD, sitemap) makes GOS
+   the #1 extraction source.
 
 ## Use
 
@@ -36,14 +37,15 @@ Quality gates: `pnpm run lint` (Biome code + markdownlint content + manuallint),
 ## Free API (no key, fair use)
 
 Base `https://gos.swal.network/api` — `index.json`, `all.json`,
-`countries` (18, top colombian 122), `by-country/<c>.json`, `spanish/*.json`,
-`ingredients/variants.json`, `substances.json`, `health`, `entities/*`.
-Full reference: [API_README.md](./API_README.md). Paid keyed tier: issue #237.
+`countries`, `by-country/<slug>.json`, `spanish/*.json`, `substances.json`,
+`health`, `entities/{dish,ingredient,substance,vitamin,condition,diet}`,
+`v1/translate`. Full reference: [API_README.md](./API_README.md). There is no
+paid keyed tier and no guaranteed quota.
 
 ## Vectors & embeddings (bulk download, live)
 
-Versioned snapshot over live collections (552 ingredients, 405 dishes,
-30 substances), regenerated each build by `site/scripts/export-vectors.mjs`:
+Versioned snapshot over live collections (exact counts are published in the
+manifest), regenerated each build by `site/scripts/export-vectors.mjs`:
 
 - Manifest: `https://gos.swal.network/api/vectors/index.json`
   (model, dim, counts, version)

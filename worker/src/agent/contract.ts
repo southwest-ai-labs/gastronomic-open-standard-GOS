@@ -60,7 +60,6 @@ export type Principal = {
  * duplicate.
  */
 export interface GatewayFacts {
-  freeDailyLimit: number
   routes: Record<string, string>
 }
 
@@ -120,8 +119,8 @@ export interface CapabilitiesOutput {
     modes: string[]
   }
   rateLimits: {
-    /** Requests per day per IP, from the worker's own env read. */
-    dailyPerIp: number
+    /** Limiter model. GOS has no guaranteed daily or per-minute quota. */
+    mode: 'best-effort'
     note: string
   }
   /** True when the worker is serving real catalogue data rather than a stub. */
@@ -133,10 +132,8 @@ export interface CapabilitiesOutput {
 }
 
 /**
- * Largest page a caller may request.
- *
- * The gateway allows 100 anonymous requests a day per IP, so a single call that
- * could page through everything would make that limit meaningless.
+ * Largest page a caller may request. Keeps a single call from paging through
+ * the whole public catalogue.
  */
 export const MAX_PAGE_SIZE = 50
 

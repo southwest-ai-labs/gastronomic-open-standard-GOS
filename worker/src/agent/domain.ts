@@ -201,8 +201,8 @@ export function createTools(fetchRoutes: RouteFetcher): AgentTools {
           ],
         },
         rateLimits: {
-          dailyPerIp: facts.freeDailyLimit,
-          note: `${facts.freeDailyLimit} requests/day per IP, identical for every caller`,
+          mode: 'best-effort' as const,
+          note: 'Approximate burst limiting per Cloudflare location only. No daily or per-minute quota is guaranteed; back off on HTTP 429. A strict limit would require a Durable Object counter.',
         },
         catalogAvailable: facts.routes.allRecipes !== undefined,
         notProvided: [

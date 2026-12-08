@@ -1,71 +1,54 @@
-// site/src/pages/api/health.ts — health check for the API + DB connection
+// site/src/pages/api/health.ts — honest health probe for a static API.
+//
+// GOS is a static site: there is no server, no uptime and no database to
+// check. The previous response reported `uptime_ms` (always ~0) and a D1
+// check that could only ever answer "not bound". Both were invented.
+//
+// This route reports what is actually verifiable: the build snapshot that is
+// being served and the counts it was generated from (`public/api/stats.json`,
+// written by generate-api.js from the same scan as `/api/all.json`).
+
+import fs from 'node:fs'
+import path from 'node:path'
 import type { APIRoute } from 'astro'
-import { listEntities } from '../../lib/domain'
 
-export const GET: APIRoute = async ({ locals }) => {
-  const startedAt = Date.now()
-  const env = (
-    locals as unknown as {
-      env?: {
-        DB?: {
-          prepare: (sql: string) => {
-            all: () => Promise<{ results?: Array<{ ok?: unknown }> }>
-          }
-        }
-      }
-    }
-  ).env
-  const db = env?.DB
+const STATS_PATH = path.resolve(process.cwd(), 'public/api/stats.json')
 
-  const checks: Record<
-    string,
-    { status: string; latency_ms?: number; error?: string }
-  > = {}
+interface Stats {
+  generatedAt: string
+  dishes: number
+  ingredients: number
+  substances: number
+}
 
-  // Check D1 binding (production Cloudflare Pages)
-  if (db) {
-    try {
-      const start = Date.now()
-      const { results } = await db.prepare('SELECT 1 as ok').all()
-      checks.d1 = {
-        status: results?.[0]?.ok === 1 ? 'connected' : 'error',
-        latency_ms: Date.now() - start,
-      }
-    } catch (err) {
-      checks.d1 = { status: 'error', error: String(err) }
-    }
-  } else {
-    checks.d1 = { status: 'not bound (using memory adapter)' }
-  }
-
-  // Check domain API (read entity list)
-  try {
-    const start = Date.now()
-    await listEntities('recipe', 'health-check-instance')
-    checks.domain = { status: 'ok', latency_ms: Date.now() - start }
-  } catch (err) {
-    checks.domain = { status: 'error', error: String(err) }
-  }
-
-  const allOk = Object.values(checks).every(
-    (c) =>
-      c.status === 'connected' ||
-      c.status === 'ok' ||
-      c.status.startsWith('not bound'),
-  )
-  return new Response(
-    JSON.stringify({
-      status: allOk ? 'healthy' : 'degraded',
-      timestamp: new Date().toISOString(),
-      uptime_ms: Date.now() - startedAt,
-      checks,
-    }),
-    {
-      status: allOk ? 200 : 503,
-      headers: {
-        'Content-Type': 'application/json',
-        'Cache-Control': 'no-store',
-      },
+function json(data: unknown, status = 200): Response {
+  return new Response(JSON.stringify(data, null, 2), {
+    status,
+    headers: {
+      'Content-Type': 'application/json',
+      // A build snapshot must never be cached as if it were a live probe.
+      'Cache-Control': 'no-store',
     },
-  )
+  })
+}
+
+export const GET: APIRoute = async () => {
+  if (!fs.existsSync(STATS_PATH)) {
+    throw new Error(
+      `stats missing: expected ${STATS_PATH}. Run site/scripts/generate-api.js before building.`,
+    )
+  }
+
+  const stats = JSON.parse(fs.readFileSync(STATS_PATH, 'utf-8')) as Stats
+
+  return json({
+    status: 'ok',
+    generatedAt: stats.generatedAt,
+    counts: {
+      dishes: stats.dishes,
+      ingredients: stats.ingredients,
+      substances: stats.substances,
+    },
+    contract: 'v1',
+  })
 }

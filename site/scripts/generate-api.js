@@ -10,6 +10,7 @@ const ORIGIN = process.env.SITE_ORIGIN || 'https://gos.swal.network'
 
 const repoRoot = path.resolve(__dirname, '../../')
 const dishesDir = path.join(repoRoot, 'dishes')
+const contentDir = path.join(__dirname, '../src/content')
 const apiDir = path.join(__dirname, '../public/api')
 
 // Language detection patterns
@@ -111,6 +112,26 @@ function parseRecipe(filePath) {
 }
 
 /**
+ * Reviewed Chinese dishes. `copy-content.js` publishes exactly these three into
+ * the site, so the API must serve them too; the rest of `dishes/china/` stays
+ * out (unreviewed, mostly CJK). Keep this list in sync with copy-content.js.
+ */
+const REVIEWED_CHINA_DISHES = new Set([
+  'china/principales/mapo-doufu.md',
+  'china/principales/gongbao-jiding.md',
+  'china/principales/huiguo-rou.md',
+])
+
+/** Canonical dish exclusion rule (mirrors the Phase 3 set): no README and no
+ * regional `recetas_*` index files, which are navigation, not recipes. */
+function isExcludedDish(relativePath) {
+  const name = path.basename(relativePath)
+  if (name === 'README.md') return true
+  if (/^recetas_.*\.md$/i.test(name)) return true
+  return false
+}
+
+/**
  * Scan all recipe files
  */
 function scanRecipes() {
@@ -121,21 +142,25 @@ function scanRecipes() {
 
     for (const entry of entries) {
       const fullPath = path.join(dir, entry.name)
+      const relativePath = path
+        .relative(dishesDir, fullPath)
+        .replace(/\\/g, '/')
 
       if (entry.isDirectory()) {
-        if (
-          entry.name.toLowerCase() === 'china' ||
-          /[\u4e00-\u9fa5]/.test(entry.name)
-        ) {
-          continue
-        }
+        if (/[\u4e00-\u9fa5]/.test(entry.name)) continue
         scanDir(fullPath)
       } else if (
         entry.isFile() &&
         entry.name.endsWith('.md') &&
-        entry.name !== 'README.md'
+        !isExcludedDish(relativePath)
       ) {
         if (/[\u4e00-\u9fa5]/.test(entry.name)) continue
+        if (
+          relativePath.startsWith('china/') &&
+          !REVIEWED_CHINA_DISHES.has(relativePath)
+        ) {
+          continue
+        }
         try {
           const recipe = parseRecipe(fullPath)
           recipes.push(recipe)
@@ -187,6 +212,86 @@ function groupRecipes(recipes) {
 }
 
 /**
+ * Read a JSON content collection from site/src/content/<name>.
+ * Ids are the file path relative to the collection root, without extension,
+ * so they match the slugs used by /api/v1 and the vector snapshot.
+ */
+function readJsonCollection(name) {
+  const base = path.join(contentDir, name)
+  const records = []
+  if (!fs.existsSync(base)) return records
+
+  function walk(dir, rel) {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name)
+      const next = rel ? `${rel}/${entry.name}` : entry.name
+      if (entry.isDirectory()) {
+        walk(full, next)
+      } else if (entry.name.endsWith('.json')) {
+        try {
+          const data = JSON.parse(fs.readFileSync(full, 'utf-8'))
+          const id = next.replace(/\.json$/, '')
+          records.push({ id, ...data })
+        } catch (error) {
+          console.error(`Error parsing ${full}:`, error.message)
+        }
+      }
+    }
+  }
+
+  walk(base, '')
+  records.sort((a, b) => String(a.id).localeCompare(String(b.id)))
+  return records
+}
+
+/**
+ * Counts computed once from the same inputs that feed the public API. Every
+ * derived artifact (index, health, countries, llms, robots, /api-docs) reads
+ * this instead of hardcoding a number.
+ */
+function computeStats(recipes) {
+  const ingredientRecords = readJsonCollection('ingredients')
+  // `pending_review/` stubs are staging records: the Astro collection excludes
+  // them and the site never publishes them. No public count or entity may
+  // include them (they carry placeholder zero nutrition).
+  const pendingIngredients = ingredientRecords.filter((i) =>
+    String(i.id).startsWith('pending_review/'),
+  )
+  const ingredients = ingredientRecords.filter(
+    (i) => !String(i.id).startsWith('pending_review/'),
+  )
+  const substances = readJsonCollection('substances')
+  const vitamins = readJsonCollection('vitamins')
+  const conditions = readJsonCollection('conditions')
+  const diets = readJsonCollection('diets')
+  const withVariants = ingredients.filter(
+    (i) => Array.isArray(i.variants) && i.variants.length > 0,
+  ).length
+
+  return {
+    generatedAt: new Date().toISOString(),
+    source:
+      'site/src/content (ingredients, substances, vitamins, conditions, diets) + root dishes/ scan',
+    dishes: recipes.length,
+    ingredients: ingredients.length,
+    ingredientsPendingReview: pendingIngredients.length,
+    ingredientsTotal: ingredientRecords.length,
+    substances: substances.length,
+    vitamins: vitamins.length,
+    conditions: conditions.length,
+    diets: diets.length,
+    variants: {
+      ingredients: ingredients.length,
+      withVariants,
+      note:
+        withVariants === 0
+          ? 'no variants yet: no ingredient record declares a non-empty variants list'
+          : 'variants are copied from each ingredient record',
+    },
+  }
+}
+
+/**
  * Generate API files
  */
 function generateAPI() {
@@ -200,6 +305,11 @@ function generateAPI() {
   console.log(`   - With metadata: ${grouped.withMetadata.length}`)
   console.log(`   - Without metadata: ${grouped.withoutMetadata.length}`)
 
+  const stats = computeStats(recipes)
+  console.log(
+    `   - Ingredients: ${stats.ingredients}, substances: ${stats.substances}`,
+  )
+
   // Clean only what this script owns. Other generators (catalog, vectors,
   // ingredients) write into the same directory and must survive a re-run.
   fs.mkdirSync(apiDir, { recursive: true })
@@ -208,9 +318,13 @@ function generateAPI() {
     'all.json',
     'with-metadata.json',
     'without-metadata.json',
+    'stats.json',
   ]) {
     fs.rmSync(path.join(apiDir, f), { force: true })
   }
+  const entitiesDir = path.join(apiDir, 'entities')
+  fs.rmSync(entitiesDir, { recursive: true, force: true })
+  fs.mkdirSync(entitiesDir, { recursive: true })
   for (const lang of Object.keys(LANGUAGE_PATTERNS)) {
     fs.rmSync(path.join(apiDir, lang), { recursive: true, force: true })
   }
@@ -224,9 +338,23 @@ function generateAPI() {
 
   console.log('\n📝 Generating API endpoints...')
 
-  // 1. Create index with all available endpoints
+  // 1. Create index with all available endpoints. `totalRecipes` stays the
+  // canonical dish count; `counts` exposes the other totals so consumers do
+  // not have to guess. Every number comes from the scan above (stats.json).
   const index = {
+    contract: 'v1',
+    generatedAt: stats.generatedAt,
     totalRecipes: recipes.length,
+    counts: {
+      dishes: stats.dishes,
+      ingredients: stats.ingredients,
+      ingredientsPendingReview: stats.ingredientsPendingReview,
+      ingredientsTotal: stats.ingredientsTotal,
+      substances: stats.substances,
+      vitamins: stats.vitamins,
+      conditions: stats.conditions,
+      diets: stats.diets,
+    },
     languages: Object.keys(grouped.byLanguage).map((lang) => ({
       language: lang,
       count: grouped.byLanguage[lang].length,
@@ -241,6 +369,13 @@ function generateAPI() {
       all: '/api/all.json',
       withMetadata: '/api/with-metadata.json',
       withoutMetadata: '/api/without-metadata.json',
+      countries: '/api/countries',
+      health: '/api/health',
+      entities: '/api/entities/{entity}',
+      translate: '/api/v1/translate',
+      manifest: '/api/v1/manifest.json',
+      stats: '/api/stats.json',
+      docs: '/api-docs',
     },
   }
 
@@ -249,6 +384,35 @@ function generateAPI() {
     JSON.stringify(index, null, 2),
   )
   console.log('   ✓ /api/index.json')
+
+  // 1b. Single source of truth for every count in the public artifacts.
+  fs.writeFileSync(
+    path.join(apiDir, 'stats.json'),
+    JSON.stringify(stats, null, 2),
+  )
+  console.log('   ✓ /api/stats.json')
+
+  // 1c. Entity collections, pre-rendered from the content that the site
+  // serves. /api/entities/* reads these files instead of an empty in-memory
+  // adapter, so a static deployment never answers count:0.
+  const entitySources = {
+    dish: recipes,
+    // Published ingredients only: `pending_review/` stubs are staging data.
+    ingredient: readJsonCollection('ingredients').filter(
+      (i) => !String(i.id).startsWith('pending_review/'),
+    ),
+    substance: readJsonCollection('substances'),
+    vitamin: readJsonCollection('vitamins'),
+    condition: readJsonCollection('conditions'),
+    diet: readJsonCollection('diets'),
+  }
+  for (const [entity, records] of Object.entries(entitySources)) {
+    fs.writeFileSync(
+      path.join(entitiesDir, `${entity}.json`),
+      JSON.stringify({ entity, count: records.length, records }, null, 2),
+    )
+    console.log(`   ✓ /api/entities/${entity} (${records.length})`)
+  }
 
   // 2. All recipes
   fs.writeFileSync(

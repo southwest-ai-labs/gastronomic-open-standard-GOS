@@ -1,178 +1,169 @@
-# 📡 gastronomic-open-standard-GOS Recipe API
+# 📡 GOS public API
 
-A RESTful JSON API serving **473 recipes** from multiple cuisines, automatically generated from markdown files.
+Open, keyless JSON over the Gastronomic Open Standard dataset. The site is
+static (Astro `output: 'static'` + Cloudflare Pages), so every endpoint below is
+a file generated at build time from `site/src/content` and `dishes/`.
 
-> **Note on scope**: `generate-api.js` skips the `dishes/china/` directory and any
-> file whose name contains CJK characters, so the legacy Chinese collection
-> (118 files) is **not** part of the served API. The site copy
-> (`copy-content.js`) applies the same filter.
+> **Counts are not documented here on purpose.** They change with every content
+> PR. The single source of truth is [`/api/index.json`](https://gos.swal.network/api/index.json)
+> (`totalRecipes`, `counts`) plus [`/api/stats.json`](https://gos.swal.network/api/stats.json),
+> both written by `site/scripts/generate-api.js` from the same scan that builds
+> `/api/all.json`. A test (`site/tests/unit/api-contract.test.ts`) fails if any
+> artifact disagrees.
 
+- Generated reference: <https://gos.swal.network/api-docs>
+- Base URL (site): `https://gos.swal.network/api`
+- Gateway (same files + CORS): `https://api.gos.swal.network/api`
+- License: AGPL-3.0-or-later
 
-> **Note on counts**: The full dataset counts can be verified via `python3 docs/corpus-stats.py` in `docs/stats.json` (e.g., 495 dishes in `site/src/content`, or 613 root `dishes/**/*.md`). However, every `473` count below specifically reflects the API scan of root `dishes/` (which skips `china`, CJK names, and `README.md`).
-
-## Quick Start
+## Quick start
 
 ```bash
-# Get all recipes
-curl https://gos.swal.network/api/all.json
-
-# Get Colombian recipes
-curl https://gos.swal.network/api/spanish/colombia.json
-
-# Get recipes by country
-curl https://gos.swal.network/api/by-country/colombia.json
+curl https://gos.swal.network/api/index.json          # counts + endpoints
+curl https://gos.swal.network/api/all.json            # every served recipe
+curl https://gos.swal.network/api/countries           # country aggregate
+curl https://gos.swal.network/api/entities/ingredient # ingredient collection
+curl https://gos.swal.network/api/health              # build snapshot
 ```
 
-## 📊 Statistics
+## Endpoints
 
-- **Total Recipes**: 473
-- **Languages**: Spanish (473)
-- **Countries**: Colombia (109), India (35), Japan (35), Mexico (35), United States (35), Brazil (25), and 13 more
-- **With Metadata**: 473 recipes (all scanned recipes carry YAML frontmatter)
-- **Without Metadata**: 0 recipes
+### Index and collections
 
-> **Endpoint paths**: countries are served under `/api/by-country/<slug>.json`
-> (not `/api/countries/`). Language buckets live under `/api/<language>/<country>.json`.
+| Endpoint | What it returns |
+|---|---|
+| `/api/index.json` | Contract, `generatedAt`, `totalRecipes`, `counts`, languages, countries, endpoint map |
+| `/api/all.json` | `{ count, recipes }` for every recipe the API serves |
+| `/api/with-metadata.json` | Same, only recipes whose frontmatter parsed |
+| `/api/without-metadata.json` | Same, only recipes without frontmatter |
+| `/api/stats.json` | Counts computed at build (dishes, ingredients, substances, vitamins, conditions, diets, variants) |
+| `/api/countries` | `{ total, source, countries: [{ country, count, endpoint }] }` |
 
-## 🌐 Endpoints
+Country slugs are canonical (`colombia`, `united-states`), never folder demonyms
+(`colombian`, `american`). A country is listed only if its
+`/api/by-country/<slug>.json` exists, and the sum of `count` equals
+`index.totalRecipes` exactly. China is included with the three reviewed dishes
+that the site publishes (`dishes/china/principales/{mapo-doufu,gongbao-jiding,huiguo-rou}.md`).
 
-### Main Endpoints
+### Recipes by language / country
 
-| Endpoint | Description | Count |
-|----------|-------------|-------|
-| `/api/index.json` | API index with all available endpoints | - |
-| `/api/all.json` | All recipes | 473 |
-| `/api/with-metadata.json` | Recipes with YAML frontmatter | 473 |
-| `/api/without-metadata.json` | Recipes without metadata | 0 |
+| Endpoint | What it returns |
+|---|---|
+| `/api/by-country/<slug>.json` | Recipes of one country |
+| `/api/by-country/catalog.json` | Sample catalog from source folder names (not the slug-addressed country list above) |
+| `/api/<language>/index.json` | Recipes grouped by detected language |
+| `/api/<language>/<folder>.json` | Recipes of one language + source folder |
 
-### By Language
+### Entity collections (pre-rendered)
 
-| Endpoint | Description | Count |
-|----------|-------------|-------|
-| `/api/spanish/index.json` | All Spanish recipes | 473 |
-| `/api/spanish/colombia.json` | Colombian recipes | 109 |
-| `/api/spanish/peru.json` | Peruvian recipes | 14 |
+| Endpoint | Collection |
+|---|---|
+| `/api/entities/dish` | Recipes served by `/api/all.json` |
+| `/api/entities/recipe` | Alias of `dish` (legacy name, same data) |
+| `/api/entities/ingredient` | Published ingredients (the 510 `pending_review` stubs are not served) |
+| `/api/entities/substance` | Bioactive substances |
+| `/api/entities/vitamin` | Vitamins |
+| `/api/entities/condition` | Health conditions |
+| `/api/entities/diet` | Diets |
 
-### By Country
-
-| Endpoint | Description | Count |
-|----------|-------------|-------|
-| `/api/by-country/colombia.json` | All Colombian recipes | 109 |
-| `/api/by-country/united-states.json` | All United States recipes | 35 |
-| `/api/by-country/india.json` | All Indian recipes | 35 |
-| `/api/by-country/japan.json` | All Japanese recipes | 35 |
-| `/api/by-country/mexico.json` | All Mexican recipes | 35 |
-| `/api/by-country/brazil.json` | All Brazilian recipes | 25 |
-
-### Translation & i18n
-
-| Endpoint | Description |
-|----------|-------------|
-| `/api/v1/translate?entity=ajo&locale=en` | Get canonical name and localized aliases across dishes, ingredients, and substances |
-
-### Vector Embeddings Snapshot
-
-| Endpoint | Description |
-|----------|-------------|
-| `/api/vectors/index.json` | Vector embeddings manifest (model, dimensions, counts, shards) |
-| `/api/vectors/vectors-1.json` | Sharded vector embeddings snapshot (`{id, type, text, embedding}`) |
-
-## 🧠 Vector Embeddings Snapshot Download
-
-GOS exports a bulk versioned embeddings snapshot of the entire database (ingredients + dishes + substances).
-
-### Manifest Schema (`/api/vectors/index.json`)
+Response:
 
 ```json
 {
-  "version": "1.0.0",
-  "generated_at": "2026-09-05T03:00:10.060Z",
-  "model": "Xenova/all-MiniLM-L6-v2",
-  "dim": 384,
-  "count": {
-    "total": 1055,
-    "ingredients": 552,
-    "dishes": 473,
-    "substances": 30
-  },
-  "shards": [
-    { "file": "vectors-1.json", "count": 500, "size_bytes": 5514286 },
-    { "file": "vectors-2.json", "count": 500, "size_bytes": 5754547 },
-    { "file": "vectors-3.json", "count": 55, "size_bytes": 631513 }
-  ]
+  "entity": "ingredient",
+  "canonical": "ingredient",
+  "count": 1,
+  "records": [{ "id": "condiments/ajo", "name": "Ajo", "...": "..." }]
 }
 ```
 
-### Vector Object Schema (`/api/vectors/vectors-*.json`)
+`dish` and `recipe` are aliases of the same pre-rendered collection. `dish`
+excludes README/index navigation files (`recetas_*`) and unreviewed Chinese
+dishes, matching the canonical dish set. These are
+static files: query parameters are **not** evaluated in a static deployment, so
+filter `records` in client code (the old `?id=` filter was advertised and
+silently ignored). There is no `technique` collection: the route was retired
+instead of answering an empty list.
 
-```json
-{
-  "id": "condiments/ajo",
-  "type": "ingredient",
-  "text": "Ajo (garlic) - Allium sativum. Group: Condiment...",
-  "embedding": [0.0123, -0.0456, 0.0789]
-}
-```
+### Scientific data
 
-## 🌐 Translation API (`/api/v1/translate`)
+| Endpoint | What it returns |
+|---|---|
+| `/api/substances.json` | Substances with formula and `health_registry` |
+| `/api/evidence.json` | Evidence index with resolvable DOIs |
+| `/api/vectors/index.json` | Vector snapshot manifest (model, dim, counts, shards) |
+| `/api/vectors/vectors-<n>.json` | Shards of `{ id, type, text, embedding }` |
 
-GOS provides multi-language translation and alias lookup across 20 canonical locales (`es`, `en`, `zh`, `hi`, `ar`, `pt`, `bn`, `ru`, `ja`, `pa`, `de`, `jv`, `wu`, `ms`, `te`, `vi`, `ko`, `fr`, `ta`, `ur`).
+### Translation / aliases (static catalog)
 
-### Parameters
+The old `?entity=` / `?locale=` API filtered nothing on a static deployment and
+advertised 20 locales when only three carry aliases. The contract is now
+explicit:
 
-- `entity` (or `q`): Entity ID or search term (e.g. `ajo`, `alicina`, `bandeja_paisa`).
-- `locale` (or `lang`): Target locale code (e.g. `en`, `fr`). Optional.
-- `type`: Filter by `dish`, `ingredient`, or `substance`. Optional.
+| Endpoint | What it returns |
+|---|---|
+| `/api/v1/translate` | Index: which entities exist, their counts and the locales that actually have data |
+| `/api/v1/translate.dish.json` | Dishes with at least one alias |
+| `/api/v1/translate.ingredient.json` | Ingredients with at least one alias |
+| `/api/v1/translate.substance.json` | Substances with at least one alias |
 
-### Example Request
-
-```bash
-curl "https://gos.swal.network/api/v1/translate?entity=ajo&locale=en"
-```
-
-> Nota de despliegue: GOS es 100% estático (sin SSR), así que este endpoint
-> se prerenderiza como **catálogo completo** (`count` ~987 con `all_aliases`
-> por locale). El filtrado por `entity`/`locale` se hace en cliente:
+Locales with data today: `en`, `es`, `zh` (availability varies by entity and is
+published in the index). Only entries with at least one alias are listed; the
+510 `pending_review` ingredient stubs declare no aliases. The per-entity files
+are flat (`translate.<entity>.json`) because Astro cannot emit both a
+`/api/v1/translate` file and a `/api/v1/translate/` directory in a static
+build; the index publishes the exact URLs. Filter the file in client code by
+`id`, `name` or any alias:
 
 ```js
 const catalog = await fetch(
-  'https://gos.swal.network/api/v1/translate',
+  'https://gos.swal.network/api/v1/translate.ingredient.json',
 ).then((r) => r.json())
-const ajoEn = catalog.results.filter(
-  (r) =>
-    r.id.includes('ajo') || r.name.toLowerCase().includes('ajo'),
+const garlic = catalog.items.filter((i) =>
+  Object.values(i.aliases).flat().includes('garlic'),
 )
 ```
 
-### Response Schema
+### Build metadata
 
-```json
-{
-  "query": {
-    "entity": "ajo",
-    "locale": "en"
-  },
-  "count": 1,
-  "results": [
-    {
-      "id": "condiments/ajo",
-      "type": "ingredient",
-      "name": "Ajo",
-      "locale": "en",
-      "aliases": ["garlic", "allium"],
-      "all_aliases": {
-        "en": ["garlic", "allium"]
-      }
-    }
-  ],
-  "supported_locales": [
-    "es", "en", "zh", "hi", "ar", "pt", "bn", "ru", "ja", "pa",
-    "de", "jv", "wu", "ms", "te", "vi", "ko", "fr", "ta", "ur"
-  ]
-}
-```
+| Endpoint | What it returns |
+|---|---|
+| `/api/health` | `{ status: "ok", generatedAt, counts: { dishes, ingredients, substances }, contract: "v1" }` |
+| `/api/v1/manifest.json` | Dataset v1 manifest: version, `contentHash`, counts, license |
+| `/api/agent/knowledge.json` | Discovery index for agents |
 
-## 📦 Response Schema
+`/api/health` is a **build snapshot**, not a live probe: `generatedAt` is when
+`generate-api.js` ran. There is no uptime and no database to check (the site has
+neither).
+
+### Ingredients
+
+`/api/ingredients/by-origin.json` groups ingredients by origin.
+
+`/api/ingredients/variants.json` exists (the URL is public and must not 404) but
+**no ingredient declares a `variants` list yet**, so it publishes
+`"with_variants": 0` and `"note": "no variants yet"`. It is not advertised as a
+feature and is not part of `index.json`.
+
+## Content-Type
+
+Every `/api/**` and `/api/v1/**` response is `application/json`. Extensionless
+routes (`/api/health`, `/api/countries`, `/api/entities/*`, `/api/v1/translate`)
+get their type from `site/public/_headers` on Cloudflare Pages, because the
+static host infers MIME from the extension and these files have none.
+
+## Rate limits and availability
+
+- **No API key, no tiers, no paid access, no daily quota.**
+- The gateway (`api.gos.swal.network`) applies a **best-effort burst limiter**
+  (Cloudflare Rate Limiting binding). It is approximate and per Cloudflare
+  location; it can return `429` with `Retry-After` under abusive bursts, but
+  **no requests-per-minute figure is guaranteed**. Back off on 429. A strict
+  global quota would require a Durable Object counter, which GOS does not run.
+- The static site (`gos.swal.network`) serves the same JSON without the gateway.
+- The API is published on a best-effort basis; there is no SLA.
+
+## Response schema (`/api/all.json`)
 
 ```json
 {
@@ -183,16 +174,8 @@ const ajoEn = catalog.results.filter(
       "language": "spanish",
       "country": "colombia",
       "hasMetadata": true,
-      "metadata": {
-        "title": "Chuzo Colombiano...",
-        "region": "Nacional",
-        "categories": ["Snack", "Comida callejera"],
-        "difficulty": "★★☆☆☆",
-        "prep_time": "40 minutos",
-        "cook_time": "30 minutos",
-        "servings": 6
-      },
-      "category": ["Snack", "Comida callejera"],
+      "metadata": { "title": "...", "region": "Nacional" },
+      "category": ["Snack"],
       "difficulty": "★★☆☆☆",
       "prepTime": "40 minutos",
       "cookTime": "30 minutos",
@@ -202,84 +185,32 @@ const ajoEn = catalog.results.filter(
       "filePath": "dishes/colombian/nacionales/chuzo.md"
     }
   ],
-  "count": 109
+  "count": 1
 }
 ```
 
-## 💻 Usage Examples
+## How it is generated
 
-### JavaScript / Fetch API
+1. `site/scripts/copy-content.js` copies `dishes/` into `site/src/content/dishes`,
+   skipping `dishes/china/` (except three reviewed dishes) and CJK file names.
+2. `site/scripts/generate-api.js` scans the repository's `dishes/` directory
+   (skipping `README.md`, `recetas_*` navigation files, CJK names and
+   unreviewed `china/` files; the three reviewed China dishes are included),
+   maps folder demonyms to country slugs, and writes `index.json`, `all.json`,
+   `countries`, per-country files, `stats.json` and `entities/*.json`.
+3. `site/scripts/generate-catalog.js` writes the sample catalog.
+4. `site/scripts/enrich-ingredients.js` writes `ingredients/*.json`.
+5. `scripts/export-v1.mjs` writes the versioned v1 dataset and manifest.
+6. `site/scripts/generate-llms.mjs` writes `llms.txt`, `llms-full.txt` and
+   `robots.txt`; `generate-sitemap.js` writes `sitemap.xml`.
 
-```javascript
-fetch('https://gos.swal.network/api/spanish/colombia.json')
-  .then(res => res.json())
-  .then(data => {
-    console.log(`Found ${data.count} Colombian recipes`);
-    data.recipes.forEach(recipe => {
-      console.log(`- ${recipe.title} (${recipe.difficulty})`);
-    });
-  });
-```
+`site/public/api/**` is a build artifact and is **not tracked in git**. Running
+`pnpm --dir site run build` or `pnpm --dir site run generate` recreates it; the
+test script does the same so unit tests never read a stale committed copy.
 
-### Python / Requests
+## Links
 
-```python
-import requests
-
-response = requests.get(
-    'https://gos.swal.network/api/spanish/colombia.json'
-)
-data = response.json()
-
-print(f"Found {data['count']} Colombian recipes")
-for recipe in data['recipes']:
-    print(f"- {recipe['title']}")
-```
-
-### cURL + jq
-
-```bash
-# Get all languages
-curl https://gos.swal.network/api/index.json | jq '.languages'
-
-# Get recipe titles from Colombia
-curl https://gos.swal.network/api/spanish/colombia.json | jq '.recipes[].title'
-
-# Filter recipes by difficulty
-curl https://gos.swal.network/api/spanish/colombia.json | jq '.recipes[] | select(.difficulty == "★★☆☆☆")'
-```
-
-## 🔧 How It Works
-
-1. **Scanning**: The `generate-api.js` script scans `.md` files in `/dishes`
-   (skipping `dishes/china/`, CJK-named files and `README.md`)
-2. **Detection**:
-   - Language detected by character patterns (accents → Spanish)
-   - Country inferred from directory structure
-   - Metadata parsed using `gray-matter` (YAML frontmatter)
-3. **Grouping**: Recipes organized by language, country, and metadata presence
-4. **Generation**: Static JSON files created in `/public/api/`
-5. **Deployment**: Published to Cloudflare Pages (`deploy-cloudflare.yml`)
-
-## 📝 Notes
-
-- The legacy Chinese collection under `dishes/china/` is **excluded** from the
-  API (skipped by the generator), so there are no recipes without frontmatter
-- Every served recipe has complete structured metadata
-- All endpoints support **CORS** - use from any domain
-- The API gateway is **keyless**: no API keys, no tiers, no paid access. The only
-  limit is an anonymous one: a 30 req/min burst per IP on every route, plus 100 requests/day per IP on non-static routes (open static data is not counted daily)
-  (owner decision, 2026-10-15). AI inference (`/api/ai/infer`) was removed.
-- Data is **static JSON** - fast and cacheable
-- Updated automatically on every deployment
-- No authentication required - free and open
-
-## 🔗 Links
-
-- **API Documentation**: <https://gos.swal.network/api-docs>
-- **Main Site**: <https://gos.swal.network/>
-- **GitHub Repository**: <https://github.com/iberi22/gastronomic-open-standard-GOS>
-
-## 📄 License
-
-AGPL-3.0-or-later — same as the rest of the GOS repository. See [LICENSE](./LICENSE).
+- Generated API reference: <https://gos.swal.network/api-docs>
+- Main site: <https://gos.swal.network/>
+- Repository: <https://github.com/iberi22/gastronomic-open-standard-GOS>
+- License: [LICENSE](./LICENSE) (AGPL-3.0-or-later)

@@ -28,3 +28,18 @@
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://images.unsplash.com https://www.misrecetas.com; font-src 'self' data:; connect-src 'self'; media-src 'self'; manifest-src 'self'; worker-src 'self'; frame-src 'none'; frame-ancestors 'self'; form-action 'self'; upgrade-insecure-requests
+
+# JSON Content-Type for extensionless API routes. Cloudflare Pages infers the
+# type from the extension, and these prerendered endpoints have none: without
+# this they are served as application/octet-stream (observed in production on
+# 2026-12-07 for /api/health).
+/api/health
+  Content-Type: application/json
+/api/countries
+  Content-Type: application/json
+/api/entities/*
+  Content-Type: application/json
+/api/ai/ask
+  Content-Type: application/json
+/api/v1/translate
+  Content-Type: application/json

@@ -6,13 +6,23 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '')
 const endpoints = [
   {
     m: 'GET',
-    p: '/api/recipes?limit=10',
-    d: 'Recetas con ficha científica y sensoria.',
+    p: '/api/index.json',
+    d: 'Índice con conteos y todos los endpoints disponibles.',
   },
   {
     m: 'GET',
-    p: '/api/ingredients/{slug}',
-    d: 'Ficha de ingrediente: nutrientes, compuestos, health registry.',
+    p: '/api/all.json',
+    d: 'Todas las recetas servidas, con metadatos.',
+  },
+  {
+    m: 'GET',
+    p: '/api/countries',
+    d: 'Agregado por país (slugs); la suma cuadra con all.json.',
+  },
+  {
+    m: 'GET',
+    p: '/api/entities/ingredient',
+    d: 'Colección pre-renderizada (también dish, substance, vitamin, condition, diet).',
   },
   {
     m: 'GET',
@@ -22,12 +32,12 @@ const endpoints = [
   {
     m: 'GET',
     p: '/api/evidence.json',
-    d: 'Índice de evidencia científica con DOI: qué sostiene cada entrada y con qué nivel.',
+    d: 'Índice de evidencia científica con DOI.',
   },
   {
     m: 'GET',
-    p: '/api/countries',
-    d: 'Agregado por país (top: colombian 122).',
+    p: '/api/v1/translate',
+    d: 'Índice del catálogo estático de aliases (en, es, zh).',
   },
   {
     m: 'GET',
@@ -36,14 +46,8 @@ const endpoints = [
   },
   {
     m: 'GET',
-    p: '/api/v1/translate',
-    d: 'Catálogo i18n (20 locales, filtrado en cliente).',
-  },
-  { m: 'GET', p: '/api/health', d: 'Estado del servicio.' },
-  {
-    m: 'GET',
-    p: '/api/entities/{entity}',
-    d: 'Entidad genérica del grafo por tipo.',
+    p: '/api/health',
+    d: 'Snapshot del build: generatedAt + counts.',
   },
 ]
 ---
@@ -56,28 +60,28 @@ const endpoints = [
   <h1 class="h1">API para desarrolladores</h1>
   <p class="sub">
     Datos abiertos del grafo gastronómico para apps de salud, dietas y nutrición.
-    Plan gratuito para desarrollo y pruebas con límite de peticiones;
-    <strong>límites ampliados para producción</strong> escribiendo a
-    <a href="https://github.com/iberi22/gastronomic-open-standard-GOS/discussions">la comunidad GOS</a>.
+    La API es <strong>keyless y sin cuota garantizada</strong>: no hay claves, ni
+    planes, ni niveles de pago. El gateway aplica un limitador de ráfaga
+    <em>best-effort</em>; si recibes un 429, reintenta con backoff.
   </p>
 
   <div class="plans">
     <div class="plan">
-      <h2>Gratis · Desarrollo</h2>
-      <p class="price">0 — con rate limit</p>
+      <h2>Datos abiertos</h2>
+      <p class="price">0 — sin clave</p>
       <ul>
         <li>Lectura de todos los endpoints JSON</li>
         <li>Descarga de snapshots de vectores</li>
-        <li>Ideal para prototipos y pruebas</li>
+        <li>Sin SLA ni cuota contractual</li>
       </ul>
     </div>
     <div class="plan hi">
-      <h2>Producción · Apps</h2>
-      <p class="price">Límites ampliados</p>
+      <h2>Contrato documentado</h2>
+      <p class="price">Estático y versionado</p>
       <ul>
-        <li>Mayor throughput y SLA para tu app</li>
-        <li>Soporte de esquema y migraciones</li>
-        <li>Contacto vía la comunidad GOS</li>
+        <li>Manifest v1 con hash reproducible</li>
+        <li>Conteos publicados en <code>/api/index.json</code></li>
+        <li>Cambios vía PR en el repositorio</li>
       </ul>
     </div>
   </div>
@@ -95,7 +99,8 @@ const endpoints = [
 
   <p class="sub">
     Base: <code>{absUrl('/api')}</code> ·
-    Documentación completa en <a href="https://github.com/iberi22/gastronomic-open-standard-GOS/blob/main/API_README.md">API_README.md</a>.
+    Documentación generada en <a href={`${base}/api-docs`}>/api-docs</a> ·
+    Referencia en <a href="https://github.com/iberi22/gastronomic-open-standard-GOS/blob/develop/API_README.md">API_README.md</a>.
   </p>
 </Layout>
 
