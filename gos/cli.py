@@ -86,5 +86,11 @@ def audit(target_path):
     else:
         click.echo("🎉 All recipes comply with the standard!")
 
-if __name__ == "__main__":
+
+def main() -> None:
+    """Punto de entrada del comando `gos` declarado en pyproject.toml."""
     cli()
+
+
+if __name__ == "__main__":
+    main()
