@@ -1,8 +1,7 @@
 import json
 import pathlib
+import re
 import sys
-
-import yaml
 
 NUTRITION_KEY = 'nutrition_per_100g'
 
@@ -92,11 +91,10 @@ def count_dish_cards(dishes_dir):
             continue
         try:
             with open(path, 'r', encoding='utf-8') as f:
-                front = f.read().split('---', 2)
-            record = yaml.safe_load(front[1]) if len(front) > 2 else {}
-        except (OSError, yaml.YAMLError):
-            record = {}
-        if isinstance(record, dict) and record.get('canonical_id'):
+                text = f.read()
+        except OSError:
+            text = ''
+        if re.search(r'(?m)^canonical_id:\s*\S+', text):
             alias_cards += 1
     real_cards = (
         markdown_files - readme_files - regional_index_files - alias_cards
