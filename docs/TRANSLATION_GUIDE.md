@@ -2,6 +2,124 @@
 
 Esta guía explica cómo traducir recetas del chino al español manteniendo la calidad y estructura original.
 
+> **Aviso de honestidad (2026-12-07).** El sitio tiene **contenido fuente en español**, aliases de búsqueda solo para `es`, `en` y `zh`, y traducción **on-device** en Chrome/Edge para 5 idiomas. **No hay 22 locales con contenido** ni rutas localizadas. Antes de anunciar idiomas, lee [Estado real de los locales](#estado-real-de-los-locales-2026-12-07).
+
+---
+
+## Estado real de los locales (2026-12-07)
+
+Esta sección es la fuente de verdad para cualquier texto público (README, sitio,
+issues, propuestas) que hable de idiomas. El resto de esta guía describe el
+proceso editorial de traducción; no es una promesa de cobertura.
+
+### Qué significa «locale» aquí
+
+Hay tres cosas distintas que no deben mezclarse:
+
+| Concepto | Qué es | Dónde vive |
+|---|---|---|
+| **Contenido fuente** | Fichas redactadas en español | `site/src/content/**` (564 archivos de platos, de los que 536 son fichas reales; 144 ingredientes publicados; 30 substancias) |
+| **Aliases** | Nombres y sinónimos buscables por idioma; no son páginas traducidas | Frontmatter `aliases:` de cada ficha |
+| **Traducción on-device** | El navegador traduce el texto visible del DOM en el cliente | `site/src/lib/chrome-translate.ts` |
+
+Un alias en `en` **no** significa que exista una ficha en inglés, ni una ruta
+`/en/`, ni un `hreflang`. Significa que buscar «garlic» encuentra la ficha del ajo.
+
+### Cobertura real de aliases
+
+Entidades contadas: **564 archivos de platos (536 fichas reales) + 144 ingredientes
+publicados + 30 substancias**. Una entrada cuenta si tiene al menos un alias no
+vacío en ese idioma.
+
+| Locale | Idioma | Nativo | Entradas con alias | Estado |
+|---|---|---|---:|---|
+| `es` | Spanish | Español | 55 | ✅ Autoría + sinónimos en ingredientes |
+| `en` | English | English | 61 | ✅ 15 platos, 26 ingredientes, 20 substancias |
+| `zh` | Chinese | 中文 | 55 | ✅ Solo ingredientes |
+| `hi` | Hindi | हिन्दी | 0 | ⛔ Sin datos |
+| `ar` | Arabic | العربية | 0 | ⛔ Sin datos |
+| `pt` | Portuguese | Português | 0 | ⛔ Sin datos |
+| `bn` | Bengali | বাংলা | 0 | ⛔ Sin datos |
+| `ru` | Russian | Русский | 0 | ⛔ Sin datos |
+| `ja` | Japanese | 日本語 | 0 | ⛔ Sin datos |
+| `pa` | Punjabi | ਪੰਜਾਬੀ | 0 | ⛔ Sin datos |
+| `de` | German | Deutsch | 0 | ⛔ Sin datos |
+| `jv` | Javanese | Basa Jawa | 0 | ⛔ Sin datos |
+| `wu` | Wu Chinese | 吴语 | 0 | ⛔ Sin datos |
+| `ms` | Malay | Bahasa Melayu | 0 | ⛔ Sin datos |
+| `te` | Telugu | తెలుగు | 0 | ⛔ Sin datos |
+| `vi` | Vietnamese | Tiếng Việt | 0 | ⛔ Sin datos |
+| `ko` | Korean | 한국어 | 0 | ⛔ Sin datos |
+| `fr` | French | Français | 0 | ⛔ Sin datos |
+| `ta` | Tamil | தமிழ் | 0 | ⛔ Sin datos |
+| `ur` | Urdu | اردو | 0 | ⛔ Sin datos |
+| `id` | Indonesian | Bahasa Indonesia | 0 | ⛔ Sin datos |
+| `mr` | Marathi | मराठी | 0 | ⛔ Sin datos |
+
+**Resumen:** 3 locales con aliases (`es`, `en`, `zh`); **19 con cero**. De las
+536 fichas reales de platos, solo 15 tienen aliases (en `en`), y no existe ninguna
+ruta localizada ni `hreflang`.
+
+La lista de 22 códigos de `site/src/lib/locales.ts` es la **whitelist de validación**
+de `/api/v1/translate`, no una declaración de contenido. Para 19 de esos códigos el
+endpoint devuelve listas de aliases vacías. Hasta que se cambie el código (fuera
+del alcance de este documento), cualquier texto debe explicar esa diferencia.
+
+### Traducción on-device en Chrome/Edge
+
+`site/src/lib/chrome-translate.ts` usa la **Translator API** integrada del
+navegador:
+
+- Idioma fuente: `es` (el contenido del sitio está en español).
+- Destinos ofrecidos en el menú: `es`, `en`, `zh`, `hi`, `fr`.
+- Solo **Chrome 138+ / Edge 148+ de escritorio**. Sin soporte, el menú muestra un
+  mensaje honesto y no finge traducir.
+- La descarga del paquete de idioma exige un **gesto del usuario**; la traducción
+  ocurre en el dispositivo y no se envía texto a un servidor.
+- Traduce nodos de texto visibles de `<main>` en lotes de ≤800 caracteres. **No**
+  traduce URLs, metadatos, títulos de pestaña ni contenido fuera de `<main>`, y no
+  genera rutas ni HTML indexable. Para SEO, la página sigue siendo una sola en
+  español.
+- No persiste traducciones ni sustituye la traducción editorial.
+
+Por tanto, «on-device» cubre **5 idiomas de lectura** en navegadores compatibles;
+no cubre los 22 locales de la whitelist ni produce contenido localizado.
+
+### Reglas para anunciar idiomas
+
+✅ Correcto:
+
+- «Contenido fuente en español, con aliases de búsqueda en español, inglés y chino.»
+- «Traducción local en Chrome/Edge para español, inglés, chino, hindi y francés.»
+- «3 locales con aliases; 19 sin contenido.»
+
+⛔ Incorrecto:
+
+- «22 idiomas» o «soporte para 22 locales».
+- «Traducciones en 20 idiomas» o «hreflang para 22 locales».
+- Presentar la whitelist de `/api/v1/translate` como cobertura de contenido.
+
+### Criterio de aceptación para cambiar el código
+
+Cuando otra fase toque `site/` o la API, el cambio es honesto solo si:
+
+- [ ] `supported_locales` se reduce a los 3 con aliases, **o** se separa en
+      `content_locales: ["es","en","zh"]` y `on_device_targets: ["es","en","zh","hi","fr"]`.
+- [ ] El selector de idioma etiqueta la traducción como on-device y no como
+      «contenido en X».
+- [ ] No se emite `hreflang` mientras no existan rutas localizadas reales.
+- [ ] Un test comprueba que cada locale anunciado tiene al menos una entrada con
+      alias, o que está marcado explícitamente como on-device.
+- [ ] La tabla de este documento se actualiza en el mismo PR.
+
+---
+
+### Guía editorial de traducción de recetas
+
+El resto del documento describe cómo traducir fichas del chino al español. Es un
+proceso manual/asistido para **aumentar contenido**, no una cobertura automática
+de locales.
+
 ## 📋 Índice
 
 1. [Convenciones de nomenclatura](#convenciones-de-nomenclatura)
@@ -280,5 +398,8 @@ Por favor abre un **Issue** o **Pull Request** en:
 
 ---
 
-**Última actualización:** Diciembre 2025
-**Idiomas disponibles:** Español (es), próximamente Inglés (en), Portugués (pt)
+**Última actualización:** Diciembre 2026 (sección de locales) · Diciembre 2025 (guía editorial)
+**Contenido fuente:** español (es).
+**Aliases de búsqueda:** `es`, `en`, `zh`; los otros 19 locales no tienen datos.
+**Traducción on-device:** `es`, `en`, `zh`, `hi`, `fr` en Chrome 138+/Edge 148+ de escritorio.
+**Rutas localizadas / hreflang:** ninguna.
