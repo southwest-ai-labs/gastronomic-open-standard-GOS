@@ -37,5 +37,6 @@
     "postre",
     "sopa"
   ],
-  "body_md": "# Scientific Analysis & Culinary Use\n\n## Description\nLa leche es base de bebidas calientes (chocolate, café), postres (arroz con leche) y algunas sopas (changua).\n\n## Culinary Uses\n- **Chocolate Santafereño:** Preparado con leche.\n- **Changua:** Caldo de leche con huevo."
+  "body_md": "# Scientific Analysis & Culinary Use\n\n## Description\nLa leche es base de bebidas calientes (chocolate, café), postres (arroz con leche) y algunas sopas (changua).\n\n## Culinary Uses\n- **Chocolate Santafereño:** Preparado con leche.\n- **Changua:** Caldo de leche con huevo.",
+  "nutrition_source_status": "missing"
 }

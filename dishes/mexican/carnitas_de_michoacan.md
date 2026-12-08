@@ -10,7 +10,6 @@ source:
   name: Animal Gourmet
   url: 'https://animalgourmet.com/2020/11/17/receta-carnitas-estilo-michoacan/'
   date_retrieved: '2026-09-03'
-  notes: Derived from GOS Database
 categories:
   - Plato fuerte
   - Taquería

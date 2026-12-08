@@ -129,6 +129,13 @@ describe('/api/routes lista solo lo que existe', () => {
     expect(raw).not.toMatch(/x-api-key|Bearer|paid|tier|plan|credit|price/i)
   })
 
+  it('no promete una cuota fija de peticiones por minuto', async () => {
+    const { res } = await call('/api/routes')
+    const raw = JSON.stringify(await res.json())
+    expect(raw).not.toMatch(/30 requests?\/minute|30 req\/min/i)
+    expect(raw).toMatch(/no request-per-minute quota is guaranteed/i)
+  })
+
   it('no lista la ruta de inferencia eliminada', async () => {
     const { res } = await call('/api/routes')
     const body = (await res.json()) as { routes: Record<string, string> }

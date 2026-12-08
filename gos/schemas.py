@@ -11,13 +11,13 @@ class Media(BaseModel):
     description: Optional[str] = None
 
 class Macros(BaseModel):
-    protein_g: float
-    fat_g: float
-    carbs_g: float
+    protein_g: Optional[float] = None
+    fat_g: Optional[float] = None
+    carbs_g: Optional[float] = None
 
 class Nutrition(BaseModel):
-    calories: float
-    macros: Macros
+    calories: Optional[float] = None
+    macros: Optional[Macros] = None
 
 class SensoryProfile(BaseModel):
     flavor: List[str]

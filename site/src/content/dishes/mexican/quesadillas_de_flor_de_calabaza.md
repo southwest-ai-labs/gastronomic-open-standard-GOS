@@ -10,7 +10,6 @@ source:
   name: Animal Gourmet
   url: 'https://animalgourmet.com/2021/07/08/receta-de-quesadillas-de-flor-de-calabaza/'
   date_retrieved: '2026-09-03'
-  notes: Derived from GOS Database
 categories:
   - Antojito
   - Vegetariano

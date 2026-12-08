@@ -6,11 +6,12 @@ title: Unadon (Anguila sobre Arroz)
 region: Hamamatsu
 language: es
 license: AGPL-3.0-or-later
+source_license: CC-BY-SA-4.0
 source:
-  name: Gastronomic Open Standard (GOS) Database
-  url: https://ja.wikipedia.org/wiki/%E9%B0%BB%E9%87%8D
-  date_retrieved: '2026-09-03'
-  notes: Derived from GOS Database
+  name: "Wikipedia (Japanese)"
+  url: "https://ja.wikipedia.org/wiki/%E9%B0%BB%E9%87%8D"
+  date_retrieved: "2026-09-03"
+source_status: url_only
 categories:
   - Plato fuerte
   - Tradicional

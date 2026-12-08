@@ -100,9 +100,44 @@ function isAllowed(advisory) {
   )
 }
 
+/**
+ * El gate falla en cerrado (auditoría 2026-12-07, A1).
+ *
+ * Antes, si `pnpm audit` no podía contactar el registro devolvía
+ * `{"error": ...}` sin `advisories`, y el gate lo interpretaba como
+ * "0 vulnerabilidades" y salía con 0. Un gate de seguridad que se abre
+ * cuando la fuente falla no es un gate. Si el reporte no tiene la forma
+ * esperada, se sale con 2 (error de infraestructura), nunca con 0.
+ */
+function validateReport(report) {
+  if (!report || typeof report !== 'object') {
+    console.error('pnpm audit no devolvió un objeto JSON.')
+    process.exit(2)
+  }
+  if (report.error) {
+    console.error(
+      `pnpm audit devolvió un error: ${JSON.stringify(report.error).slice(0, 800)}`,
+    )
+    process.exit(2)
+  }
+  if (!report.advisories || typeof report.advisories !== 'object') {
+    console.error(
+      'pnpm audit no incluyó `advisories`: no se puede afirmar que el árbol esté limpio.',
+    )
+    process.exit(2)
+  }
+  if (!report.metadata || typeof report.metadata !== 'object') {
+    console.error(
+      'pnpm audit no incluyó `metadata`: reporte incompleto, no verificable.',
+    )
+    process.exit(2)
+  }
+  return report
+}
+
 function main() {
-  const report = runAudit()
-  const advisories = Object.values(report.advisories ?? {})
+  const report = validateReport(runAudit())
+  const advisories = Object.values(report.advisories)
 
   const counts = { critical: 0, high: 0, moderate: 0, low: 0, info: 0 }
   for (const advisory of advisories) {

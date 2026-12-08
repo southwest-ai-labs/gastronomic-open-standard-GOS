@@ -9,7 +9,6 @@ source:
   name: Animal Gourmet
   url: 'https://animalgourmet.com/2021/01/27/cochinita-pibil-receta-tradicional-yucateca/'
   date_retrieved: '2026-09-03'
-  notes: Derived from GOS Database
 categories:
   - Plato fuerte
   - Tradicional

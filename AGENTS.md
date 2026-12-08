@@ -7,8 +7,8 @@ Repo skills live in `skills/` at the repository root. The index is `skills/READM
 Este es el orden de lectura de los agentes. Cada ruta existe en este repositorio.
 
 1. `skills/README.md`
-2. `.gitcore/planning/PLANNING.md`
-3. `.gitcore/planning/TASK.md`
+2. `.gitcore/features.json`
+3. `SRC.md`
 4. `docs/SRS/REQUIREMENTS.md`
 5. `skills/gos-audit-gate/SKILL.md`
 

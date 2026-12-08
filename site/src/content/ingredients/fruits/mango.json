@@ -8,5 +8,6 @@
     }
   },
   "nutrition_per_100g": {},
-  "body_md": "# Mango"
+  "body_md": "# Mango",
+  "nutrition_source_status": "missing"
 }

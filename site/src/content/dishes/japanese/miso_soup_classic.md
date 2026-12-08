@@ -6,11 +6,6 @@ title: Sopa de Miso Clásica
 region: Japón Nacional
 language: es
 license: AGPL-3.0-or-later
-source:
-  name: Gastronomic Open Standard (GOS) Database
-  url: https://park.ajinomoto.co.jp/recipe/card/700810/
-  date_retrieved: '2026-09-03'
-  notes: Derived from GOS Database
 categories:
   - Sopa
   - Acompañamiento
@@ -71,6 +66,7 @@ studies:
 description: >-
   La Sopa de Miso es la espina dorsal de cualquier comida tradicional japonesa,
   combinando el poder probiótico de la pasta de soja con dashi aromático.
+source_status: missing
 ---
 # Sopa de Miso Clásica
 

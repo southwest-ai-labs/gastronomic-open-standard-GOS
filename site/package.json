@@ -13,7 +13,7 @@
     "preview": "astro preview",
     "check": "astro check",
     "type-check": "tsc --noEmit",
-    "test": "vitest run",
+    "test": "node scripts/generate-api.js && node scripts/generate-catalog.js && node scripts/enrich-ingredients.js && node scripts/generate-graph.js && node scripts/generate-llms.mjs && node ../scripts/export-v1.mjs && node scripts/export-vectors.mjs && vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "e2e:ta": "E2E_TELEMETRY_DISABLED=1 e2e run",

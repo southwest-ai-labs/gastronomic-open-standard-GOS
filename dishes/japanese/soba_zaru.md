@@ -6,11 +6,6 @@ title: Zaru Soba (Fideos de Trigo Sarraceno)
 region: Nagano
 language: es
 license: AGPL-3.0-or-later
-source:
-  name: Gastronomic Open Standard (GOS) Database
-  url: https://park.ajinomoto.co.jp/recipe/card/704112/
-  date_retrieved: '2026-09-03'
-  notes: Derived from GOS Database
 categories:
   - Plato fuerte
   - Tradicional
@@ -53,6 +48,7 @@ images:
 description: >-
   El Zaru Soba consiste en fideos de trigo sarraceno servidos helados sobre
   bambú, diseñados para remojarse en un sabroso dashi frío sazonado con wasabi.
+source_status: missing
 ---
 # Zaru Soba (Fideos de Trigo Sarraceno)
 

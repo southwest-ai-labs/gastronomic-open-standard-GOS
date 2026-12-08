@@ -5,11 +5,7 @@ title: St. Louis Style BBQ Pork Ribs
 region: Missouri / Memphis
 language: es
 license: AGPL-3.0-or-later
-source:
-  name: Gastronomic Open Standard (GOS) Database
-  url: https://open.gastrostandard.org/dishes/american/bbq_pork_ribs
-  date_retrieved: '2026-09-03'
-  notes: Derived from GOS Database
+source_status: missing
 categories:
   - Plato fuerte
   - Tradicional

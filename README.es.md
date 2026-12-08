@@ -4,7 +4,8 @@
 
 Grafo de conocimiento abierto de la gastronomía mundial: **recetas ↔ ingredientes ↔
 vitaminas ↔ sustancias bioactivas ↔ sabores ↔ técnicas ↔ afecciones ↔ dietas ↔ regiones**.
-Los archivos del repo son la base de datos, con cifras medidas: **564 platos** en Markdown y
+Los archivos del repo son la base de datos, con cifras medidas: **534 platos** en Markdown
+(564 archivos menos 22 README, 6 índices regionales y 2 fichas alias) y
 los ingredientes en JSON — **144 ingredientes publicados**, **510 pendientes de revisión**
 fuera de la colección publicada, y **36 con nutrición no nula** (registros publicados cuyo
 `nutrition_per_100g` tiene al menos un valor mayor que cero) — verificado por
@@ -39,10 +40,12 @@ vende acceso, ni claves, ni planes, ni créditos de IA.
 
 1. **Personas**: explorar recetas/ingredientes/ciencia con grafo interactivo
    (`/graph`), PWA offline-first.
-2. **Agentes y apps**: consumir los datos como API JSON abierta y sin claves,
-   con un límite anónimo de 30 peticiones/minuto por IP en todas las rutas (y 100/día en las rutas no estáticas). GOS no vende acceso: sin
-   claves, sin planes, sin créditos de IA. SEO IA-first (`llms.txt`, JSON-LD,
-   sitemap) para ser la fuente #1 de extracción.
+2. **Agentes y apps**: consumir los datos como API JSON abierta y sin claves.
+   No hay límite garantizado: el gateway aplica solo un freno *best-effort* por
+   IP (aproximado, por ubicación de Cloudflare) y responde 429 si se dispara.
+   Un límite estricto requeriría un contador Durable Object. GOS no vende
+   acceso: sin claves, sin planes, sin créditos de IA. SEO IA-first
+   (`llms.txt`, JSON-LD, sitemap) para ser la fuente #1 de extracción.
 
 ## Uso
 

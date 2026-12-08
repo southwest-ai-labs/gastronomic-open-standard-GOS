@@ -56,12 +56,22 @@ for (const file of walk(ingredientsDir)) {
 }
 
 fs.mkdirSync(outDir, { recursive: true })
+const withVariants = Object.values(byId).filter(
+  (i) => Array.isArray(i.variants) && i.variants.length > 0,
+).length
 fs.writeFileSync(
   path.join(outDir, 'variants.json'),
   JSON.stringify(
     {
       generated_at: new Date().toISOString(),
       count: Object.keys(byId).length,
+      with_variants: withVariants,
+      // 0 ingredients declare `variants` in the corpus. The file stays because
+      // a published URL must not 404, but nothing advertises it as a feature.
+      note:
+        withVariants === 0
+          ? 'no variants yet'
+          : 'variants copied from each ingredient record',
       ingredients: byId,
     },
     null,

@@ -1,23 +1,58 @@
 {
   "name": "@swal/health-contract",
   "version": "0.1.0",
-  "description": "Contrato local-first de salud del ecosistema SWAL",
-  "type": "module",
+  "private": false,
+  "description": "Contrato local-first de salud del ecosistema SWAL (registros swal.health/v1, validación y transporte).",
   "license": "AGPL-3.0-or-later",
-  "files": [
-    "dist"
-  ],
+  "author": "SouthWest AI Labs (SWAL)",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
-      "import": "./dist/index.js"
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
     }
+  },
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/iberi22/gastronomic-open-standard-GOS.git",
+    "directory": "packages/health-contract"
+  },
+  "homepage": "https://gos.swal.network",
+  "bugs": {
+    "url": "https://github.com/iberi22/gastronomic-open-standard-GOS/issues"
+  },
+  "keywords": [
+    "swal",
+    "health",
+    "health-records",
+    "interoperability",
+    "contract",
+    "validation",
+    "local-first",
+    "typescript",
+    "esm"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=18"
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "test": "vitest run",
     "check": "tsc -p tsconfig.json --noEmit",
-    "prepack": "pnpm run build"
+    "prepack": "pnpm run build",
+    "prepublishOnly": "pnpm run build && pnpm run test"
   },
   "devDependencies": {
     "ajv": "8.20.0",

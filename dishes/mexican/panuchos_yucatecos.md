@@ -9,7 +9,6 @@ source:
   name: Animal Gourmet
   url: 'https://animalgourmet.com/2021/05/19/receta-de-panuchos-yucatecos-tradicionales/'
   date_retrieved: '2026-09-03'
-  notes: Derived from GOS Database
 categories:
   - Antojito
   - Tradicional

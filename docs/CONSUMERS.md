@@ -37,7 +37,8 @@ del contrato; cambios incompatibles deben publicar otro prefijo.
 El paquete ESM `@swal/gos-client` v0.1.0 tiene cero dependencias de runtime.
 Se integra desde el workspace con `"@swal/gos-client": "workspace:*"`;
 `pnpm --dir packages/gos-client build` genera JavaScript y declaraciones en
-`dist`. Todavía no se ha publicado en npm.
+`dist`. Todavía no se ha publicado en npm; el artefacto y el procedimiento de
+publicación están verificados en [`PUBLISHING.md`](./PUBLISHING.md).
 
 ```ts
 import { createGosClient, indexedDbCache } from '@swal/gos-client'

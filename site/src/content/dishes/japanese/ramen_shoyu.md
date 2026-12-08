@@ -8,11 +8,6 @@ title: Shoyu Ramen Tradicional
 region: Tokyo
 language: es
 license: AGPL-3.0-or-later
-source:
-  name: Gastronomic Open Standard (GOS) Database
-  url: https://ja.wikipedia.org/wiki/%E8%8D%80%E6%B2%B9%E3%83%A9%E3%83%BC%E3%83%A1%E3%83%B3
-  date_retrieved: '2026-09-03'
-  notes: Derived from GOS Database
 categories:
   - Plato fuerte
   - Sopa de fideos
@@ -71,6 +66,7 @@ studies:
 description: >-
   El Shoyu Ramen es el estilo clásico de Tokio con caldo claro a base de pollo,
   cerdo y dashi, sazonado con tare de salsa de soja fermentada.
+source_status: missing
 ---
 # Shoyu Ramen Tradicional
 

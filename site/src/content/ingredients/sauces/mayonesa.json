@@ -8,5 +8,6 @@
     }
   },
   "nutrition_per_100g": {},
-  "body_md": "# Mayonesa"
+  "body_md": "# Mayonesa",
+  "nutrition_source_status": "missing"
 }

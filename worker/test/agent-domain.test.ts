@@ -21,7 +21,6 @@ function principal(over: Partial<Principal> = {}): Principal {
 }
 
 const facts: GatewayFacts = {
-  freeDailyLimit: 100,
   routes: {
     allRecipes: '/api/all.json',
     catalog: '/api/by-country/catalog.json',
@@ -145,13 +144,12 @@ describe('agent domain — malformed input is rejected with a stable reason', ()
     })
   })
 
-  it('reports the real anonymous daily limit rather than a remembered one', () => {
-    const out = tools['capabilities.get'](
-      { ...facts, freeDailyLimit: 42 },
-      principal(),
-    )
-    expect(out.rateLimits.dailyPerIp).toBe(42)
-    expect(out.rateLimits.note).toContain('42')
+  it('reports a best-effort limiter, never a fixed quota', () => {
+    const out = tools['capabilities.get'](facts, principal())
+    expect(out.rateLimits.mode).toBe('best-effort')
+    expect(out.rateLimits.note).toMatch(/no daily or per-minute quota/i)
+    expect(out.rateLimits).not.toHaveProperty('dailyPerIp')
+    expect(JSON.stringify(out.rateLimits)).not.toMatch(/\b(30|100)\b/)
   })
 })
 

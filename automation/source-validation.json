@@ -1,0 +1,878 @@
+{
+  "checked_at": "2026-12-08T00:23:55Z",
+  "method": "HTTP GET with browser UA; Ajinomoto pages must contain the recipe keyword in source-expectations.json; Wikipedia pages must return 200 with a non-corrupt title",
+  "counts": {
+    "ok": 34,
+    "gone": 21,
+    "blocked": 17,
+    "mismatch": 13
+  },
+  "urls": {
+    "https://en.wikipedia.org/wiki/Bhapa_pitha": {
+      "url": "https://en.wikipedia.org/wiki/Bhapa_pitha",
+      "status": 200,
+      "page_title": "Bhapa pitha - Wikipedia",
+      "verdict": "ok"
+    },
+    "https://en.wikipedia.org/wiki/Borhani": {
+      "url": "https://en.wikipedia.org/wiki/Borhani",
+      "status": 200,
+      "page_title": "Borhani - Wikipedia",
+      "verdict": "ok"
+    },
+    "https://en.wikipedia.org/wiki/Chingri_malai_curry": {
+      "url": "https://en.wikipedia.org/wiki/Chingri_malai_curry",
+      "status": 200,
+      "page_title": "Chingri malai curry - Wikipedia",
+      "verdict": "ok"
+    },
+    "https://en.wikipedia.org/wiki/Chitala_chitala": {
+      "url": "https://en.wikipedia.org/wiki/Chitala_chitala",
+      "status": 200,
+      "page_title": "Chitala chitala - Wikipedia",
+      "verdict": "ok"
+    },
+    "https://en.wikipedia.org/wiki/Kacchi_biryani": {
+      "url": "https://en.wikipedia.org/wiki/Kacchi_biryani",
+      "status": 200,
+      "page_title": "Hyderabadi biryani - Wikipedia",
+      "verdict": "ok"
+    },
+    "https://en.wikipedia.org/wiki/Khichdi": {
+      "url": "https://en.wikipedia.org/wiki/Khichdi",
+      "status": 200,
+      "page_title": "Khichdi - Wikipedia",
+      "verdict": "ok"
+    },
+    "https://en.wikipedia.org/wiki/Mishti_doi": {
+      "url": "https://en.wikipedia.org/wiki/Mishti_doi",
+      "status": 200,
+      "page_title": "Mishti doi - Wikipedia",
+      "verdict": "ok"
+    },
+    "https://en.wikipedia.org/wiki/Panta_bhat": {
+      "url": "https://en.wikipedia.org/wiki/Panta_bhat",
+      "status": 200,
+      "page_title": "Panta bhat - Wikipedia",
+      "verdict": "ok"
+    },
+    "https://en.wikipedia.org/wiki/Pitha": {
+      "url": "https://en.wikipedia.org/wiki/Pitha",
+      "status": 200,
+      "page_title": "Pitha - Wikipedia",
+      "verdict": "ok"
+    },
+    "https://en.wikipedia.org/wiki/Rohu": {
+      "url": "https://en.wikipedia.org/wiki/Rohu",
+      "status": 200,
+      "page_title": "Rohu - Wikipedia",
+      "verdict": "ok"
+    },
+    "https://en.wikipedia.org/wiki/Shorshe_Ilish": {
+      "url": "https://en.wikipedia.org/wiki/Shorshe_Ilish",
+      "status": 200,
+      "page_title": "Shorshe ilish - Wikipedia",
+      "verdict": "ok"
+    },
+    "https://fdc.nal.usda.gov/food-details/170457/nutrients": {
+      "url": "https://fdc.nal.usda.gov/food-details/170457/nutrients",
+      "status": 404,
+      "page_title": null,
+      "verdict": "gone"
+    },
+    "https://food.ndtv.com/recipe-amritsari-fish-218336": {
+      "url": "https://food.ndtv.com/recipe-amritsari-fish-218336",
+      "status": 403,
+      "page_title": null,
+      "verdict": "blocked"
+    },
+    "https://food.ndtv.com/recipe-butter-chicken-218228": {
+      "url": "https://food.ndtv.com/recipe-butter-chicken-218228",
+      "status": 403,
+      "page_title": null,
+      "verdict": "blocked"
+    },
+    "https://food.ndtv.com/recipe-chicken-korma-218359": {
+      "url": "https://food.ndtv.com/recipe-chicken-korma-218359",
+      "status": 403,
+      "page_title": null,
+      "verdict": "blocked"
+    },
+    "https://food.ndtv.com/recipe-chicken-tikka-masala-218230": {
+      "url": "https://food.ndtv.com/recipe-chicken-tikka-masala-218230",
+      "status": 403,
+      "page_title": null,
+      "verdict": "blocked"
+    },
+    "https://food.ndtv.com/recipe-dal-makhani-218225": {
+      "url": "https://food.ndtv.com/recipe-dal-makhani-218225",
+      "status": 403,
+      "page_title": null,
+      "verdict": "blocked"
+    },
+    "https://food.ndtv.com/recipe-garlic-naan-218231": {
+      "url": "https://food.ndtv.com/recipe-garlic-naan-218231",
+      "status": 403,
+      "page_title": null,
+      "verdict": "blocked"
+    },
+    "https://food.ndtv.com/recipe-goan-pork-vindaloo-218342": {
+      "url": "https://food.ndtv.com/recipe-goan-pork-vindaloo-218342",
+      "status": 403,
+      "page_title": null,
+      "verdict": "blocked"
+    },
+    "https://food.ndtv.com/recipe-hyderabadi-biryani-218337": {
+      "url": "https://food.ndtv.com/recipe-hyderabadi-biryani-218337",
+      "status": 403,
+      "page_title": null,
+      "verdict": "blocked"
+    },
+    "https://food.ndtv.com/recipe-hyderabadi-haleem-218340": {
+      "url": "https://food.ndtv.com/recipe-hyderabadi-haleem-218340",
+      "status": 403,
+      "page_title": null,
+      "verdict": "blocked"
+    },
+    "https://food.ndtv.com/recipe-malai-kofta-218227": {
+      "url": "https://food.ndtv.com/recipe-malai-kofta-218227",
+      "status": 403,
+      "page_title": null,
+      "verdict": "blocked"
+    },
+    "https://food.ndtv.com/recipe-mutton-rogan-josh-218358": {
+      "url": "https://food.ndtv.com/recipe-mutton-rogan-josh-218358",
+      "status": 403,
+      "page_title": null,
+      "verdict": "blocked"
+    },
+    "https://food.ndtv.com/recipe-palak-paneer-218229": {
+      "url": "https://food.ndtv.com/recipe-palak-paneer-218229",
+      "status": 403,
+      "page_title": null,
+      "verdict": "blocked"
+    },
+    "https://food.ndtv.com/recipe-paneer-butter-masala-218226": {
+      "url": "https://food.ndtv.com/recipe-paneer-butter-masala-218226",
+      "status": 403,
+      "page_title": null,
+      "verdict": "blocked"
+    },
+    "https://food.ndtv.com/recipe-rajma-chawal-218345": {
+      "url": "https://food.ndtv.com/recipe-rajma-chawal-218345",
+      "status": 403,
+      "page_title": null,
+      "verdict": "blocked"
+    },
+    "https://food.ndtv.com/recipe-tandoori-chicken-218224": {
+      "url": "https://food.ndtv.com/recipe-tandoori-chicken-218224",
+      "status": 403,
+      "page_title": null,
+      "verdict": "blocked"
+    },
+    "https://hi.wikipedia.org/wiki/%E0%A4%86%E0%A4%B2%E0%A5%82_%E0%A4%97%E0%A5%8B%E0%A4%AD%E0%A5%80": {
+      "url": "https://hi.wikipedia.org/wiki/%E0%A4%86%E0%A4%B2%E0%A5%82_%E0%A4%97%E0%A5%8B%E0%A4%AD%E0%A5%80",
+      "status": 200,
+      "page_title": "आलू गोभी - विकिपीडिया",
+      "verdict": "ok"
+    },
+    "https://hi.wikipedia.org/wiki/%E0%A4%87%E0%A4%A1%E0%A4%B2%E0%A5%80": {
+      "url": "https://hi.wikipedia.org/wiki/%E0%A4%87%E0%A4%A1%E0%A4%B2%E0%A5%80",
+      "status": 200,
+      "page_title": "इडली - विकिपीडिया",
+      "verdict": "ok"
+    },
+    "https://hi.wikipedia.org/wiki/%E0%A4%96%E0%A5%80%E0%A4%B0": {
+      "url": "https://hi.wikipedia.org/wiki/%E0%A4%96%E0%A5%80%E0%A4%B0",
+      "status": 200,
+      "page_title": "खीर - विकिपीडिया",
+      "verdict": "ok"
+    },
+    "https://hi.wikipedia.org/wiki/%E0%A4%97%E0%A5%81%E0%A4%B2%E0%A4%BE%E0%A4%AC_%E0%A4%9C%E0%A4%BE%E0%A4%AE%E0%A5%81%E0%A4%A8": {
+      "url": "https://hi.wikipedia.org/wiki/%E0%A4%97%E0%A5%81%E0%A4%B2%E0%A4%BE%E0%A4%AC_%E0%A4%9C%E0%A4%BE%E0%A4%AE%E0%A5%81%E0%A4%A8",
+      "status": 200,
+      "page_title": "गुलाब जामुन - विकिपीडिया",
+      "verdict": "ok"
+    },
+    "https://hi.wikipedia.org/wiki/%E0%A4%9A%E0%A4%A8%E0%A4%BE_%E0%A4%AE%E0%A4%B8%E0%A4%BE%E0%A4%B2%E0%A4%BE": {
+      "url": "https://hi.wikipedia.org/wiki/%E0%A4%9A%E0%A4%A8%E0%A4%BE_%E0%A4%AE%E0%A4%B8%E0%A4%BE%E0%A4%B2%E0%A4%BE",
+      "status": 200,
+      "page_title": "चना मसाला - विकिपीडिया",
+      "verdict": "ok"
+    },
+    "https://hi.wikipedia.org/wiki/%E0%A4%A1%E0%A5%8B%E0%A4%B8%E0%A4%BE": {
+      "url": "https://hi.wikipedia.org/wiki/%E0%A4%A1%E0%A5%8B%E0%A4%B8%E0%A4%BE",
+      "status": 200,
+      "page_title": "दोसा (व्यंजन) - विकिपीडिया",
+      "verdict": "ok"
+    },
+    "https://hi.wikipedia.org/wiki/%E0%A4%A2%E0%A5%8B%E0%A4%95%E0%A4%B2%E0%A4%BE": {
+      "url": "https://hi.wikipedia.org/wiki/%E0%A4%A2%E0%A5%8B%E0%A4%95%E0%A4%B2%E0%A4%BE",
+      "status": 200,
+      "page_title": "ढोकला - विकिपीडिया",
+      "verdict": "ok"
+    },
+    "https://hi.wikipedia.org/wiki/%E0%A4%A5%E0%A4%BE%E0%A4%B2%E0%A5%80%E0%A4%AA%E0%A5%80%E0%A4%A0": {
+      "url": "https://hi.wikipedia.org/wiki/%E0%A4%A5%E0%A4%BE%E0%A4%B2%E0%A5%80%E0%A4%AA%E0%A5%80%E0%A4%A0",
+      "status": 404,
+      "page_title": null,
+      "verdict": "gone"
+    },
+    "https://hi.wikipedia.org/wiki/%E0%A4%AA%E0%A4%BE%E0%A4%A8%E0%A5%80_%E0%A4%AA%E0%A5%81%E0%A4%B0%E0%A5%80": {
+      "url": "https://hi.wikipedia.org/wiki/%E0%A4%AA%E0%A4%BE%E0%A4%A8%E0%A5%80_%E0%A4%AA%E0%A5%81%E0%A4%B0%E0%A5%80",
+      "status": 404,
+      "page_title": null,
+      "verdict": "gone"
+    },
+    "https://hi.wikipedia.org/wiki/%E0%A4%AA%E0%A4%BE%E0%A4%B5_%E0%A4%AD%E0%A4%BE%E0%A4%9C%E0%A5%80": {
+      "url": "https://hi.wikipedia.org/wiki/%E0%A4%AA%E0%A4%BE%E0%A4%B5_%E0%A4%AD%E0%A4%BE%E0%A4%9C%E0%A5%80",
+      "status": 200,
+      "page_title": "पाव भाजी - विकिपीडिया",
+      "verdict": "ok"
+    },
+    "https://hi.wikipedia.org/wiki/%E0%A4%AA%E0%A5%8B%E0%A4%B9%E0%A4%BE": {
+      "url": "https://hi.wikipedia.org/wiki/%E0%A4%AA%E0%A5%8B%E0%A4%B9%E0%A4%BE",
+      "status": 404,
+      "page_title": null,
+      "verdict": "gone"
+    },
+    "https://hi.wikipedia.org/wiki/%E0%A4%AC%E0%A4%BF%E0%A4%B8%E0%A5%80_%E0%A4%AC%E0%A5%87%E0%A4%B2%E0%A5%87_%E0%A4%AD%E0%A4%BE%E0%A4%A4": {
+      "url": "https://hi.wikipedia.org/wiki/%E0%A4%AC%E0%A4%BF%E0%A4%B8%E0%A5%80_%E0%A4%AC%E0%A5%87%E0%A4%B2%E0%A5%87_%E0%A4%AD%E0%A4%BE%E0%A4%A4",
+      "status": 404,
+      "page_title": null,
+      "verdict": "gone"
+    },
+    "https://hi.wikipedia.org/wiki/%E0%A4%AC%E0%A5%88%E0%A4%82%E0%A4%97%E0%A4%A8_%E0%A4%95%E0%A4%BE_%E0%A4%AD%E0%A4%B0%E0%A4%A4%E0%A4%BE": {
+      "url": "https://hi.wikipedia.org/wiki/%E0%A4%AC%E0%A5%88%E0%A4%82%E0%A4%97%E0%A4%A8_%E0%A4%95%E0%A4%BE_%E0%A4%AD%E0%A4%B0%E0%A4%A4%E0%A4%BE",
+      "status": 404,
+      "page_title": null,
+      "verdict": "gone"
+    },
+    "https://hi.wikipedia.org/wiki/%E0%A4%AE%E0%A4%BF%E0%A4%B8%E0%A4%B2_%E0%A4%AA%E0%A4%BE%E0%A4%B5": {
+      "url": "https://hi.wikipedia.org/wiki/%E0%A4%AE%E0%A4%BF%E0%A4%B8%E0%A4%B2_%E0%A4%AA%E0%A4%BE%E0%A4%B5",
+      "status": 404,
+      "page_title": null,
+      "verdict": "gone"
+    },
+    "https://hi.wikipedia.org/wiki/%E0%A4%B0%E0%A4%B8%E0%A4%97%E0%A5%81%E0%A4%B2%E0%A5%8D%E0%A4%B2%E0%A4%BE": {
+      "url": "https://hi.wikipedia.org/wiki/%E0%A4%B0%E0%A4%B8%E0%A4%97%E0%A5%81%E0%A4%B2%E0%A5%8D%E0%A4%B2%E0%A4%BE",
+      "status": 200,
+      "page_title": "रसगुल्ला - विकिपीडिया",
+      "verdict": "ok"
+    },
+    "https://hi.wikipedia.org/wiki/%E0%A4%B0%E0%A4%B8%E0%A4%AE": {
+      "url": "https://hi.wikipedia.org/wiki/%E0%A4%B0%E0%A4%B8%E0%A4%AE",
+      "status": 200,
+      "page_title": "रस्सम - विकिपीडिया",
+      "verdict": "ok"
+    },
+    "https://hi.wikipedia.org/wiki/%E0%A4%B2%E0%A4%BF%E0%A4%9F%E0%A5%8D%E0%A4%9F%E0%A5%80_%E0%A4%9A%E0%A5%8B%E0%A4%96%E0%A4%BE": {
+      "url": "https://hi.wikipedia.org/wiki/%E0%A4%B2%E0%A4%BF%E0%A4%9F%E0%A5%8D%E0%A4%9F%E0%A5%80_%E0%A4%9A%E0%A5%8B%E0%A4%96%E0%A4%BE",
+      "status": 200,
+      "page_title": "लिट्टी - विकिपीडिया",
+      "verdict": "ok"
+    },
+    "https://hi.wikipedia.org/wiki/%E0%A4%B5%E0%A4%A1%E0%A4%BC%E0%A4%BE_%E0%A4%AA%E0%A4%BE%E0%A4%B5": {
+      "url": "https://hi.wikipedia.org/wiki/%E0%A4%B5%E0%A4%A1%E0%A4%BC%E0%A4%BE_%E0%A4%AA%E0%A4%BE%E0%A4%B5",
+      "status": 200,
+      "page_title": "वड़ापाव - विकिपीडिया",
+      "verdict": "ok"
+    },
+    "https://hi.wikipedia.org/wiki/%E0%A4%B8%E0%A4%AE%E0%A5%8B%E0%A4%B8%E0%A4%BE": {
+      "url": "https://hi.wikipedia.org/wiki/%E0%A4%B8%E0%A4%AE%E0%A5%8B%E0%A4%B8%E0%A4%BE",
+      "status": 200,
+      "page_title": "समोसा - विकिपीडिया",
+      "verdict": "ok"
+    },
+    "https://ja.wikipedia.org/wiki/%E3%81%84%E3%81%A1%E3%81%94%E5%A4%A7%E7%A6%8F": {
+      "url": "https://ja.wikipedia.org/wiki/%E3%81%84%E3%81%A1%E3%81%94%E5%A4%A7%E7%A6%8F",
+      "status": 200,
+      "page_title": "いちご大福 - Wikipedia",
+      "verdict": "ok"
+    },
+    "https://ja.wikipedia.org/wiki/%E3%81%84%E3%82%82%E3%81%AB": {
+      "url": "https://ja.wikipedia.org/wiki/%E3%81%84%E3%82%82%E3%81%AB",
+      "status": 404,
+      "page_title": null,
+      "verdict": "gone"
+    },
+    "https://ja.wikipedia.org/wiki/%E3%81%8D%E3%82%8A%E3%81%9F%E3%82%93%E3%81%BD": {
+      "url": "https://ja.wikipedia.org/wiki/%E3%81%8D%E3%82%8A%E3%81%9F%E3%82%93%E3%81%BD",
+      "status": 200,
+      "page_title": "きりたんぽ - Wikipedia",
+      "verdict": "ok"
+    },
+    "https://ja.wikipedia.org/wiki/%E3%81%91%E3%82%93%E3%81%A1%E3%82%93%E6%B1%81": {
+      "url": "https://ja.wikipedia.org/wiki/%E3%81%91%E3%82%93%E3%81%A1%E3%82%93%E6%B1%81",
+      "status": 200,
+      "page_title": "けんちん汁 - Wikipedia",
+      "verdict": "ok"
+    },
+    "https://ja.wikipedia.org/wiki/%E3%81%95%E3%81%B0%E3%81%AE%E3%81%BF%E3%81%9D%E7%85%AE": {
+      "url": "https://ja.wikipedia.org/wiki/%E3%81%95%E3%81%B0%E3%81%AE%E3%81%BF%E3%81%9D%E7%85%AE",
+      "status": 404,
+      "page_title": null,
+      "verdict": "gone"
+    },
+    "https://ja.wikipedia.org/wiki/%E3%81%A1%E3%82%83%E3%82%93%E3%81%A1%E3%82%83%E3%82%93%E7%84%BC%E3%81%8D": {
+      "url": "https://ja.wikipedia.org/wiki/%E3%81%A1%E3%82%83%E3%82%93%E3%81%A1%E3%82%83%E3%82%93%E7%84%BC%E3%81%8D",
+      "status": 200,
+      "page_title": "ちゃんちゃん焼き - Wikipedia",
+      "verdict": "ok"
+    },
+    "https://ja.wikipedia.org/wiki/%E3%81%A9%E3%82%89%E7%84%BC%E3%81%8D": {
+      "url": "https://ja.wikipedia.org/wiki/%E3%81%A9%E3%82%89%E7%84%BC%E3%81%8D",
+      "status": 200,
+      "page_title": "どら焼き - Wikipedia",
+      "verdict": "ok"
+    },
+    "https://ja.wikipedia.org/wiki/%E3%81%B6%E3%82%8A%E3%81%A0%E3%81%84%E3%81%93%E3%82%93": {
+      "url": "https://ja.wikipedia.org/wiki/%E3%81%B6%E3%82%8A%E3%81%A0%E3%81%84%E3%81%93%E3%82%93",
+      "status": 404,
+      "page_title": null,
+      "verdict": "gone"
+    },
+    "https://ja.wikipedia.org/wiki/%E3%82%A2%E3%82%B5%E3%83%AA": {
+      "url": "https://ja.wikipedia.org/wiki/%E3%82%A2%E3%82%B5%E3%83%AA",
+      "status": 200,
+      "page_title": "アサリ - Wikipedia",
+      "verdict": "ok"
+    },
+    "https://ja.wikipedia.org/wiki/%E3%82%AB%E3%83%84%E3%82%AB%E3%83%AC%E3%83%BC": {
+      "url": "https://ja.wikipedia.org/wiki/%E3%82%AB%E3%83%84%E3%82%AB%E3%83%AC%E3%83%BC",
+      "status": 200,
+      "page_title": "カツカレー - Wikipedia",
+      "verdict": "ok"
+    },
+    "https://ja.wikipedia.org/wiki/%E6%8F%A1%E3%82%8A%E5%BF%BF%E3%81%97": {
+      "url": "https://ja.wikipedia.org/wiki/%E6%8F%A1%E3%82%8A%E5%BF%BF%E3%81%97",
+      "status": 404,
+      "page_title": null,
+      "verdict": "gone"
+    },
+    "https://ja.wikipedia.org/wiki/%E6%9C%B4%E8%90%89%E2%80%93%E3%81%BF%E3%81%9D": {
+      "url": "https://ja.wikipedia.org/wiki/%E6%9C%B4%E8%90%89%E2%80%93%E3%81%BF%E3%81%9D",
+      "status": 404,
+      "page_title": null,
+      "verdict": "gone"
+    },
+    "https://ja.wikipedia.org/wiki/%E6%B9%AF%E2%80%93%E8%B1%86%E8%85%90": {
+      "url": "https://ja.wikipedia.org/wiki/%E6%B9%AF%E2%80%93%E8%B1%86%E8%85%90",
+      "status": 404,
+      "page_title": null,
+      "verdict": "gone"
+    },
+    "https://ja.wikipedia.org/wiki/%E7%9F%B3%E2%80%93%E7%8B%A9%E9%80%85": {
+      "url": "https://ja.wikipedia.org/wiki/%E7%9F%B3%E2%80%93%E7%8B%A9%E9%80%85",
+      "status": 404,
+      "page_title": null,
+      "verdict": "gone"
+    },
+    "https://ja.wikipedia.org/wiki/%E7%AD%91%E5%89%8D%E7%85%AE": {
+      "url": "https://ja.wikipedia.org/wiki/%E7%AD%91%E5%89%8D%E7%85%AE",
+      "status": 200,
+      "page_title": "がめ煮 - Wikipedia",
+      "verdict": "ok"
+    },
+    "https://ja.wikipedia.org/wiki/%E8%8D%80%E6%B2%B9%E3%83%A9%E3%83%BC%E3%83%A1%E3%83%B3": {
+      "url": "https://ja.wikipedia.org/wiki/%E8%8D%80%E6%B2%B9%E3%83%A9%E3%83%BC%E3%83%A1%E3%83%B3",
+      "status": 404,
+      "page_title": null,
+      "verdict": "gone"
+    },
+    "https://ja.wikipedia.org/wiki/%E8%92%B2%E7%84%BC": {
+      "url": "https://ja.wikipedia.org/wiki/%E8%92%B2%E7%84%BC",
+      "status": 200,
+      "page_title": "蒲焼 - Wikipedia",
+      "verdict": "ok"
+    },
+    "https://ja.wikipedia.org/wiki/%E8%B1%86%E8%85%90%E7%94%B0%E4%B9%90": {
+      "url": "https://ja.wikipedia.org/wiki/%E8%B1%86%E8%85%90%E7%94%B0%E4%B9%90",
+      "status": 404,
+      "page_title": null,
+      "verdict": "gone"
+    },
+    "https://ja.wikipedia.org/wiki/%E9%B0%BB%E9%87%8D": {
+      "url": "https://ja.wikipedia.org/wiki/%E9%B0%BB%E9%87%8D",
+      "status": 200,
+      "page_title": "鰻丼 - Wikipedia",
+      "verdict": "ok"
+    },
+    "https://park.ajinomoto.co.jp/recipe/card/700810/": {
+      "url": "https://park.ajinomoto.co.jp/recipe/card/700810/",
+      "status": 200,
+      "page_title": "アジア風ラタトゥイユの作り方 | レシピ |【味の素パーク】",
+      "verdict": "mismatch",
+      "expected": "味噌汁"
+    },
+    "https://park.ajinomoto.co.jp/recipe/card/701046/": {
+      "url": "https://park.ajinomoto.co.jp/recipe/card/701046/",
+      "status": 200,
+      "page_title": "パリパリおこげ風あんかけの作り方 | レシピ |【味の素パーク】",
+      "verdict": "mismatch",
+      "expected": "肉じゃが"
+    },
+    "https://park.ajinomoto.co.jp/recipe/card/701230/": {
+      "url": "https://park.ajinomoto.co.jp/recipe/card/701230/",
+      "status": 200,
+      "page_title": "サーモンのタルタルカナッペの作り方 | レシピ |【味の素パーク】",
+      "verdict": "mismatch",
+      "expected": "卵焼き"
+    },
+    "https://park.ajinomoto.co.jp/recipe/card/701831/": {
+      "url": "https://park.ajinomoto.co.jp/recipe/card/701831/",
+      "status": 200,
+      "page_title": "ジャーマンポテトサラダの作り方 | レシピ |【味の素パーク】",
+      "verdict": "mismatch",
+      "expected": "唐揚げ"
+    },
+    "https://park.ajinomoto.co.jp/recipe/card/701982/": {
+      "url": "https://park.ajinomoto.co.jp/recipe/card/701982/",
+      "status": 200,
+      "page_title": "ほうれん草のオムレツの作り方 | レシピ |【味の素パーク】",
+      "verdict": "mismatch",
+      "expected": "とんかつ"
+    },
+    "https://park.ajinomoto.co.jp/recipe/card/702115/": {
+      "url": "https://park.ajinomoto.co.jp/recipe/card/702115/",
+      "status": 200,
+      "page_title": "フルーツのせメープルクリームタルトの作り方 | レシピ |【味の素パーク】",
+      "verdict": "mismatch",
+      "expected": "天ぷら"
+    },
+    "https://park.ajinomoto.co.jp/recipe/card/702410/": {
+      "url": "https://park.ajinomoto.co.jp/recipe/card/702410/",
+      "status": 404,
+      "page_title": null,
+      "verdict": "gone"
+    },
+    "https://park.ajinomoto.co.jp/recipe/card/702781/": {
+      "url": "https://park.ajinomoto.co.jp/recipe/card/702781/",
+      "status": 200,
+      "page_title": "えびのヨーグルトフリット　オーロラ風ヨーグルトタルタルソースの作り方 | レシピ |【味の素パーク】",
+      "verdict": "mismatch",
+      "expected": "茶碗蒸し"
+    },
+    "https://park.ajinomoto.co.jp/recipe/card/702914/": {
+      "url": "https://park.ajinomoto.co.jp/recipe/card/702914/",
+      "status": 200,
+      "page_title": "うなぎの蒲焼きとみょうがの混ぜご飯の作り方 | レシピ |【味の素パーク】",
+      "verdict": "mismatch",
+      "expected": "すき焼き"
+    },
+    "https://park.ajinomoto.co.jp/recipe/card/703112/": {
+      "url": "https://park.ajinomoto.co.jp/recipe/card/703112/",
+      "status": 404,
+      "page_title": null,
+      "verdict": "gone"
+    },
+    "https://park.ajinomoto.co.jp/recipe/card/703314/": {
+      "url": "https://park.ajinomoto.co.jp/recipe/card/703314/",
+      "status": 200,
+      "page_title": "玉ねぎのレンジスープの作り方 | レシピ |【味の素パーク】",
+      "verdict": "mismatch",
+      "expected": "牛丼"
+    },
+    "https://park.ajinomoto.co.jp/recipe/card/703632/": {
+      "url": "https://park.ajinomoto.co.jp/recipe/card/703632/",
+      "status": 200,
+      "page_title": "なすとアスパラの甘みそ炒めの作り方 | レシピ |【味の素パーク】",
+      "verdict": "mismatch",
+      "expected": "揚げ出し豆腐"
+    },
+    "https://park.ajinomoto.co.jp/recipe/card/703810/": {
+      "url": "https://park.ajinomoto.co.jp/recipe/card/703810/",
+      "status": 200,
+      "page_title": "里いもの中華煮の作り方 | レシピ |【味の素パーク】",
+      "verdict": "mismatch",
+      "expected": "うどん"
+    },
+    "https://park.ajinomoto.co.jp/recipe/card/704112/": {
+      "url": "https://park.ajinomoto.co.jp/recipe/card/704112/",
+      "status": 200,
+      "page_title": "かぶとささ身のおろしあえの作り方 | レシピ |【味の素パーク】",
+      "verdict": "mismatch",
+      "expected": "そば"
+    },
+    "https://park.ajinomoto.co.jp/recipe/card/705112/": {
+      "url": "https://park.ajinomoto.co.jp/recipe/card/705112/",
+      "status": 200,
+      "page_title": "甘夏トライフルの作り方 | レシピ |【味の素パーク】",
+      "verdict": "mismatch",
+      "expected": "たこ焼き"
+    },
+    "https://thehindu.com/food/features/the-story-of-kolkatas-kathi-roll/article32567890.ece": {
+      "url": "https://thehindu.com/food/features/the-story-of-kolkatas-kathi-roll/article32567890.ece",
+      "status": 404,
+      "page_title": null,
+      "verdict": "gone"
+    },
+    "https://www.dhakatribune.com/food/289123/dhaka-morog-polao-a-royal-heritage": {
+      "url": "https://www.dhakatribune.com/food/289123/dhaka-morog-polao-a-royal-heritage",
+      "status": 403,
+      "page_title": null,
+      "verdict": "blocked"
+    },
+    "https://www.dhakatribune.com/food/312015/bhorta-the-heart-of-bangladeshi-comfort-food": {
+      "url": "https://www.dhakatribune.com/food/312015/bhorta-the-heart-of-bangladeshi-comfort-food",
+      "status": 403,
+      "page_title": null,
+      "verdict": "blocked"
+    },
+    "https://www.nhk.or.jp/lifestyle/kp/": {
+      "url": "https://www.nhk.or.jp/lifestyle/kp/",
+      "status": 404,
+      "page_title": null,
+      "verdict": "gone"
+    },
+    "https://www.prothomalo.com/lifestyle/recipe/dried-fish-bhorta-recipes": {
+      "url": "https://www.prothomalo.com/lifestyle/recipe/dried-fish-bhorta-recipes",
+      "status": 404,
+      "page_title": null,
+      "verdict": "gone"
+    }
+  },
+  "used_by": {
+    "https://www.dhakatribune.com/food/312015/bhorta-the-heart-of-bangladeshi-comfort-food": [
+      "dishes/bangladeshi/aloo_bhorta.md",
+      "dishes/bangladeshi/begun_bhorta.md",
+      "site/src/content/dishes/bangladeshi/aloo_bhorta.md",
+      "site/src/content/dishes/bangladeshi/begun_bhorta.md"
+    ],
+    "https://en.wikipedia.org/wiki/Bhapa_pitha": [
+      "dishes/bangladeshi/bhapa_pitha.md",
+      "site/src/content/dishes/bangladeshi/bhapa_pitha.md"
+    ],
+    "https://en.wikipedia.org/wiki/Borhani": [
+      "dishes/bangladeshi/borhani.md",
+      "site/src/content/dishes/bangladeshi/borhani.md"
+    ],
+    "https://en.wikipedia.org/wiki/Chingri_malai_curry": [
+      "dishes/bangladeshi/chingri_malai_curry.md",
+      "site/src/content/dishes/bangladeshi/chingri_malai_curry.md"
+    ],
+    "https://en.wikipedia.org/wiki/Chitala_chitala": [
+      "dishes/bangladeshi/chitol_mach_kofta.md",
+      "site/src/content/dishes/bangladeshi/chitol_mach_kofta.md"
+    ],
+    "https://en.wikipedia.org/wiki/Kacchi_biryani": [
+      "dishes/bangladeshi/kacchi_biryani.md",
+      "site/src/content/dishes/bangladeshi/kacchi_biryani.md"
+    ],
+    "https://en.wikipedia.org/wiki/Mishti_doi": [
+      "dishes/bangladeshi/mishti_doi.md",
+      "site/src/content/dishes/bangladeshi/mishti_doi.md"
+    ],
+    "https://www.dhakatribune.com/food/289123/dhaka-morog-polao-a-royal-heritage": [
+      "dishes/bangladeshi/morog_polao.md",
+      "site/src/content/dishes/bangladeshi/morog_polao.md"
+    ],
+    "https://en.wikipedia.org/wiki/Panta_bhat": [
+      "dishes/bangladeshi/panta_bhat.md",
+      "site/src/content/dishes/bangladeshi/panta_bhat.md"
+    ],
+    "https://en.wikipedia.org/wiki/Pitha": [
+      "dishes/bangladeshi/patishapta_pitha.md",
+      "site/src/content/dishes/bangladeshi/patishapta_pitha.md"
+    ],
+    "https://en.wikipedia.org/wiki/Rohu": [
+      "dishes/bangladeshi/rui_mach_jhol.md",
+      "site/src/content/dishes/bangladeshi/rui_mach_jhol.md"
+    ],
+    "https://en.wikipedia.org/wiki/Shorshe_Ilish": [
+      "dishes/bangladeshi/shorshe_ilish.md",
+      "site/src/content/dishes/bangladeshi/shorshe_ilish.md"
+    ],
+    "https://www.prothomalo.com/lifestyle/recipe/dried-fish-bhorta-recipes": [
+      "dishes/bangladeshi/shutki_bhorta.md",
+      "site/src/content/dishes/bangladeshi/shutki_bhorta.md"
+    ],
+    "https://en.wikipedia.org/wiki/Khichdi": [
+      "dishes/bangladeshi/vuna_khichuri.md",
+      "site/src/content/dishes/bangladeshi/vuna_khichuri.md"
+    ],
+    "https://hi.wikipedia.org/wiki/%E0%A4%86%E0%A4%B2%E0%A5%82_%E0%A4%97%E0%A5%8B%E0%A4%AD%E0%A5%80": [
+      "dishes/indian/aloo_gobi.md",
+      "site/src/content/dishes/indian/aloo_gobi.md"
+    ],
+    "https://hi.wikipedia.org/wiki/%E0%A4%AC%E0%A5%88%E0%A4%82%E0%A4%97%E0%A4%A8_%E0%A4%95%E0%A4%BE_%E0%A4%AD%E0%A4%B0%E0%A4%A4%E0%A4%BE": [
+      "dishes/indian/baingan_bharta.md",
+      "site/src/content/dishes/indian/baingan_bharta.md"
+    ],
+    "https://food.ndtv.com/recipe-hyderabadi-biryani-218337": [
+      "dishes/indian/biryani_hyderabadi.md",
+      "site/src/content/dishes/indian/biryani_hyderabadi.md"
+    ],
+    "https://hi.wikipedia.org/wiki/%E0%A4%AC%E0%A4%BF%E0%A4%B8%E0%A5%80_%E0%A4%AC%E0%A5%87%E0%A4%B2%E0%A5%87_%E0%A4%AD%E0%A4%BE%E0%A4%A4": [
+      "dishes/indian/bisi_bele_bath.md",
+      "site/src/content/dishes/indian/bisi_bele_bath.md"
+    ],
+    "https://food.ndtv.com/recipe-butter-chicken-218228": [
+      "dishes/indian/butter_chicken.md",
+      "site/src/content/dishes/indian/butter_chicken.md"
+    ],
+    "https://hi.wikipedia.org/wiki/%E0%A4%9A%E0%A4%A8%E0%A4%BE_%E0%A4%AE%E0%A4%B8%E0%A4%BE%E0%A4%B2%E0%A4%BE": [
+      "dishes/indian/chana_masala.md",
+      "site/src/content/dishes/indian/chana_masala.md"
+    ],
+    "https://food.ndtv.com/recipe-chicken-korma-218359": [
+      "dishes/indian/chicken_korma.md",
+      "site/src/content/dishes/indian/chicken_korma.md"
+    ],
+    "https://food.ndtv.com/recipe-chicken-tikka-masala-218230": [
+      "dishes/indian/chicken_tikka_masala.md",
+      "site/src/content/dishes/indian/chicken_tikka_masala.md"
+    ],
+    "https://food.ndtv.com/recipe-dal-makhani-218225": [
+      "dishes/indian/dal_makhani.md",
+      "site/src/content/dishes/indian/dal_makhani.md"
+    ],
+    "https://hi.wikipedia.org/wiki/%E0%A4%A2%E0%A5%8B%E0%A4%95%E0%A4%B2%E0%A4%BE": [
+      "dishes/indian/dhokla_gujarati.md",
+      "site/src/content/dishes/indian/dhokla_gujarati.md"
+    ],
+    "https://hi.wikipedia.org/wiki/%E0%A4%A1%E0%A5%8B%E0%A4%B8%E0%A4%BE": [
+      "dishes/indian/dosa_masala.md",
+      "site/src/content/dishes/indian/dosa_masala.md"
+    ],
+    "https://food.ndtv.com/recipe-amritsari-fish-218336": [
+      "dishes/indian/fish_amritsari.md",
+      "site/src/content/dishes/indian/fish_amritsari.md"
+    ],
+    "https://hi.wikipedia.org/wiki/%E0%A4%97%E0%A5%81%E0%A4%B2%E0%A4%BE%E0%A4%AC_%E0%A4%9C%E0%A4%BE%E0%A4%AE%E0%A5%81%E0%A4%A8": [
+      "dishes/indian/gulab_jamun.md",
+      "site/src/content/dishes/indian/gulab_jamun.md"
+    ],
+    "https://food.ndtv.com/recipe-hyderabadi-haleem-218340": [
+      "dishes/indian/hyderabadi_haleem.md",
+      "site/src/content/dishes/indian/hyderabadi_haleem.md"
+    ],
+    "https://hi.wikipedia.org/wiki/%E0%A4%87%E0%A4%A1%E0%A4%B2%E0%A5%80": [
+      "dishes/indian/idli_sambar.md",
+      "site/src/content/dishes/indian/idli_sambar.md"
+    ],
+    "https://thehindu.com/food/features/the-story-of-kolkatas-kathi-roll/article32567890.ece": [
+      "dishes/indian/kathi_roll_kolkata.md",
+      "site/src/content/dishes/indian/kathi_roll_kolkata.md"
+    ],
+    "https://hi.wikipedia.org/wiki/%E0%A4%96%E0%A5%80%E0%A4%B0": [
+      "dishes/indian/kheer_de_arroz.md",
+      "site/src/content/dishes/indian/kheer_de_arroz.md"
+    ],
+    "https://hi.wikipedia.org/wiki/%E0%A4%B2%E0%A4%BF%E0%A4%9F%E0%A5%8D%E0%A4%9F%E0%A5%80_%E0%A4%9A%E0%A5%8B%E0%A4%96%E0%A4%BE": [
+      "dishes/indian/litti_chokha.md",
+      "site/src/content/dishes/indian/litti_chokha.md"
+    ],
+    "https://food.ndtv.com/recipe-malai-kofta-218227": [
+      "dishes/indian/malai_kofta.md",
+      "site/src/content/dishes/indian/malai_kofta.md"
+    ],
+    "https://hi.wikipedia.org/wiki/%E0%A4%AE%E0%A4%BF%E0%A4%B8%E0%A4%B2_%E0%A4%AA%E0%A4%BE%E0%A4%B5": [
+      "dishes/indian/misal_pav.md",
+      "site/src/content/dishes/indian/misal_pav.md"
+    ],
+    "https://food.ndtv.com/recipe-garlic-naan-218231": [
+      "dishes/indian/naan_de_ajo.md",
+      "site/src/content/dishes/indian/naan_de_ajo.md"
+    ],
+    "https://food.ndtv.com/recipe-palak-paneer-218229": [
+      "dishes/indian/palak_paneer.md",
+      "site/src/content/dishes/indian/palak_paneer.md"
+    ],
+    "https://food.ndtv.com/recipe-paneer-butter-masala-218226": [
+      "dishes/indian/paneer_butter_masala.md",
+      "site/src/content/dishes/indian/paneer_butter_masala.md"
+    ],
+    "https://hi.wikipedia.org/wiki/%E0%A4%AA%E0%A4%BE%E0%A4%A8%E0%A5%80_%E0%A4%AA%E0%A5%81%E0%A4%B0%E0%A5%80": [
+      "dishes/indian/pani_puri.md",
+      "site/src/content/dishes/indian/pani_puri.md"
+    ],
+    "https://hi.wikipedia.org/wiki/%E0%A4%AA%E0%A4%BE%E0%A4%B5_%E0%A4%AD%E0%A4%BE%E0%A4%9C%E0%A5%80": [
+      "dishes/indian/pav_bhaji.md",
+      "site/src/content/dishes/indian/pav_bhaji.md"
+    ],
+    "https://hi.wikipedia.org/wiki/%E0%A4%AA%E0%A5%8B%E0%A4%B9%E0%A4%BE": [
+      "dishes/indian/poha_indori.md",
+      "site/src/content/dishes/indian/poha_indori.md"
+    ],
+    "https://food.ndtv.com/recipe-rajma-chawal-218345": [
+      "dishes/indian/rajma_chawal.md",
+      "site/src/content/dishes/indian/rajma_chawal.md"
+    ],
+    "https://hi.wikipedia.org/wiki/%E0%A4%B0%E0%A4%B8%E0%A4%AE": [
+      "dishes/indian/rasam_de_tomate.md",
+      "site/src/content/dishes/indian/rasam_de_tomate.md"
+    ],
+    "https://hi.wikipedia.org/wiki/%E0%A4%B0%E0%A4%B8%E0%A4%97%E0%A5%81%E0%A4%B2%E0%A5%8D%E0%A4%B2%E0%A4%BE": [
+      "dishes/indian/rasgulla.md",
+      "site/src/content/dishes/indian/rasgulla.md"
+    ],
+    "https://food.ndtv.com/recipe-mutton-rogan-josh-218358": [
+      "dishes/indian/rogan_josh.md",
+      "site/src/content/dishes/indian/rogan_josh.md"
+    ],
+    "https://hi.wikipedia.org/wiki/%E0%A4%B8%E0%A4%AE%E0%A5%8B%E0%A4%B8%E0%A4%BE": [
+      "dishes/indian/samosa_de_patata.md",
+      "site/src/content/dishes/indian/samosa_de_patata.md"
+    ],
+    "https://food.ndtv.com/recipe-tandoori-chicken-218224": [
+      "dishes/indian/tandoori_chicken.md",
+      "site/src/content/dishes/indian/tandoori_chicken.md"
+    ],
+    "https://hi.wikipedia.org/wiki/%E0%A4%A5%E0%A4%BE%E0%A4%B2%E0%A5%80%E0%A4%AA%E0%A5%80%E0%A4%A0": [
+      "dishes/indian/thalipeeth.md",
+      "site/src/content/dishes/indian/thalipeeth.md"
+    ],
+    "https://hi.wikipedia.org/wiki/%E0%A4%B5%E0%A4%A1%E0%A4%BC%E0%A4%BE_%E0%A4%AA%E0%A4%BE%E0%A4%B5": [
+      "dishes/indian/vada_pav.md",
+      "site/src/content/dishes/indian/vada_pav.md"
+    ],
+    "https://food.ndtv.com/recipe-goan-pork-vindaloo-218342": [
+      "dishes/indian/vindaloo_de_cerdo.md",
+      "site/src/content/dishes/indian/vindaloo_de_cerdo.md"
+    ],
+    "https://park.ajinomoto.co.jp/recipe/card/703632/": [
+      "dishes/japanese/agedashi_tofu.md",
+      "site/src/content/dishes/japanese/agedashi_tofu.md"
+    ],
+    "https://ja.wikipedia.org/wiki/%E3%82%A2%E3%82%B5%E3%83%AA": [
+      "dishes/japanese/asari_no_sakamushi.md",
+      "site/src/content/dishes/japanese/asari_no_sakamushi.md"
+    ],
+    "https://ja.wikipedia.org/wiki/%E3%81%B6%E3%82%8A%E3%81%A0%E3%81%84%E3%81%93%E3%82%93": [
+      "dishes/japanese/buri_daikon.md",
+      "site/src/content/dishes/japanese/buri_daikon.md"
+    ],
+    "https://ja.wikipedia.org/wiki/%E3%81%A1%E3%82%83%E3%82%93%E3%81%A1%E3%82%83%E3%82%93%E7%84%BC%E3%81%8D": [
+      "dishes/japanese/chanchan_yaki.md",
+      "site/src/content/dishes/japanese/chanchan_yaki.md"
+    ],
+    "https://www.nhk.or.jp/lifestyle/kp/": [
+      "dishes/japanese/chashu_pork_slice.md",
+      "site/src/content/dishes/japanese/chashu_pork_slice.md"
+    ],
+    "https://park.ajinomoto.co.jp/recipe/card/702781/": [
+      "dishes/japanese/chawanmushi.md",
+      "site/src/content/dishes/japanese/chawanmushi.md"
+    ],
+    "https://ja.wikipedia.org/wiki/%E3%82%AB%E3%83%84%E3%82%AB%E3%83%AC%E3%83%BC": [
+      "dishes/japanese/chicken_katsu_curry.md",
+      "site/src/content/dishes/japanese/chicken_katsu_curry.md"
+    ],
+    "https://ja.wikipedia.org/wiki/%E7%AD%91%E5%89%8D%E7%85%AE": [
+      "dishes/japanese/chikuzenni.md",
+      "site/src/content/dishes/japanese/chikuzenni.md"
+    ],
+    "https://ja.wikipedia.org/wiki/%E3%81%A9%E3%82%89%E7%84%BC%E3%81%8D": [
+      "dishes/japanese/dorayaki.md",
+      "site/src/content/dishes/japanese/dorayaki.md"
+    ],
+    "https://park.ajinomoto.co.jp/recipe/card/703314/": [
+      "dishes/japanese/gyudon_beef_bowl.md",
+      "site/src/content/dishes/japanese/gyudon_beef_bowl.md"
+    ],
+    "https://ja.wikipedia.org/wiki/%E6%9C%B4%E8%90%89%E2%80%93%E3%81%BF%E3%81%9D": [
+      "dishes/japanese/hida_houba_miso.md",
+      "site/src/content/dishes/japanese/hida_houba_miso.md"
+    ],
+    "https://ja.wikipedia.org/wiki/%E3%81%84%E3%81%A1%E3%81%94%E5%A4%A7%E7%A6%8F": [
+      "dishes/japanese/ichigo_daifuku.md",
+      "site/src/content/dishes/japanese/ichigo_daifuku.md"
+    ],
+    "https://ja.wikipedia.org/wiki/%E3%81%84%E3%82%82%E3%81%AB": [
+      "dishes/japanese/imoni_yamagata.md",
+      "site/src/content/dishes/japanese/imoni_yamagata.md"
+    ],
+    "https://ja.wikipedia.org/wiki/%E7%9F%B3%E2%80%93%E7%8B%A9%E9%80%85": [
+      "dishes/japanese/ishikari_nabe.md",
+      "site/src/content/dishes/japanese/ishikari_nabe.md"
+    ],
+    "https://park.ajinomoto.co.jp/recipe/card/701831/": [
+      "dishes/japanese/karaage_chicken.md",
+      "site/src/content/dishes/japanese/karaage_chicken.md"
+    ],
+    "https://ja.wikipedia.org/wiki/%E3%81%91%E3%82%93%E3%81%A1%E3%82%93%E6%B1%81": [
+      "dishes/japanese/kenchin_jiru.md",
+      "site/src/content/dishes/japanese/kenchin_jiru.md"
+    ],
+    "https://ja.wikipedia.org/wiki/%E3%81%8D%E3%82%8A%E3%81%9F%E3%82%93%E3%81%BD": [
+      "dishes/japanese/kiriotanpo_nabe.md",
+      "site/src/content/dishes/japanese/kiriotanpo_nabe.md"
+    ],
+    "https://ja.wikipedia.org/wiki/%E8%B1%86%E8%85%90%E7%94%B0%E4%B9%90": [
+      "dishes/japanese/matcha_miso_dengaku.md",
+      "site/src/content/dishes/japanese/matcha_miso_dengaku.md"
+    ],
+    "https://park.ajinomoto.co.jp/recipe/card/700810/": [
+      "dishes/japanese/miso_soup_classic.md",
+      "site/src/content/dishes/japanese/miso_soup_classic.md"
+    ],
+    "https://park.ajinomoto.co.jp/recipe/card/701046/": [
+      "dishes/japanese/nikujaga_home.md",
+      "site/src/content/dishes/japanese/nikujaga_home.md"
+    ],
+    "https://park.ajinomoto.co.jp/recipe/card/703112/": [
+      "dishes/japanese/okonomiyaki_osaka.md",
+      "site/src/content/dishes/japanese/okonomiyaki_osaka.md"
+    ],
+    "https://ja.wikipedia.org/wiki/%E8%8D%80%E6%B2%B9%E3%83%A9%E3%83%BC%E3%83%A1%E3%83%B3": [
+      "dishes/japanese/ramen_shoyu.md",
+      "site/src/content/dishes/japanese/ramen_shoyu.md"
+    ],
+    "https://ja.wikipedia.org/wiki/%E3%81%95%E3%81%B0%E3%81%AE%E3%81%BF%E3%81%9D%E7%85%AE": [
+      "dishes/japanese/saba_no_miso_ni.md",
+      "site/src/content/dishes/japanese/saba_no_miso_ni.md"
+    ],
+    "https://park.ajinomoto.co.jp/recipe/card/704112/": [
+      "dishes/japanese/soba_zaru.md",
+      "site/src/content/dishes/japanese/soba_zaru.md"
+    ],
+    "https://park.ajinomoto.co.jp/recipe/card/702914/": [
+      "dishes/japanese/sukiyaki_beef.md",
+      "site/src/content/dishes/japanese/sukiyaki_beef.md"
+    ],
+    "https://ja.wikipedia.org/wiki/%E6%8F%A1%E3%82%8A%E5%BF%BF%E3%81%97": [
+      "dishes/japanese/sushi_nigiri_salmon.md",
+      "site/src/content/dishes/japanese/sushi_nigiri_salmon.md"
+    ],
+    "https://park.ajinomoto.co.jp/recipe/card/705112/": [
+      "dishes/japanese/takoyaki_osaka.md",
+      "site/src/content/dishes/japanese/takoyaki_osaka.md"
+    ],
+    "https://park.ajinomoto.co.jp/recipe/card/701230/": [
+      "dishes/japanese/tamagoyaki_omelet.md",
+      "site/src/content/dishes/japanese/tamagoyaki_omelet.md"
+    ],
+    "https://park.ajinomoto.co.jp/recipe/card/702115/": [
+      "dishes/japanese/tempura_moriawase.md",
+      "site/src/content/dishes/japanese/tempura_moriawase.md"
+    ],
+    "https://park.ajinomoto.co.jp/recipe/card/701982/": [
+      "dishes/japanese/tonkatsu_pork.md",
+      "site/src/content/dishes/japanese/tonkatsu_pork.md"
+    ],
+    "https://park.ajinomoto.co.jp/recipe/card/703810/": [
+      "dishes/japanese/udon_kitsune.md",
+      "site/src/content/dishes/japanese/udon_kitsune.md"
+    ],
+    "https://ja.wikipedia.org/wiki/%E9%B0%BB%E9%87%8D": [
+      "dishes/japanese/unadon_unagi.md",
+      "site/src/content/dishes/japanese/unadon_unagi.md"
+    ],
+    "https://ja.wikipedia.org/wiki/%E8%92%B2%E7%84%BC": [
+      "dishes/japanese/unagi_no_kabayaki.md",
+      "site/src/content/dishes/japanese/unagi_no_kabayaki.md"
+    ],
+    "https://park.ajinomoto.co.jp/recipe/card/702410/": [
+      "dishes/japanese/yakitori_tare.md",
+      "site/src/content/dishes/japanese/yakitori_tare.md"
+    ],
+    "https://ja.wikipedia.org/wiki/%E6%B9%AF%E2%80%93%E8%B1%86%E8%85%90": [
+      "dishes/japanese/yudofu_kyoto.md",
+      "site/src/content/dishes/japanese/yudofu_kyoto.md"
+    ],
+    "https://fdc.nal.usda.gov/food-details/170457/nutrients": [
+      "site/src/content/ingredients/vegetables/tomate.json"
+    ]
+  }
+}

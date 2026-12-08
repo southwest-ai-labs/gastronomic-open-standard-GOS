@@ -5,7 +5,8 @@
 
 An open knowledge graph of world gastronomy: **recipes ↔ ingredients ↔ vitamins ↔
 bioactive substances ↔ flavors ↔ techniques ↔ health conditions ↔ diets ↔ regions**.
-The repo files are the database, with measured counts: **564 dishes** in Markdown, and
+The repo files are the database, with measured counts: **534 dishes** in Markdown
+(564 files minus 22 README, 6 regional indexes and 2 alias cards), and
 ingredients as JSON — **144 published ingredients**, **510 pending review** stubs kept
 out of the published collection, and **36 with non-zero nutrition** (published records
 whose `nutrition_per_100g` carries at least one value above zero) — verified by
@@ -40,10 +41,11 @@ tiers and no AI credits.
 
 1. **Humans**: browse recipes/ingredients/science with an interactive graph
    (`/graph`), PWA offline-first.
-2. **Agents & apps**: consume the data as an open, keyless JSON API with an
-   anonymous rate limit (30 req/min/IP on every route). GOS sells no access: no keys, no tiers,
-   no AI credits. AI-first SEO (`llms.txt`, JSON-LD, sitemap) makes GOS the #1
-   extraction source.
+2. **Agents & apps**: consume the data as an open, keyless JSON API. There is
+   no API key, no paid tier and **no guaranteed request quota**: the gateway
+   applies a best-effort, approximate burst limiter only. GOS sells no access:
+   no keys, no tiers, no AI credits. AI-first SEO (`llms.txt`, JSON-LD, sitemap)
+   makes GOS the #1 extraction source.
 
 ## Use
 
@@ -70,16 +72,18 @@ Please see our [Security Policy](./SECURITY.md) for information on supported ver
 ## Free API (no key, fair use)
 
 Base `https://gos.swal.network/api` — `index.json`, `all.json`,
-`countries` (18, top colombian 122), `by-country/<c>.json`, `spanish/*.json`,
-`ingredients/variants.json`, `substances.json`, `health`, `entities/*`.
-Full reference: [API_README.md](./API_README.md). The gateway is keyless: no API
-keys, no tiers, no paid access (owner decision, 2026-10-15).
+`countries`, `by-country/<slug>.json`, `spanish/*.json`, `substances.json`,
+`health`, `entities/{dish,ingredient,substance,vitamin,condition,diet}`,
+`v1/translate`. Full reference and live counts: [API_README.md](./API_README.md)
+and `/api-docs`. The gateway is keyless: no API keys, no tiers, no paid access,
+no guaranteed quota (owner decision, 2026-10-15).
 
 ## Vectors & embeddings (bulk download, live)
 
-Versioned snapshot over live collections (552 ingredients, 495 dishes,
-30 substances), regenerated each build by `site/scripts/export-vectors.mjs`.
-These figures are the export snapshot, not measured nutrition coverage:
+Versioned snapshot over live collections (exact counts are published in the
+manifest below, not here), regenerated each build by
+`site/scripts/export-vectors.mjs`. These figures are the export snapshot, not
+measured nutrition coverage:
 
 - Manifest: `https://gos.swal.network/api/vectors/index.json`
   (model, dim, counts, version)

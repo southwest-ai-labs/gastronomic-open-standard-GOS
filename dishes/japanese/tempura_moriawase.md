@@ -8,11 +8,6 @@ title: Tempura Moriawase
 region: Kyoto
 language: es
 license: AGPL-3.0-or-later
-source:
-  name: Gastronomic Open Standard (GOS) Database
-  url: https://park.ajinomoto.co.jp/recipe/card/702115/
-  date_retrieved: '2026-09-03'
-  notes: Derived from GOS Database
 categories:
   - Entrante
   - Fritura
@@ -58,6 +53,7 @@ images:
 description: >-
   Tempura Moriawase es un variado de mariscos y verduras fritos en un rebozado
   helado que crea una capa crujiente casi transparente y no grasosa.
+source_status: missing
 ---
 # Tempura Moriawase
 

@@ -10,7 +10,6 @@ source:
   name: Cocina Vital
   url: 'https://www.cocinavital.mx/recetas/platos-fuertes/albondigas-en-salsa-de-chipotle/2019/04/'
   date_retrieved: '2026-09-03'
-  notes: Derived from GOS Database
 categories:
   - Plato fuerte
   - Casero

@@ -8,11 +8,6 @@ title: Ishikari Nabe
 region: Hokkaido
 language: es
 license: AGPL-3.0-or-later
-source:
-  name: Gastronomic Open Standard (GOS) Database
-  url: https://ja.wikipedia.org/wiki/%E7%9F%B3%E2%80%93%E7%8B%A9%E9%80%85
-  date_retrieved: '2026-09-03'
-  notes: Verified Japanese culinary research sources
 categories:
   - Sopa / Hotpot
   - Kyodo Ryori
@@ -57,6 +52,7 @@ images:
     description: Ishikari Nabe cazuela de salmón y miso de Hokkaido
 description: >-
   El Ishikari Nabe es una cazuela icónica de la desembocadura del río Ishikari en Hokkaido, preparada con trozos enteros de salmón silvestre, tubérculos y tofu simmered en un dashi sazonado con miso rico y terminado con pimienta sansho.
+source_status: missing
 ---
 # Ishikari Nabe
 

@@ -16,7 +16,7 @@ El repositorio cumple GitCore 3.8.0: lectura de agentes, planning local, SRC y S
 ### Criterios de aceptación
 - [x] `.git-core-protocol-version` = 3.8.0
 - [x] `AGENTS.md` define orden de lectura
-- [x] `.gitcore/planning/PLANNING.md` y `TASK.md` existen
+- [x] `.gitcore/features.json` es JSON válido y declara features
 - [x] `SRC.md` completo (secciones obligatorias)
 - [x] `docs/SRS/{index,REQUIREMENTS,ARCHITECTURE}.md` existen
 

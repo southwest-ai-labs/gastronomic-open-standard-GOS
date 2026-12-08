@@ -6,11 +6,6 @@ title: Hida Houba Miso
 region: Gifu (Takayama)
 language: es
 license: AGPL-3.0-or-later
-source:
-  name: Gastronomic Open Standard (GOS) Database
-  url: https://ja.wikipedia.org/wiki/%E6%9C%B4%E8%90%89%E2%80%93%E3%81%BF%E3%81%9D
-  date_retrieved: '2026-09-03'
-  notes: Verified Japanese culinary research sources
 categories:
   - Especialidad Local
   - Plato Principal
@@ -56,6 +51,7 @@ images:
     description: Hida Houba Miso asado sobre hoja de magnolia
 description: >-
   El Hida Houba Miso es un plato tradicional de la región montañosa de Takayama en Gifu, donde el miso especiado se asa lentamente sobre una hoja seca de magnolia sobre un brasero de carbón, acompañado de finos cortes de ternera Hida y hongos.
+source_status: missing
 ---
 # Hida Houba Miso
 

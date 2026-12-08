@@ -7,10 +7,10 @@ region: Barisal
 language: es
 license: AGPL-3.0-or-later
 source:
-  name: Gastronomic Open Standard (GOS) Database
-  url: https://www.dhakatribune.com/food/312015/bhorta-the-heart-of-bangladeshi-comfort-food
-  date_retrieved: '2026-03-30'
-  notes: Derived from GOS Database and Authentic Bangladeshi Recipes
+  name: "Dhaka Tribune"
+  url: "https://www.dhakatribune.com/food/312015/bhorta-the-heart-of-bangladeshi-comfort-food"
+  date_retrieved: "2026-03-30"
+source_status: unverifiable
 categories:
   - Acompañamiento
   - Tradicional

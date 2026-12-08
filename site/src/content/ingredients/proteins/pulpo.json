@@ -8,5 +8,6 @@
     }
   },
   "nutrition_per_100g": {},
-  "body_md": "# Pulpo"
+  "body_md": "# Pulpo",
+  "nutrition_source_status": "missing"
 }

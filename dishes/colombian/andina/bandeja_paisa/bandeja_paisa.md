@@ -56,11 +56,7 @@ sensory:
   - Cremoso (Frijoles)
   - Suave (Arroz)
 servings: 4
-source:
-  date_retrieved: '2026-09-03'
-  name: Gastronomic Open Standard (GOS) Database
-  notes: Derived from GOS Database
-  url: pending
+source_status: missing
 tags:
 - Antioquia
 - Monumental

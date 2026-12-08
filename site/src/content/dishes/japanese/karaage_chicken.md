@@ -7,11 +7,6 @@ title: Chicken Karaage
 region: Japón Nacional
 language: es
 license: AGPL-3.0-or-later
-source:
-  name: Gastronomic Open Standard (GOS) Database
-  url: https://park.ajinomoto.co.jp/recipe/card/701831/
-  date_retrieved: '2026-09-03'
-  notes: Derived from GOS Database
 categories:
   - Izakaya
   - Snack
@@ -59,6 +54,7 @@ description: >-
   El Karaage es el pollo frito al estilo japonés: trozos de muslo marinados en
   soja, jengibre y sake, rebozados en almidón de patata para una crocancia
   ligera.
+source_status: missing
 ---
 # Chicken Karaage
 

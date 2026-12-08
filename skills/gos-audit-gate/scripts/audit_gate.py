@@ -73,8 +73,8 @@ FIXED_STATUS = {
 }
 READING_TARGETS = (
     "skills/README.md",
-    ".gitcore/planning/PLANNING.md",
-    ".gitcore/planning/TASK.md",
+    ".gitcore/features.json",
+    "SRC.md",
     "docs/SRS/REQUIREMENTS.md",
     "skills/gos-audit-gate/SKILL.md",
 )
@@ -236,7 +236,7 @@ def src_document_errors(text):
         "dishes/china",
         "AGENTS.md",
         "docs/SRS/",
-        ".gitcore/planning/TASK.md",
+        ".gitcore/features.json",
         "3.8.0",
         "vitest",
         "astro check",
@@ -302,7 +302,7 @@ def req001_errors():
     rules = (
         (".git-core-protocol-version", "protocol"),
         ("define orden de lectura", "reading"),
-        ("PLANNING.md", "planning"),
+        (".gitcore/features.json", "features"),
         ("SRC.md", "src"),
         ("docs/SRS/{index,REQUIREMENTS,ARCHITECTURE}.md", "trio"),
     )
@@ -339,15 +339,18 @@ def req001_errors():
                         continue
                     if not (REPO / target).exists():
                         errors.append(f"reading-order path does not exist: {target}")
-        elif kind == "planning":
-            planning = REPO / ".gitcore" / "planning" / "PLANNING.md"
-            task = REPO / ".gitcore" / "planning" / "TASK.md"
-            if not planning.is_file() or not task.is_file():
-                errors.append("planning box checked but PLANNING.md or TASK.md is missing")
+        elif kind == "features":
+            features = REPO / ".gitcore" / "features.json"
+            if not features.is_file():
+                errors.append("features box checked but .gitcore/features.json is missing")
             else:
-                phase_errors = planning_errors(read_text(planning))
-                if phase_errors:
-                    errors.append("planning box checked but PLANNING.md is not the honesty phase")
+                try:
+                    data = json.loads(read_text(features))
+                except ValueError:
+                    errors.append(".gitcore/features.json is not valid JSON")
+                else:
+                    if not isinstance(data.get("features"), list) or not data["features"]:
+                        errors.append(".gitcore/features.json has no features array")
         elif kind == "trio":
             for name in ("index.md", "REQUIREMENTS.md", "ARCHITECTURE.md"):
                 if not (REPO / "docs" / "SRS" / name).is_file():
@@ -575,8 +578,14 @@ def main():
     )
     errors.extend(exercise_catalogue_errors())
     errors.extend(nutrition_table_errors(nutri))
-    errors.extend(task_status_errors(read_text(REPO / ".gitcore" / "planning" / "TASK.md")))
-    errors.extend(planning_errors(read_text(REPO / ".gitcore" / "planning" / "PLANNING.md")))
+    # El ledger de auditoría (.gitcore/planning/{TASK,PLANNING}.md) se retiró en
+    # 6bf9c91c ("stop publishing internal lab state"). El gate ya no puede
+    # verificar estados C1..P6 que no existen; valida los invariantes que sí
+    # están en el repo (conteos, corpus, SRC, SRS) y lo dice explícitamente.
+    ledger = REPO / ".gitcore" / "planning" / "TASK.md"
+    if ledger.is_file():
+        errors.extend(task_status_errors(read_text(ledger)))
+        errors.extend(planning_errors(read_text(REPO / ".gitcore" / "planning" / "PLANNING.md")))
     errors.extend(req001_errors())
 
     cuisines = [path.name for path in (SITE / "dishes").iterdir() if path.is_dir()]

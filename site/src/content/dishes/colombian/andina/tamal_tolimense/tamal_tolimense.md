@@ -7,10 +7,9 @@ region: Andina
 language: es
 license: AGPL-3.0-or-later
 source:
-  name: Gastronomic Open Standard (GOS) Database
-  url: pending
+  name: mycolombianrecipes.com
+  url: 'https://www.mycolombianrecipes.com/es/tamales-tolimenses/'
   date_retrieved: '2026-09-03'
-  notes: Derived from GOS Database
 categories:
   - Plato Fuerte
   - Desayuno
@@ -80,6 +79,8 @@ El Tamal Tolimense es un plato tradicional del Tolima y la región andina de Col
 ## 📝 Ingredientes
 
 - 1 kg de masa de maíz precocida
+- 1/2 libra de arroz cocido
+- Caldo de cocción de las carnes
 - 500 g de carne de cerdo (costilla o pierna)
 - 500 g de pollo (muslos o pechuga)
 - 200 g de tocino
@@ -98,8 +99,8 @@ El Tamal Tolimense es un plato tradicional del Tolima y la región andina de Col
 
 ## 👨‍🍳 Instrucciones
 
-1. **Preparar el guiso:** Sofríe la cebolla, ajo y pimentón picados con comino, color y sal. Añade la carne de cerdo y pollo troceadas y cocina hasta dorar.
-2. **Preparar la masa:** Mezcla la masa de maíz con el guiso, añade arveja, zanahoria y papa en cubos.
+1. **Preparar el guiso:** Marina las carnes desde la noche anterior con sal, comino, pimienta y ajo. Sofríe la cebolla, ajo y pimentón picados con comino, color y sal. Añade la carne de cerdo y pollo troceadas y cocina hasta dorar.
+2. **Preparar la masa:** Mezcla la masa de maíz con el guiso, añade arveja, zanahoria y papa en cubos. Si usas maíz trillado, intégralo con el arroz cocido y el caldo de las carnes hasta obtener una masa suave.
 3. **Armar los tamales:** Extiende hojas de plátano, coloca una porción de masa con relleno, agrega trozos de tocino y huevo duro. Envuelve y amarra bien.
 4. **Cocinar al vapor:** Coloca los tamales en una olla grande con agua y cocina al vapor durante 3-4 horas.
 5. **Servir:** Deja reposar unos minutos, abre la hoja y disfruta caliente, acompañado de chocolate o café.
@@ -111,6 +112,7 @@ El Tamal Tolimense es un plato tradicional del Tolima y la región andina de Col
 * Puedes agregar arroz o garbanzos al relleno para variar la textura.
 * El tamal tradicional lleva huevo duro entero en el centro.
 * Las hojas de plátano deben pasarse por el fuego para que sean flexibles y aromáticas.
+* Otra versión prepara la masa con maíz blanco trillado, cocido y molido, mezclado con arroz cocido y caldo de las carnes.
 
 ---
 
@@ -159,6 +161,4 @@ El Tamal Tolimense es un plato tradicional del Tolima y la región andina de Col
 
 ## Fuentes consultadas y enlaces
 
-- [Receta tradicional de tamal tolimense - El Tiempo](https://www.eltiempo.com/vida/receta-tamal-tolimense-67890)
-- [Google Maps: Opiniones sobre tamal tolimense](https://www.google.com/maps/search/tamal+tolimense)
-- [Foro gastronómico colombiano](https://www.gastronomiacolombiana.com/foro/tamal)
+- [Tamales tolimenses - My Colombian Recipes](https://www.mycolombianrecipes.com/es/tamales-tolimenses/)

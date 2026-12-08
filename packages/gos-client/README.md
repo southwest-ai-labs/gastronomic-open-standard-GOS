@@ -3,6 +3,20 @@
 Cliente TypeScript ESM para GOS v1, sin dependencias en runtime. Construir con
 `pnpm --filter @swal/gos-client build`; los exports apuntan a `dist/` e incluyen tipos.
 
+## Instalación
+
+```bash
+pnpm add @swal/gos-client
+# o
+npm install @swal/gos-client
+```
+
+`@swal/gos-client@0.1.0` está configurado para publicarse con acceso público y
+licencia AGPL-3.0-or-later; **la publicación está pendiente de aprobación del
+owner**. Mientras no esté en el registro, el consumidor puede declararlo por ruta
+local (`file:../gastronomic-open-standard-GOS/packages/gos-client`) o
+`workspace:^` dentro del monorepo.
+
 ```ts
 import { createGosClient, indexedDbCache } from '@swal/gos-client';
 
@@ -43,3 +57,8 @@ primer acceso en el navegador. Un `CacheAdapter` propio implementa
 
 Las condiciones de los datos y la atribución están en `manifest.license` y en
 los metadatos de cada entrada. Ver también `docs/CONSUMERS.md` en el repositorio.
+
+## Licencia
+
+AGPL-3.0-or-later. Ver [`LICENSE`](./LICENSE) y
+[`docs/LICENSING.md`](https://github.com/iberi22/gastronomic-open-standard-GOS/blob/develop/docs/LICENSING.md).

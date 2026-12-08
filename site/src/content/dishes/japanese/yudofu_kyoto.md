@@ -7,11 +7,6 @@ title: Yudofu Kyoto
 region: Kyoto
 language: es
 license: AGPL-3.0-or-later
-source:
-  name: Gastronomic Open Standard (GOS) Database
-  url: https://ja.wikipedia.org/wiki/%E6%B9%AF%E2%80%93%E8%B1%86%E8%85%90
-  date_retrieved: '2026-09-03'
-  notes: Verified Japanese culinary research sources
 categories:
   - Sopa / Hotpot
   - Shojin Ryori
@@ -65,6 +60,7 @@ studies:
     url: "https://pubmed.ncbi.nlm.nih.gov/26247011/"
 description: >-
   El Yudofu es una especialidad minimalista Zen originaria de los templos de Kyoto, que consiste en bloques de tofu artesanal de seda calentados en agua infusada con alga kombu de primera calidad y servidos con salsa ponzu fresca.
+source_status: missing
 ---
 # Yudofu Kyoto
 

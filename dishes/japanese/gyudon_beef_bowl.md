@@ -7,11 +7,6 @@ title: Gyudon (Donburi de Res)
 region: Tokyo
 language: es
 license: AGPL-3.0-or-later
-source:
-  name: Gastronomic Open Standard (GOS) Database
-  url: https://park.ajinomoto.co.jp/recipe/card/703314/
-  date_retrieved: '2026-09-03'
-  notes: Derived from GOS Database
 categories:
   - Plato fuerte
   - Donburi
@@ -59,6 +54,7 @@ images:
 description: >-
   El Gyudon es un popular donburi japonés consistente en finísimas lonchas de
   res y cebolla cocidas a fuego lento en un dashi sazonado con soja y mirin.
+source_status: missing
 ---
 # Gyudon (Donburi de Res)
 
