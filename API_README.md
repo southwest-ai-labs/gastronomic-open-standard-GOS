@@ -9,7 +9,8 @@ a file generated at build time from `site/src/content` and `dishes/`.
 > (`totalRecipes`, `counts`) plus [`/api/stats.json`](https://gos.swal.network/api/stats.json),
 > both written by `site/scripts/generate-api.js` from the same scan that builds
 > `/api/all.json`. A test (`site/tests/unit/api-contract.test.ts`) fails if any
-> artifact disagrees.
+> artifact disagrees. The corpus under `docs/stats.json` is measured by
+> `python3 docs/corpus-stats.py --check` and must agree with the served counts.
 
 - Generated reference: <https://gos.swal.network/api-docs>
 - Base URL (site): `https://gos.swal.network/api`

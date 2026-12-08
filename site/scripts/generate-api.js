@@ -163,6 +163,10 @@ function scanRecipes() {
         }
         try {
           const recipe = parseRecipe(fullPath)
+          // Las fichas alias (`canonical_id`) apuntan a un plato ya servido:
+          // publicarlas como receta infla el conteo y duplica el dato.
+          // `docs/stats.json` cuenta 534 fichas reales, no 536.
+          if (recipe.metadata?.canonical_id) continue
           recipes.push(recipe)
         } catch (error) {
           console.error(`Error parsing ${fullPath}:`, error.message)
