@@ -26,10 +26,7 @@ gastronomic-open-standard-GOS/
 ├── .git-core-protocol-version
 ├── .gitcore/
 │   ├── features.json
-│   ├── leak-policy.json
-│   └── planning/
-│       ├── PLANNING.md
-│       └── TASK.md
+│   └── leak-policy.json
 ├── docs/
 │   ├── SRS/
 │   │   ├── index.md
@@ -107,8 +104,7 @@ No hay `.env.example` en la raíz. Ningún secreto va en este archivo.
 | Doc | Path |
 |-----|------|
 | AGENTS.md | `AGENTS.md` |
-| PLANNING | `.gitcore/planning/PLANNING.md` |
-| TASK | `.gitcore/planning/TASK.md` |
+| Features | `.gitcore/features.json` |
 | SRS index | `docs/SRS/index.md` |
 | Requirements | `docs/SRS/REQUIREMENTS.md` |
 | Architecture | `docs/SRS/ARCHITECTURE.md` |
