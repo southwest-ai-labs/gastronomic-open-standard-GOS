@@ -2,7 +2,7 @@
   "name": "@swal/gos-client",
   "version": "0.1.0",
   "private": false,
-  "description": "Cliente TypeScript sin dependencias para el contrato GOS v1 (recetas, ingredientes y nutrición).",
+  "description": "Cliente TypeScript para el contrato GOS v1 (recetas, ingredientes y nutrición).",
   "license": "AGPL-3.0-or-later",
   "author": "SouthWest AI Labs (SWAL)",
   "type": "module",
@@ -53,6 +53,9 @@
     "test": "vitest run",
     "prepack": "pnpm run build",
     "prepublishOnly": "pnpm run build && pnpm run test"
+  },
+  "dependencies": {
+    "@swal/edge-mesh": "file:../../../../cores/edge-mesh"
   },
   "devDependencies": {
     "typescript": "^5.5.4",

@@ -9,6 +9,12 @@ import type {
 } from './types.js'
 
 export { indexedDbCache, memoryCache } from './cache.js'
+export { GosBridge } from './mesh-bridge.js'
+export type {
+  BandwidthTelemetry,
+  GosBridgeConfig,
+  NodeTelemetry,
+} from './mesh-bridge.js'
 export type {
   CacheAdapter,
   DatasetManifest,
