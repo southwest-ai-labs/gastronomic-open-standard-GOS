@@ -38,7 +38,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
-    "@astrojs/cloudflare": "^14.4.9",
+    "@astrojs/cloudflare": "^15.0.0",
     "@astrojs/svelte": "^9.1.7",
     "@e2e-dev/web": "0.17.2",
     "@playwright/test": "1.66.0",
