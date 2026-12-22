@@ -28,8 +28,8 @@
   },
   "homepage": "https://github.com/iberi22/gastronomic-open-standard-GOS",
   "devDependencies": {
-    "@biomejs/biome": "2.6.10",
-    "glob": "^15.0.3",
+    "@biomejs/biome": "2.6.11",
+    "glob": "^15.0.9",
     "husky": "9.1.7",
     "markdownlint-cli": "^0.50.0"
   }
