@@ -53,8 +53,8 @@ describe('Vector embeddings contract test', () => {
     expect(index.version).toMatch(/^\d+\.\d+\.\d+$/)
   })
 
-  it("model === 'Xenova/all-MiniLM-L6-v2' and dim === 384", () => {
-    expect(index.model).toBe('Xenova/all-MiniLM-L6-v2')
+  it("model === 'gos-local-hash-v1' and dim === 384", () => {
+    expect(index.model).toBe('gos-local-hash-v1')
     expect(index.dim).toBe(384)
   })
 
