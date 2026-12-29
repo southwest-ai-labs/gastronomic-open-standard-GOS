@@ -56,18 +56,23 @@
   "name": "Frijol Bola Roja/Cargamanto (Seco)",
   "nutrition_per_100g": {
     "calories": 337,
-    "carbs_g": 61,
-    "fat_g": 1.1,
-    "fiber_g": 15,
+    "carbs_g": 61.3,
+    "fat_g": 1.06,
+    "fiber_g": 15.2,
     "protein_g": 22.5,
-    "sugar_g": 2
+    "sugar_g": 2.1
   },
   "portions": {
     "default_g": 100
   },
   "scientific_name": "Phaseolus vulgaris",
   "sources": [
-    "USDA FoodData Central"
+    "USDA FoodData Central",
+    {
+      "org": "USDA FoodData Central",
+      "id": "FDC 173744",
+      "url": "https://fdc.nal.usda.gov/food-details/173744/nutrients"
+    }
   ],
   "tags": [
     "bandeja_paisa",

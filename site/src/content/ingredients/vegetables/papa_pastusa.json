@@ -48,18 +48,23 @@
   "name": "Papa Pastusa/Sabanera (Blanca)",
   "nutrition_per_100g": {
     "calories": 77,
-    "carbs_g": 17.5,
-    "fat_g": 0.1,
-    "fiber_g": 2.2,
-    "protein_g": 2,
-    "sugar_g": 0.8
+    "carbs_g": 17.49,
+    "fat_g": 0.09,
+    "fiber_g": 2.1,
+    "protein_g": 2.05,
+    "sugar_g": 0.82
   },
   "portions": {
     "default_g": 150
   },
   "scientific_name": "Solanum tuberosum",
   "sources": [
-    "USDA FoodData Central"
+    "USDA FoodData Central",
+    {
+      "org": "USDA FoodData Central",
+      "id": "FDC 170026",
+      "url": "https://fdc.nal.usda.gov/food-details/170026/nutrients"
+    }
   ],
   "tags": [
     "sopa",

@@ -55,6 +55,20 @@ const ALLOWLIST = [
       'Mismo árbol build-only protobufjs@6 vía onnx-proto (ver GHSA-66ff-xgx4-vchm).',
     reviewBy: '2027-03-31',
   },
+  {
+    ghsa: 'GHSA-42h4-gpjh-8xhf',
+    package: 'domutils',
+    reason:
+      'domutils 3.2.2 entra solo en build vía site>astro>svgo>css-select>domutils; no se ejecuta en runtime del Worker ni en el navegador.',
+    reviewBy: '2027-03-31',
+  },
+  {
+    ghsa: 'GHSA-67qx-9g9r-35qr',
+    package: 'domutils',
+    reason:
+      'Mismo árbol build-only domutils@3.2.2 vía site>astro>svgo>css-select>domutils (ver GHSA-42h4-gpjh-8xhf).',
+    reviewBy: '2027-03-31',
+  },
 ]
 
 const today = new Date().toISOString().slice(0, 10)

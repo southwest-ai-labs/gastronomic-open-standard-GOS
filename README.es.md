@@ -7,7 +7,7 @@ vitaminas ↔ sustancias bioactivas ↔ sabores ↔ técnicas ↔ afecciones ↔
 Los archivos del repo son la base de datos, con cifras medidas: **534 platos** en Markdown
 (564 archivos menos 22 README, 6 índices regionales y 2 fichas alias) y
 los ingredientes en JSON — **144 ingredientes publicados**, **510 pendientes de revisión**
-fuera de la colección publicada, y **36 con nutrición no nula** (registros publicados cuyo
+fuera de la colección publicada, y **43 con nutrición no nula** (registros publicados cuyo
 `nutrition_per_100g` tiene al menos un valor mayor que cero) — verificado por
 `python3 docs/corpus-stats.py` en `docs/stats.json`. Astro 7 + Svelte 5 + Tailwind v4.
 

@@ -18,17 +18,23 @@
   "name": "Mantequilla (Sin Sal)",
   "nutrition_per_100g": {
     "calories": 717,
-    "carbs_g": 0.1,
-    "fat_g": 81,
+    "carbs_g": 0.06,
+    "fat_g": 81.11,
     "fiber_g": 0,
-    "protein_g": 0.9
+    "protein_g": 0.85,
+    "sugar_g": 0.06
   },
   "portions": {
     "default_g": 14
   },
   "scientific_name": "Bos taurus",
   "sources": [
-    "USDA FoodData Central"
+    "USDA FoodData Central",
+    {
+      "org": "USDA FoodData Central",
+      "id": "FDC 173430",
+      "url": "https://fdc.nal.usda.gov/food-details/173430/nutrients"
+    }
   ],
   "tags": [
     "grasa",

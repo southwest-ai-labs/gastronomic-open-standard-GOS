@@ -49,19 +49,24 @@
   },
   "name": "Lentejas (Secas)",
   "nutrition_per_100g": {
-    "calories": 353,
-    "carbs_g": 60,
-    "fat_g": 1,
-    "fiber_g": 30,
-    "protein_g": 26,
-    "sugar_g": 2
+    "calories": 352,
+    "carbs_g": 63.4,
+    "fat_g": 1.06,
+    "fiber_g": 10.7,
+    "protein_g": 24.6,
+    "sugar_g": 2.03
   },
   "portions": {
     "default_g": 100
   },
   "scientific_name": "Lens culinaris",
   "sources": [
-    "USDA FoodData Central"
+    "USDA FoodData Central",
+    {
+      "org": "USDA FoodData Central",
+      "id": "FDC 172420",
+      "url": "https://fdc.nal.usda.gov/food-details/172420/nutrients"
+    }
   ],
   "tags": [
     "almuerzo",

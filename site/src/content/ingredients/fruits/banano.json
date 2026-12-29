@@ -7,7 +7,26 @@
       "other_names": []
     }
   },
-  "nutrition_per_100g": {},
+  "nutrition_per_100g": {
+    "calories": 89,
+    "carbs_g": 22.84,
+    "fat_g": 0.33,
+    "fiber_g": 2.6,
+    "protein_g": 1.09,
+    "sugar_g": 12.23
+  },
+  "portions": {
+    "default_g": 118
+  },
+  "scientific_name": "Musa acuminata",
+  "sources": [
+    "USDA FoodData Central",
+    {
+      "org": "USDA FoodData Central",
+      "id": "FDC 1105314",
+      "url": "https://fdc.nal.usda.gov/food-details/1105314/nutrients"
+    }
+  ],
   "aliases": {
     "es": [
       "guineo",

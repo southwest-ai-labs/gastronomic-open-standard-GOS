@@ -7,7 +7,26 @@
       "other_names": []
     }
   },
-  "nutrition_per_100g": {},
+  "nutrition_per_100g": {
+    "calories": 379,
+    "carbs_g": 67.7,
+    "fat_g": 6.52,
+    "fiber_g": 10.1,
+    "protein_g": 13.15,
+    "sugar_g": 0.99
+  },
+  "portions": {
+    "default_g": 50
+  },
+  "scientific_name": "Avena sativa",
+  "sources": [
+    "USDA FoodData Central",
+    {
+      "org": "USDA FoodData Central",
+      "id": "FDC 173904",
+      "url": "https://fdc.nal.usda.gov/food-details/173904/nutrients"
+    }
+  ],
   "body_md": "# Avena",
   "aliases": {
     "es": [
