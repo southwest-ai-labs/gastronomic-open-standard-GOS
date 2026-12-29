@@ -92,7 +92,9 @@ describe('countryCounts', () => {
 
     const dishesDir = path.join(repoRoot, 'dishes')
     const allFiles = getMarkdownFiles(dishesDir)
-    const relativeIds = allFiles.map((f) => path.relative(dishesDir, f).replace(/\\/g, '/'))
+    const relativeIds = allFiles.map((f) =>
+      path.relative(dishesDir, f).replace(/\\/g, '/'),
+    )
 
     const result = countryCounts(relativeIds)
 
