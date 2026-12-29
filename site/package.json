@@ -55,7 +55,7 @@
     "jsdom": "31.2.0",
     "postcss": "8.5.35",
     "sql.js": "^1.17.0",
-    "svelte": "^5.59.1",
+    "svelte": "^5.63.0",
     "tailwindcss": "^4.3.5",
     "typescript": "^5.5.4",
     "vite-plugin-pwa": "^2.0.0",
