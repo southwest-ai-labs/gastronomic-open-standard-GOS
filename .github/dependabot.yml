@@ -5,7 +5,7 @@ updates:
   - package-ecosystem: "npm"
     directory: "/"
     schedule:
-      interval: "weekly"
+      interval: "monthly"
     # One grouped PR per ecosystem instead of one per bump.
     open-pull-requests-limit: 5
     labels:
@@ -39,7 +39,7 @@ updates:
   - package-ecosystem: "npm"
     directory: "/packages/gos-client"
     schedule:
-      interval: "weekly"
+      interval: "monthly"
     # One grouped PR per ecosystem instead of one per bump.
     open-pull-requests-limit: 5
     labels:
@@ -66,7 +66,7 @@ updates:
   - package-ecosystem: "npm"
     directory: "/packages/health-contract"
     schedule:
-      interval: "weekly"
+      interval: "monthly"
     # One grouped PR per ecosystem instead of one per bump.
     open-pull-requests-limit: 5
     labels:
@@ -93,7 +93,7 @@ updates:
   - package-ecosystem: "npm"
     directory: "/site"
     schedule:
-      interval: "weekly"
+      interval: "monthly"
     # One grouped PR per ecosystem instead of one per bump.
     open-pull-requests-limit: 5
     labels:
@@ -123,7 +123,7 @@ updates:
   - package-ecosystem: "npm"
     directory: "/worker"
     schedule:
-      interval: "weekly"
+      interval: "monthly"
     # One grouped PR per ecosystem instead of one per bump.
     open-pull-requests-limit: 5
     labels:
@@ -151,7 +151,7 @@ updates:
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
-      interval: "weekly"
+      interval: "monthly"
     # One grouped PR per ecosystem instead of one per bump.
     open-pull-requests-limit: 5
     labels:
@@ -175,7 +175,7 @@ updates:
   - package-ecosystem: "pip"
     directory: "/"
     schedule:
-      interval: "weekly"
+      interval: "monthly"
     open-pull-requests-limit: 5
     labels:
       - "dependencies"

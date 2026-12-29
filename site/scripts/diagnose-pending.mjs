@@ -3,7 +3,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import matter from 'gray-matter'
+import matter from './lib/frontmatter.mjs'
 
 const repoRoot = path.join(
   path.dirname(fileURLToPath(import.meta.url)),

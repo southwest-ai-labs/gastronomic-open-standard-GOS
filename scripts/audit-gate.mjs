@@ -21,41 +21,6 @@ import { spawnSync } from 'node:child_process'
  */
 const ALLOWLIST = [
   {
-    ghsa: 'GHSA-66ff-xgx4-vchm',
-    package: 'protobufjs',
-    reason:
-      'protobufjs 6.x entra por site>@xenova/transformers>onnxruntime-web>onnx-proto. Solo se usa en build (site/scripts/export-vectors.mjs); no se ejecuta en runtime del Worker ni en el navegador. onnx-proto pide ^6, forzar 7.x rompe onnxruntime-web.',
-    reviewBy: '2027-03-31',
-  },
-  {
-    ghsa: 'GHSA-685m-2w69-288q',
-    package: 'protobufjs',
-    reason:
-      'Mismo árbol build-only protobufjs@6 vía onnx-proto (ver GHSA-66ff-xgx4-vchm).',
-    reviewBy: '2027-03-31',
-  },
-  {
-    ghsa: 'GHSA-75px-5xx7-5xc7',
-    package: 'protobufjs',
-    reason:
-      'Mismo árbol build-only protobufjs@6 vía onnx-proto (ver GHSA-66ff-xgx4-vchm).',
-    reviewBy: '2027-03-31',
-  },
-  {
-    ghsa: 'GHSA-jvwf-75h9-cwgg',
-    package: 'protobufjs',
-    reason:
-      'Mismo árbol build-only protobufjs@6 vía onnx-proto (ver GHSA-66ff-xgx4-vchm).',
-    reviewBy: '2027-03-31',
-  },
-  {
-    ghsa: 'GHSA-wcpc-wj8m-hjx6',
-    package: 'protobufjs',
-    reason:
-      'Mismo árbol build-only protobufjs@6 vía onnx-proto (ver GHSA-66ff-xgx4-vchm).',
-    reviewBy: '2027-03-31',
-  },
-  {
     ghsa: 'GHSA-42h4-gpjh-8xhf',
     package: 'domutils',
     reason:

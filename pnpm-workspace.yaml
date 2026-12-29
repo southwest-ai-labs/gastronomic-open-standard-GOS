@@ -3,16 +3,16 @@ packages:
   - "packages/gos-client"
   - "packages/health-contract"
 
+allowBuilds:
+  esbuild: true
+  workerd: true
+
 # Igual que el valor por defecto de pnpm 11, pero explicito: un install local
 # con minimumReleaseAge mas laxo escribia lockfiles que la politica de CI
 # rechazaba (ERR_PNPM_MINIMUM_RELEASE_AGE_VIOLATION) y rompia todas las ramas.
 minimumReleaseAge: 1440
 
-allowBuilds:
-  esbuild: set this to true or false
-  protobufjs: set this to true or false
-  workerd: set this to true or false
-
+# Supply-chain hardening (pnpm 11): only vetted native binaries may run install scripts.
 onlyBuiltDependencies:
   - esbuild
   - workerd
@@ -22,7 +22,6 @@ overrides:
   sharp: "^0.35.3"
   js-yaml: "^5.4.1"
   markdown-it: "^14.3.1"
-  gray-matter>js-yaml: "^3.15.0"
   front-matter>js-yaml: "^3.15.0"
   # pines temporales: versiones publicadas <24h violan minimumReleaseAge en CI (liberar 2026-09-03+)
   # zod 4.6.6: astro 7.3.8 pide ^4.6.5 pero 4.6.7 salio 2026-10-12 (<24h).
@@ -42,4 +41,4 @@ overrides:
   serialize-javascript: "^7.1.3"
   brace-expansion@2: "2.1.7"
   brace-expansion@5: "5.0.12"
-strictDepBuilds: false
+strictDepBuilds: true

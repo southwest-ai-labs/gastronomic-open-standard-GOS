@@ -3,8 +3,8 @@
 import { readFileSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import matter from 'gray-matter'
 import { describe, expect, it } from 'vitest'
+import matter from '../../scripts/lib/frontmatter.mjs'
 import { dishSourceSchema } from './dish-source-rules'
 
 const dishFile = path.join(
