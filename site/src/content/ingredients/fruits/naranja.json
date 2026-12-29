@@ -7,7 +7,24 @@
       "other_names": []
     }
   },
-  "nutrition_per_100g": {},
+  "portions": {
+    "default_g": 131
+  },
+  "nutrition_per_100g": {
+    "calories": 47,
+    "protein_g": 0.94,
+    "fat_g": 0.12,
+    "carbs_g": 11.75,
+    "fiber_g": 2.4,
+    "sugar_g": 9.35
+  },
+  "sources": [
+    {
+      "org": "USDA FoodData Central",
+      "id": "FDC 169097",
+      "url": "https://fdc.nal.usda.gov/food-details/169097/nutrients"
+    }
+  ],
   "body_md": "# Naranja",
   "aliases": {
     "es": [

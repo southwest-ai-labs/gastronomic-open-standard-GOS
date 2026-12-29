@@ -7,13 +7,33 @@
       "other_names": []
     }
   },
-  "nutrition_per_100g": {},
+  "nutrition_per_100g": {
+    "calories": 85,
+    "carbs_g": 0,
+    "fat_g": 0.51,
+    "fiber_g": 0,
+    "protein_g": 20.1,
+    "sugar_g": 0
+  },
+  "portions": {
+    "default_g": 100
+  },
+  "sources": [
+    {
+      "org": "USDA FoodData Central",
+      "id": "FDC 175179",
+      "url": "https://fdc.nal.usda.gov/food-details/175179/nutrients"
+    }
+  ],
   "aliases": {
     "zh": [
       "虾仁"
     ],
     "es": [
       "camarones"
+    ],
+    "en": [
+      "shrimp"
     ]
   },
   "body_md": "# Camarón",

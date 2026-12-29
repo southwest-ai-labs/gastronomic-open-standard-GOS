@@ -7,10 +7,30 @@
       "other_names": []
     }
   },
-  "nutrition_per_100g": {},
+  "nutrition_per_100g": {
+    "calories": 567,
+    "carbs_g": 16.13,
+    "fat_g": 49.24,
+    "fiber_g": 8.5,
+    "protein_g": 25.8,
+    "sugar_g": 4.72
+  },
+  "portions": {
+    "default_g": 30
+  },
+  "sources": [
+    {
+      "org": "USDA FoodData Central",
+      "id": "FDC 172430",
+      "url": "https://fdc.nal.usda.gov/food-details/172430/nutrients"
+    }
+  ],
   "aliases": {
     "zh": [
       "花生"
+    ],
+    "en": [
+      "peanuts"
     ]
   },
   "body_md": "# Maní",

@@ -173,11 +173,40 @@ def source_object_hits(record):
     return hits
 
 
-REVIEWED_PUBLISHER_SOURCE = "vegetables/tomate.json"
+REVIEWED_PUBLISHER_SOURCES = (
+    "dairy/leche.json",
+    "dairy/mantequilla.json",
+    "dairy/queso.json",
+    "fruits/aguacate.json",
+    "fruits/banano.json",
+    "fruits/limon.json",
+    "fruits/mango.json",
+    "fruits/naranja.json",
+    "grains/arroz.json",
+    "grains/avena.json",
+    "legumes/frijol.json",
+    "legumes/lentejas.json",
+    "legumes/mani.json",
+    "proteins/camaron.json",
+    "proteins/carne_res.json",
+    "proteins/cerdo.json",
+    "proteins/huevo.json",
+    "proteins/pescado.json",
+    "proteins/pollo.json",
+    "vegetables/brocoli.json",
+    "vegetables/cebolla_cabezona.json",
+    "vegetables/papa_pastusa.json",
+    "vegetables/pimenton_rojo.json",
+    "vegetables/platano_maduro.json",
+    "vegetables/platano_verde.json",
+    "vegetables/tomate.json",
+    "vegetables/yuca.json",
+    "vegetables/zanahoria.json",
+)
 
 
 def publisher_source_allowed(path, record):
-    """Accept org/id/url source objects only on the one reviewed ingredient."""
+    """Accept org/id/url source objects only on explicitly reviewed ingredients."""
     if source_object_hits(record) < 1:
         return False
     candidate = pathlib.Path(path)
@@ -187,7 +216,7 @@ def publisher_source_allowed(path, record):
         relative = candidate.resolve().relative_to(ING.resolve()).as_posix()
     except (OSError, ValueError):
         return False
-    return relative == REVIEWED_PUBLISHER_SOURCE
+    return relative in REVIEWED_PUBLISHER_SOURCES
 
 
 def exercise_catalogue_errors():

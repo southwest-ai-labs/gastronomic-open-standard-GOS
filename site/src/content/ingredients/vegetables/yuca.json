@@ -37,10 +37,10 @@
   "name": "Yuca (Mandioca)",
   "nutrition_per_100g": {
     "calories": 160,
-    "carbs_g": 38,
-    "fat_g": 0.3,
+    "carbs_g": 38.1,
+    "fat_g": 0.28,
     "fiber_g": 1.8,
-    "protein_g": 1.4,
+    "protein_g": 1.36,
     "sugar_g": 1.7
   },
   "portions": {
@@ -48,7 +48,12 @@
   },
   "scientific_name": "Manihot esculenta",
   "sources": [
-    "USDA FoodData Central"
+    "USDA FoodData Central",
+    {
+      "org": "USDA FoodData Central",
+      "id": "FDC 169985",
+      "url": "https://fdc.nal.usda.gov/food-details/169985/nutrients"
+    }
   ],
   "tags": [
     "sancocho",

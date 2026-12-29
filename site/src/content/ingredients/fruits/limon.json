@@ -51,18 +51,23 @@
   "name": "Limón (Limón Tahití/Criollo)",
   "nutrition_per_100g": {
     "calories": 30,
-    "carbs_g": 10,
+    "carbs_g": 10.54,
     "fat_g": 0.2,
     "fiber_g": 2.8,
     "protein_g": 0.7,
-    "sugar_g": 1.7
+    "sugar_g": 1.69
   },
   "portions": {
     "default_g": 30
   },
   "scientific_name": "Citrus latifolia / Citrus aurantifolia",
   "sources": [
-    "USDA FoodData Central"
+    "USDA FoodData Central",
+    {
+      "org": "USDA FoodData Central",
+      "id": "FDC 168155",
+      "url": "https://fdc.nal.usda.gov/food-details/168155/nutrients"
+    }
   ],
   "tags": [
     "vitamina_c",

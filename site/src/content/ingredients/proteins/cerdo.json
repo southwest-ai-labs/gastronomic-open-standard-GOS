@@ -36,18 +36,24 @@
   },
   "name": "Cerdo (Lomo/Pulpa)",
   "nutrition_per_100g": {
-    "calories": 143,
+    "calories": 109,
     "carbs_g": 0,
-    "fat_g": 3.5,
+    "fat_g": 2.17,
     "fiber_g": 0,
-    "protein_g": 26
+    "protein_g": 20.95,
+    "sugar_g": 0
   },
   "portions": {
     "default_g": 150
   },
   "scientific_name": "Sus scrofa domesticus",
   "sources": [
-    "USDA FoodData Central"
+    "USDA FoodData Central",
+    {
+      "org": "USDA FoodData Central",
+      "id": "FDC 168249",
+      "url": "https://fdc.nal.usda.gov/food-details/168249/nutrients"
+    }
   ],
   "tags": [
     "plato_fuerte",

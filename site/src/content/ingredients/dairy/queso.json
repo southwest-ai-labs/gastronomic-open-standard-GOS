@@ -17,18 +17,24 @@
   },
   "name": "Queso Campesino/Cuajada/Costeño",
   "nutrition_per_100g": {
-    "calories": 260,
+    "calories": 299,
     "carbs_g": 3,
-    "fat_g": 20,
+    "fat_g": 23.8,
     "fiber_g": 0,
-    "protein_g": 18
+    "protein_g": 18.1,
+    "sugar_g": 2.3
   },
   "portions": {
     "default_g": 30
   },
   "scientific_name": "N/A",
   "sources": [
-    "ICBF Tabla de Composición"
+    "ICBF Tabla de Composición",
+    {
+      "org": "USDA FoodData Central",
+      "id": "FDC 172223",
+      "url": "https://fdc.nal.usda.gov/food-details/172223/nutrients"
+    }
   ],
   "tags": [
     "arepa",

@@ -7,10 +7,30 @@
       "other_names": []
     }
   },
-  "nutrition_per_100g": {},
+  "nutrition_per_100g": {
+    "calories": 34,
+    "carbs_g": 6.64,
+    "fat_g": 0.37,
+    "fiber_g": 2.6,
+    "protein_g": 2.82,
+    "sugar_g": 1.7
+  },
+  "portions": {
+    "default_g": 100
+  },
+  "sources": [
+    {
+      "org": "USDA FoodData Central",
+      "id": "FDC 170379",
+      "url": "https://fdc.nal.usda.gov/food-details/170379/nutrients"
+    }
+  ],
   "aliases": {
     "zh": [
       "西兰花"
+    ],
+    "en": [
+      "broccoli"
     ]
   },
   "body_md": "# Brócoli",

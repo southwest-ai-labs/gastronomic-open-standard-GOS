@@ -7,7 +7,24 @@
       "other_names": []
     }
   },
-  "nutrition_per_100g": {},
+  "portions": {
+    "default_g": 150
+  },
+  "nutrition_per_100g": {
+    "calories": 60,
+    "protein_g": 0.82,
+    "fat_g": 0.38,
+    "carbs_g": 14.98,
+    "fiber_g": 1.6,
+    "sugar_g": 13.66
+  },
+  "sources": [
+    {
+      "org": "USDA FoodData Central",
+      "id": "FDC 169910",
+      "url": "https://fdc.nal.usda.gov/food-details/169910/nutrients"
+    }
+  ],
   "body_md": "# Mango",
   "nutrition_source_status": "missing"
 }

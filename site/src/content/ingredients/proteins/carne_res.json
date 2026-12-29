@@ -45,18 +45,24 @@
   },
   "name": "Carne de Res (Cortes Magros)",
   "nutrition_per_100g": {
-    "calories": 217,
+    "calories": 142,
     "carbs_g": 0,
-    "fat_g": 11,
+    "fat_g": 6,
     "fiber_g": 0,
-    "protein_g": 26
+    "protein_g": 22,
+    "sugar_g": 0
   },
   "portions": {
     "default_g": 150
   },
   "scientific_name": "Bos taurus",
   "sources": [
-    "USDA FoodData Central"
+    "USDA FoodData Central",
+    {
+      "org": "USDA FoodData Central",
+      "id": "FDC 173990",
+      "url": "https://fdc.nal.usda.gov/food-details/173990/nutrients"
+    }
   ],
   "tags": [
     "plato_fuerte",
