@@ -9,6 +9,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - docs: reconcile feature ledger with measured state (2026-10-15)
 
+## [1.1.0] — 2026-12-29
+
+### Added
+- **28 USDA FoodData Central base basket staples (PR #531, merged `3bf26573`)**: curated waves 1–3 with verified USDA FDC source URLs, refreshed `api/v1` manifest, `docs/stats.json` (`nonzero_nutrition: 43`, `with_source_url: 28`, `with_nominal_source: 39`) and `skills/gos-audit-gate/scripts/audit_gate.py`.
+- **Zero-dependency internal modules**:
+  - `site/src/lib/fuzzy-search.ts` + `fuzzy-search.test.ts` replacing `fuse.js` in `SearchBar.astro`.
+  - `site/scripts/lib/frontmatter.mjs` + `site/src/lib/frontmatter.test.ts` replacing `gray-matter` (`matter` + `matter.stringify`) across all 8 build/test consumers.
+  - `DeterministicHashVectorProvider` in `site/scripts/export-vectors.mjs` replacing `@xenova/transformers` for deterministic 384-dim bilingual vector snapshots.
+
+### Removed & Hardened (Supply-Chain Security)
+- Removed 5 external packages from `site/package.json`: `@xenova/transformers`, `fuse.js`, `gray-matter`, `idb`, and `diff`; moved `sharp` to `devDependencies` (production `dependencies` reduced from 15 to 9).
+- Eliminated all 5 `high` advisories of `protobufjs@6` (`onnxruntime-web > onnx-proto > protobufjs`) and removed their 5 allowlist entries from `scripts/audit-gate.mjs`.
+- Hardened `pnpm-workspace.yaml`: removed broken `allowBuilds` placeholders, enabled `strictDepBuilds: true` with `onlyBuiltDependencies: [esbuild, workerd, sharp]`, and removed obsolete `gray-matter>js-yaml` override.
+- Aligned `.github/dependabot.yml` across all 7 ecosystems from `weekly` to `monthly` grouped version updates.
+
 ## [1.0.0] — 2026-09-04
 
 Final stable release of GOS. Promoted from `v1.0.0-rc.1` after re-running the complete `~/.hermes/skills/swal-tag-protocol` checklist. All 9 gates passed.

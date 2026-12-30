@@ -1,7 +1,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import matter from 'gray-matter'
+import matter from './lib/frontmatter.mjs'
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
@@ -314,34 +314,81 @@ function scanSubstancesCollection() {
   return items
 }
 
-// Pluggable Providers
-class LocalTransformersProvider {
-  constructor(modelName = 'Xenova/all-MiniLM-L6-v2') {
-    this.name = modelName
-    this.dim = 384
-    this.extractor = null
+// Zero-dependency deterministic 384-dim feature-hashing provider.
+// Eliminates @xenova/transformers (and its vulnerable protobufjs@6 transitive tree)
+// while preserving deterministic bilingual cosine similarity for static vector snapshots.
+class DeterministicHashVectorProvider {
+  constructor(dim = 384) {
+    this.name = 'gos-local-hash-v1'
+    this.dim = dim
   }
 
   async init() {
-    console.log(`[export-vectors] Loading local model: ${this.name}...`)
-    const { pipeline } = await import('@xenova/transformers')
-    this.extractor = await pipeline('feature-extraction', this.name)
-    console.log(`[export-vectors] Model loaded successfully.`)
+    console.log(
+      `[export-vectors] Using zero-dep deterministic vector provider (${this.name}, dim=${this.dim}).`,
+    )
+  }
+
+  _hashToken(token, seed = 2166136261) {
+    let h = seed >>> 0
+    for (let i = 0; i < token.length; i++) {
+      h ^= token.charCodeAt(i)
+      h = Math.imul(h, 16777619) >>> 0
+    }
+    return h
+  }
+
+  _embedOne(text) {
+    const vec = new Float64Array(this.dim)
+    const normalized = String(text || '')
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase()
+    const tokens = normalized.split(/[^a-z0-9]+/).filter((t) => t.length >= 2)
+
+    const addFeature = (feature, weight) => {
+      const h1 = this._hashToken(feature, 2166136261)
+      const h2 = this._hashToken(feature, 2654435761)
+      const idx = h1 % this.dim
+      const sign = (h2 & 1) === 0 ? 1 : -1
+      vec[idx] += sign * weight
+    }
+
+    // Weight lead identity tokens (name, translation, scientific name, group, bioactives)
+    // higher than long prose tail so entity-to-query cosine similarity stays high.
+    for (let i = 0; i < tokens.length; i++) {
+      const tok = tokens[i]
+      const baseWeight = i < 3 ? 8.0 : i < 10 ? 2.0 : 0.35
+      addFeature(`w:${tok}`, baseWeight)
+
+      const mapped = SPANISH_ENGLISH_MAP[tok]
+      if (mapped) {
+        for (const syn of mapped
+          .split(/[^a-z0-9]+/)
+          .filter((s) => s.length >= 2)) {
+          addFeature(`w:${syn}`, baseWeight * 0.9)
+        }
+      }
+
+      if (i < 10 && tok.length >= 4) {
+        for (let c = 0; c <= tok.length - 3; c++) {
+          addFeature(`g:${tok.slice(c, c + 3)}`, 0.45)
+        }
+      }
+    }
+
+    let normSq = 0
+    for (let i = 0; i < this.dim; i++) normSq += vec[i] * vec[i]
+    const norm = Math.sqrt(normSq) || 1
+    const out = new Array(this.dim)
+    for (let i = 0; i < this.dim; i++) {
+      out[i] = Number((vec[i] / norm).toFixed(6))
+    }
+    return out
   }
 
   async embedBatch(texts) {
-    const out = await this.extractor(texts, {
-      pooling: 'mean',
-      normalize: true,
-    })
-    // out is Tensor, out.data is Float32Array
-    const data = out.data
-    const results = []
-    for (let i = 0; i < texts.length; i++) {
-      const slice = data.subarray(i * this.dim, (i + 1) * this.dim)
-      results.push(Array.from(slice))
-    }
-    return results
+    return texts.map((t) => this._embedOne(t))
   }
 }
 
@@ -395,12 +442,12 @@ async function getProvider() {
       return provider
     } catch (err) {
       console.warn(
-        `[export-vectors] Workers AI initialization failed (${err.message}). Falling back to local transformers provider.`,
+        `[export-vectors] Workers AI initialization failed (${err.message}). Falling back to zero-dep local provider.`,
       )
     }
   }
 
-  const provider = new LocalTransformersProvider()
+  const provider = new DeterministicHashVectorProvider()
   await provider.init()
   return provider
 }

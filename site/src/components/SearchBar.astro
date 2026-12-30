@@ -130,23 +130,17 @@ const {
 </style>
 
 <script>
-  import Fuse from 'fuse.js';
+  import { fuzzySearch } from '../lib/fuzzy-search';
 
   function init(container: HTMLElement) {
-    const items = JSON.parse(container.dataset.items || '[]');
+    const items = JSON.parse(container.dataset.items || '[]') as Record<string, unknown>[];
     const base = container.dataset.base || '';
-    const fuseKeys = JSON.parse(container.dataset.fuseKeys || '["name"]');
+    const fuseKeys = JSON.parse(container.dataset.fuseKeys || '["name"]') as string[];
     const input = container.querySelector('.search-input') as HTMLInputElement;
     const resultEl = container.querySelector('.search-results') as HTMLElement;
     const countEl = container.querySelector('.count') as HTMLElement;
     const facetButtons = container.querySelectorAll<HTMLButtonElement>('[data-facet]');
     const activeFacets: Record<string, string> = {};
-
-    const fuse = new Fuse(items, {
-      keys: fuseKeys,
-      threshold: 0.3,
-      includeScore: true,
-    });
 
     function render(items: any[]) {
       countEl.textContent = String(items.length);
@@ -182,7 +176,9 @@ const {
 
     function applyFilters() {
       const query = (input?.value || '').trim();
-      let result = query.length > 0 ? fuse.search(query).map((r) => r.item) : items;
+      let result = query.length > 0
+        ? fuzzySearch(items, query, { keys: fuseKeys, threshold: 0.35 }).map((r) => r.item)
+        : items;
 
       // Apply facets
       const facetKeys = Object.keys(activeFacets).filter((k) => activeFacets[k]);

@@ -3,7 +3,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import Graph from 'graphology'
 import forceAtlas2 from 'graphology-layout-forceatlas2'
-import matter from 'gray-matter'
+import matter from './lib/frontmatter.mjs'
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)

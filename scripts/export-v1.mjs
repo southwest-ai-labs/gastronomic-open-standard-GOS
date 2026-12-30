@@ -3,10 +3,10 @@ import fs from 'node:fs'
 import { createRequire } from 'node:module'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import matter from '../site/scripts/lib/frontmatter.mjs'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const require = createRequire(path.join(root, 'site/package.json'))
-const matter = require('gray-matter')
 const Ajv = require('ajv/dist/2020.js')
 
 export const fold = (value) =>

@@ -1,17 +1,14 @@
 #!/usr/bin/env node
 // site/scripts/normalize-schema.mjs — Homogenize frontmatter across all dishes/
 import { readdir, readFile, writeFile } from 'node:fs/promises'
-import { createRequire } from 'node:module'
 import { basename, dirname, join, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import matter from './lib/frontmatter.mjs'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const ROOT = join(__dirname, '..', '..')
 const DISHES_DIR = join(ROOT, 'dishes')
 const HTC_CACHE_DIR = join(ROOT, '.cache', 'HowToCook', 'dishes')
-
-const siteRequire = createRequire(join(__dirname, '..', 'package.json'))
-const matter = siteRequire('gray-matter')
 
 const DRY_RUN = process.argv.includes('--dry-run')
 const SINGLE_FILE = process.argv
